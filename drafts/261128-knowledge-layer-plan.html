@@ -6,7 +6,7 @@
 <meta name="prez-comments" content="on">
 <meta name="prez-date" content="2026-11-28">
 <meta name="prez-topic" content="AI workspace">
-<meta name="prez-summary" content="The AI workspace update plan: memory and ontology as one knowledge layer in Postgres, scoped core/team/project, captured as work happens, built in seven gated phases.">
+<meta name="prez-summary" content="The AI workspace update plan: memory and ontology as one knowledge layer built on Postgres, Graphiti capabilities rebuilt, scoped core/team/project, synced by git, built in eight gated phases.">
 
 <title>One knowledge layer for the AI workspace</title>
 <link rel="icon" href="data:image/png;base64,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">
@@ -158,31 +158,33 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.1.0</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.2.0</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
-<h2>Memory and ontology become one layer, recorded in Postgres</h2>
-<p>Memory holds what happened; an ontology holds what things are and which rules hold. Every lesson is about something,
-and every rule came from somewhere, so the two belong in one system. The plan:</p>
+<h2>Memory and ontology become one layer, built on Postgres</h2>
+<p>Memory holds what happened; an ontology holds what things are and which rules hold. Lessons refer to ontology terms, and
+rules are drawn from lessons and documents, so the two belong in one system. The plan:</p>
 <ul>
-<li><strong>One record, in Postgres 18.</strong> Memory records and ontology terms live in one database with full-text search,
-  semantic search (pgvector), typed relations, and validity in time. Writes go through one validated command.</li>
+<li><strong>Every capability in Postgres 18.</strong> Memory records and ontology terms live in one database with full-text
+  search, semantic search (pgvector), typed relations, validity in time and a recorded history. Together these
+  reproduce what Graphiti offers, without its graph server.</li>
 <li><strong>One schema.</strong> A LinkML schema defines the kinds of memory, the kinds of ontology term and the relations
   between them. It generates the Postgres tables, the JSON Schema the write command checks, and the documentation.</li>
-<li><strong>Three scopes for both.</strong> Core (Rowan&rsquo;s cross-project lessons and the workspace&rsquo;s own ontology), team (shared
-  ontologies such as billing or people), and project (each project&rsquo;s own memory and its own ontology). A project
-  imports the universal ontologies it needs and adds its own terms.</li>
+<li><strong>One write command.</strong> <code>ws</code> validates every write against the schema, writes the typed text file and the database
+  row together, and stamps the creation time. Edits made outside it are ingested and checked.</li>
+<li><strong>Git syncs the typed files.</strong> Every record is a typed text file in its scope&rsquo;s repository. Git carries it between
+  worktrees, teammates and machines, and each machine&rsquo;s Postgres rebuilds from what arrives. One hosted Postgres as
+  the single record is the next step, when a second machine makes git sync painful.</li>
+<li><strong>Three scopes for both.</strong> Core (an agent&rsquo;s cross-project lessons and the workspace&rsquo;s own ontology), team (shared
+  ontologies such as billing or people), and project (each project&rsquo;s own memory and its own ontology).</li>
 <li><strong>Captured as work happens.</strong> The session debrief already writes lessons. It will also propose ontology terms and
-  rules, each with its source. The dream wake consolidates both, and a named curator accepts terms.</li>
-<li><strong>Complete text views in git.</strong> Every record is also written as a text file in its scope&rsquo;s repository, so git keeps
-  diffs and review, a teammate without the database can still read everything, and an empty database rebuilds from
-  the files.</li>
+  rules, each with its source. The dream wake consolidates both, and a named curator accepts terms. Building memory
+  automatically from raw conversation can come later, as one more source of proposals.</li>
 <li><strong>One command to install.</strong> Anyone running the workspace gets Postgres with pgvector from one setup command. If the
-  database is down, agents fall back to the text views, which is how memory works today.</li>
+  database is down, agents read the typed files, which is how memory works today.</li>
 </ul>
-<p>This plan replaces the &ldquo;keep the medium&rdquo; recommendation in the memory audit (draft v0.2). The audit and the ontology
-assessment stay published as the evidence behind it.</p>
+<p>This plan replaces the &ldquo;keep the medium&rdquo; recommendation in the memory audit (draft v0.2).</p>
 <h2>This is the substrate step the memory roadmap planned</h2>
 <p>The memory system has a roadmap, <code>backlog/260712-memory-system-framework.md</code>, which splits the system into three
 layers. Two of them are built; this plan delivers the third.</p>
@@ -225,7 +227,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Two-strength ranking</td>
 <td>Frontmatter fields</td>
-<td>Columns, same formula</td>
+<td>Event log, same formula</td>
 </tr>
 <tr>
 <td>Importance floor</td>
@@ -240,7 +242,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Read reinforcement</td>
 <td>Read hook</td>
-<td>Same hook, writes the database</td>
+<td>Same hook, appends an event</td>
 </tr>
 <tr>
 <td>Workstream lifecycle</td>
@@ -282,10 +284,61 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <td>By approval</td>
 <td>Same, recorded as links</td>
 </tr>
+<tr>
+<td>Dream journal, meditations</td>
+<td>Files</td>
+<td>Unchanged files</td>
+</tr>
+<tr>
+<td>Transcripts, cold archive</td>
+<td>Extracted files</td>
+<td>Sources records point to</td>
+</tr>
+<tr>
+<td><code>[[links]]</code> between memories</td>
+<td>Untyped, repaired nightly</td>
+<td>Typed edges</td>
+</tr>
+<tr>
+<td>Near-duplicate detection</td>
+<td>Slug overlap</td>
+<td>Plus embedding similarity</td>
+</tr>
+<tr>
+<td>New band, pin, spacing</td>
+<td>Rerank rules</td>
+<td>Same rules, same query</td>
+</tr>
+<tr>
+<td>Reinforcement on edit and write</td>
+<td>Hook on Read, Edit, Write</td>
+<td>Same hook, event log</td>
+</tr>
+<tr>
+<td><code>functions:</code>, <code>domains:</code> tags</td>
+<td>Write-hook check</td>
+<td>Columns, checked by <code>ws</code></td>
+</tr>
+<tr>
+<td>93 &ldquo;SUPERSEDED&rdquo; markers</td>
+<td>Summary text</td>
+<td><code>supersedes</code> edges</td>
+</tr>
+<tr>
+<td>Live-session skip in the dream</td>
+<td>File times</td>
+<td>Last write time in the database</td>
+</tr>
+<tr>
+<td>Install and verify scripts</td>
+<td>team-lib executions</td>
+<td>Extended for Postgres</td>
+</tr>
 </tbody>
 </table></div>
-<p>Lenses, identity and the always-on rules (T3 and T4) stay as files: they are curated text that loads by trigger or
-always, and they gain nothing from a database. The rest moves underneath without changing how it behaves.</p>
+<p>Lenses, identity and the always-on rules (T3 and T4) stay as files. They load by trigger or always, so a query adds
+nothing to how they are found. Two behaviours do change: reads append to an event log instead of rewriting each
+file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside edits ingested.</p>
 <h2>The roadmap&rsquo;s open items map onto the phases</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -304,12 +357,12 @@ always, and they gain nothing from a database. The rest moves underneath without
 <tr>
 <td>G-2</td>
 <td>Writes into the new substrate</td>
-<td>4</td>
+<td>5</td>
 </tr>
 <tr>
 <td>G-3</td>
 <td>Policy ported onto it</td>
-<td>4</td>
+<td>5</td>
 </tr>
 <tr>
 <td>G-4</td>
@@ -319,17 +372,17 @@ always, and they gain nothing from a database. The rest moves underneath without
 <tr>
 <td>G-5</td>
 <td>Shared memory across agents</td>
-<td>4</td>
+<td>5</td>
 </tr>
 <tr>
 <td>G-6</td>
 <td>Database-backed consolidation</td>
-<td>6</td>
+<td>7</td>
 </tr>
 <tr>
 <td>P-2</td>
 <td>Tune the policy constants</td>
-<td>After 4</td>
+<td>After 5</td>
 </tr>
 <tr>
 <td>Discovery vs orientation</td>
@@ -339,12 +392,22 @@ always, and they gain nothing from a database. The rest moves underneath without
 <tr>
 <td>In-the-moment capture</td>
 <td>Capture rules as they occur</td>
-<td>6</td>
+<td>7</td>
 </tr>
 <tr>
 <td>Recall in the moment</td>
 <td>Cue triggers at the claim</td>
-<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Entity resolution (from 260403)</td>
+<td>One entity, many names</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Transcript ingestion (G-2)</td>
+<td>Memory built from transcripts</td>
+<td>Later</td>
 </tr>
 </tbody>
 </table></div>
@@ -380,19 +443,19 @@ that touched it, each with its date.</p>
 <th>Scope</th>
 <th>Memory</th>
 <th>Ontology</th>
-<th>Text view lives in</th>
+<th>Typed files live in</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Core</td>
-<td>Rowan&rsquo;s lessons</td>
+<td>Agent&rsquo;s lessons</td>
 <td>Workspace ontology</td>
 <td>agents, my-lib</td>
 </tr>
 <tr>
 <td>Team</td>
-<td>Shared lessons</td>
+<td>Later</td>
 <td>Universal ontologies</td>
 <td>team-lib</td>
 </tr>
@@ -405,20 +468,90 @@ that touched it, each with its date.</p>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Core</strong> is Rowan&rsquo;s cross-project experience, plus the workspace&rsquo;s own ontology: functions, domains, memory kinds
-  and the meta-schema itself.</li>
+<li><strong>Core</strong> is an agent&rsquo;s cross-project experience (Rowan&rsquo;s today, any agent&rsquo;s on another machine), plus the
+  workspace&rsquo;s own ontology: functions, domains, memory kinds and the meta-schema itself.</li>
 <li><strong>Team</strong> holds ontologies more than one project uses: billing and claims concepts, people and organizations,
-  mappings to standard code sets such as FHIR and X12. Team memory is a new scope; it needs a decision.</li>
+  mappings to standard code sets such as FHIR and X12. Shared team lessons wait until a second person writes them.</li>
 <li><strong>Project</strong> holds what is true only there. RideCare&rsquo;s billing ontology lives in ridecare-main; Deckwright&rsquo;s card
   ontology lives in deckwright.</li>
 </ul>
-<p>A project ontology imports the universal ones it uses. A project term moves to team scope when a second project
-needs it, the same rule the context-loading design uses for domain folders. The levels slice by query:</p>
-<ul>
-<li><strong>L1, the everpresent pane and the dream wake,</strong> reads every scope.</li>
-<li><strong>L2, a work thread,</strong> reads core plus its own project.</li>
-<li><strong>L3, a subagent,</strong> reads the rows that match its function and domains, plus importance 8 and above.</li>
-</ul>
+<p>Scope comes from where a file lives, as the context-loading design says: a file in a project&rsquo;s <code>memory/</code> or
+<code>ontology/</code> folder belongs to that project, and no scope tag is written by hand. A project ontology imports the
+universal ones it uses, and a project term moves to team scope when a second project needs it.</p>
+<p>The levels slice exactly as the context-loading design specifies, now as queries:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Pool</th>
+<th>L1</th>
+<th>L2 in Rowan&rsquo;s homes</th>
+<th>L2 in a project</th>
+<th>L3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core memory</td>
+<td>All</td>
+<td>All</td>
+<td>Project&rsquo;s domains, importance 8+</td>
+<td>Function and domains, importance 8+</td>
+</tr>
+<tr>
+<td>Project memory</td>
+<td>Any, on demand</td>
+<td>None</td>
+<td>All</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Ontology</td>
+<td>All</td>
+<td>Core and team</td>
+<td>Project plus its imports</td>
+<td>Terms its domains use</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ontology joins the existing promotion paths</h3>
+<p>The context-loading design sends a lesson that proves to hold to one of five homes. Ontology becomes a sixth, for
+knowledge that is structured.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>The lesson is</th>
+<th>It moves to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A method</td>
+<td>A skill</td>
+</tr>
+<tr>
+<td>Prose true about a domain</td>
+<td>A domain context file</td>
+</tr>
+<tr>
+<td>A term, a value or a rule</td>
+<td>The domain&rsquo;s ontology</td>
+</tr>
+<tr>
+<td>A situational rule</td>
+<td>A Rowan lens</td>
+</tr>
+<tr>
+<td>A rule for one project</td>
+<td>The project lens</td>
+</tr>
+<tr>
+<td>A rule for every project</td>
+<td>The shared core</td>
+</tr>
+</tbody>
+</table></div>
+<p>Domain context files and lenses cite ontology terms by ID instead of restating them. When a lens and a term
+disagree, the term is the definition, and the nightly lint reports the lens.</p>
 <h2>Ontologies grow as work happens, the way memories do</h2>
 <h3>Terms enter as proposals with a source</h3>
 <ul>
@@ -447,52 +580,166 @@ share.</p>
 <h3>The data model</h3>
 <ul>
 <li><strong>Records:</strong> one table per kind of thing (memory, term, rule, source), each with <code>scope</code>, <code>status</code>, provenance
-  and full text. The policy fields (<code>access_count</code>, <code>stability</code>, <code>last_accessed</code>, <code>importance</code>) become columns, so
-  the two-strength score is one query.</li>
-<li><strong>Relations:</strong> one typed edges table (<code>about</code>, <code>evidenced_by</code>, <code>becomes</code>, <code>supersedes</code>, <code>is_a</code>, <code>instance_of</code>),
-  queried with recursive SQL. Apache AGE can add a graph query language later if plain SQL proves clumsy.</li>
-<li><strong>Time:</strong> every fact carries when it was true (<code>valid</code>) and when we recorded it (<code>recorded</code>). PG18 enforces that
-  two versions of one fact never overlap (<code>WITHOUT OVERLAPS</code>). That answers &ldquo;what is true now&rdquo;, &ldquo;what was true in
-  August&rdquo; and &ldquo;what did we believe in August&rdquo; separately.</li>
-<li><strong>Search:</strong> a full-text column and an embedding column on every record, with results from both fused into one
-  ranking.</li>
+  and full text.</li>
+<li><strong>Relations:</strong> one typed edges table (<code>about</code>, <code>evidenced_by</code>, <code>becomes</code>, <code>supersedes</code>, <code>is_a</code>, <code>instance_of</code>,
+  <code>same_as</code>), queried with recursive SQL. Apache AGE can add a graph query language later if plain SQL proves clumsy.</li>
+<li><strong>Valid time:</strong> structured facts (terms, values, rules, such as a contract&rsquo;s mileage rate) carry when they were
+  true. PG18 enforces that two versions of one fact never overlap (<code>WITHOUT OVERLAPS</code>, with the <code>btree_gist</code>
+  extension). A fact is identified by its subject and predicate. Where the start date is unknown it stays empty, and
+  no date is invented for the 1,318 existing memories.</li>
+<li><strong>Recorded time:</strong> every change is kept in a history table filled by a trigger, so &ldquo;what did we believe in
+  August&rdquo; is a query.</li>
+<li><strong>Prose memories</strong> version through <code>supersedes</code> links, the way lessons are replaced today.</li>
+<li><strong>Access state:</strong> reads append to an event log, and the two-strength score is computed from it. A nightly snapshot
+  file carries the policy state into git, so a rebuild restores it.</li>
+<li><strong>Search:</strong> a full-text column and embedding columns on every record. Long files are split into chunks before
+  embedding, and each embedding records its model and version, so a model change triggers a re-embed of only what
+  it covers.</li>
+</ul>
+<h3>Graphiti&rsquo;s capabilities, rebuilt in Postgres</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Graphiti does</th>
+<th>We build</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bi-temporal edges</td>
+<td>Valid time plus history table</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Invalidate on contradiction</td>
+<td>Close the old version on write</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Entity resolution</td>
+<td><code>same_as</code> edges, synonyms</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Hybrid search</td>
+<td>Full text, vectors, edges, fused</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Community summaries</td>
+<td>Dream-wake cluster records</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Episodes</td>
+<td>Sessions as sources</td>
+<td>5</td>
+</tr>
+<tr>
+<td>MCP server</td>
+<td><code>ws</code> as an MCP tool</td>
+<td>3</td>
+</tr>
+<tr>
+<td>LLM extraction from chat</td>
+<td>Later, as proposals</td>
+<td>Later</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Contradiction.</strong> When <code>ws</code> writes a structured fact whose subject and predicate match a current fact with a
+  different value, it closes the old version&rsquo;s valid time and links the two. For prose lessons, the dream wake looks
+  for conflicting pairs and proposes a <code>supersedes</code> link for the curator.</li>
+<li><strong>Entity resolution.</strong> A term lists its synonyms (&ldquo;David&rdquo;, &ldquo;David Roberts&rdquo;, &ldquo;DR&rdquo;). The dream wake proposes <code>same_as</code>
+  links where embeddings and names nearly match, and the curator accepts them.</li>
+<li><strong>Hybrid search.</strong> One query ranks by full text and by vectors, expands one hop along typed edges, and fuses the
+  rankings by reciprocal rank (each result scores by its position in each list).</li>
 </ul>
 <h3>Semantic search is built and tuned on our own misses</h3>
-<p>Semantic search is part of the build. A small local embedding model keeps memory text on the machine, since memory
-holds client details. The fusion weights between keyword and semantic ranking come from the 35 recorded repeat
-misses, once each one&rsquo;s in-the-moment sentence is pulled from its transcript. Without the model, search falls back
-to full-text alone.</p>
+<p>A small local embedding model keeps memory text on the machine, since memory
+holds client details. Phase 3 picks the model by testing two or three small models that run on this machine&rsquo;s CPU.
+The fusion weights between keyword and semantic ranking come from the same test. Without a model, search falls back
+to full text alone.</p>
 <h3>One schema generates the rest</h3>
 <p>The LinkML meta-schema generates the Postgres tables, the JSON Schema the write command validates, the per-kind
 documentation, and the OWL and SHACL for the ontology checks. Each project ontology is its own LinkML schema,
-importing the universal ones.</p>
-<h3>Writes go through one command</h3>
+importing the universal ones. A schema change rebuilds the database from the typed files, which is cheap because the
+files hold everything; no separate migration tool is needed while that stays true.</p>
+<h3>One write command, and outside edits are ingested</h3>
 <p><code>ws</code> is the write command and MCP tool: <code>ws memory add</code>, <code>ws term propose</code>, <code>ws term accept</code>, <code>ws relate</code>. Each write
-validates against the schema, runs in one transaction, and regenerates the record&rsquo;s text view. Agents stop editing
-memory files by hand. The validator closes the class of fault found today (broken YAML, missing summaries, missing
-creation dates), and <code>ws</code> stamps the creation time itself.</p>
-<h2>Git keeps complete text views, so nothing is locked in</h2>
+validates against the schema, scans for secrets and health data, writes the typed file, and writes the row in one
+transaction. It stamps the creation time itself, which closes today&rsquo;s fault class: broken YAML, missing summaries
+and missing creation dates.</p>
+<p>Files still change by other routes: Claude Code&rsquo;s built-in memory, scripts run through Bash, a teammate&rsquo;s edit,
+and a <code>git pull</code>. A file watcher and the post-pull hook run <code>ws ingest</code> on each changed file. Ingest validates it,
+updates the row, and reports what fails instead of dropping it.</p>
+<h2>Git syncs the typed files, and each Postgres rebuilds</h2>
 <ul>
-<li><strong>One file per record,</strong> in its scope&rsquo;s repository: markdown for memories, LinkML YAML for ontology terms. The
-  files carry every field, so <code>ws rebuild</code> loads an empty database from them.</li>
-<li><strong>Diffs and review stay in git.</strong> The debrief commits the views as it commits memory today.</li>
-<li><strong>Teammates without the database</strong> read the files directly, as they do now.</li>
-<li><strong>If the database is down,</strong> agents search the views with grep, which is today&rsquo;s behaviour. No session blocks.</li>
-<li><strong>Team repos keep their own rules.</strong> A project&rsquo;s views commit in that project&rsquo;s repository under its normal flow;
+<li><strong>One file per record,</strong> in its scope&rsquo;s repository: markdown with typed frontmatter for memories, LinkML YAML for
+  ontology terms. The files hold every field except access events, which travel in the nightly snapshot.</li>
+<li><strong>Git is the sync.</strong> Worktrees, teammates and a second machine exchange the files as they do now. After a pull or a
+  checkout, <code>ws ingest</code> brings the local database up to date.</li>
+<li><strong>Diffs and review stay in git.</strong> The debrief commits the files as it commits memory today.</li>
+<li><strong>Teammates without the database</strong> read and edit the files, and their edits are ingested where a database runs.</li>
+<li><strong>If the database is down,</strong> agents search the files with grep, which is today&rsquo;s behaviour. No session blocks.</li>
+<li><strong>Team repos keep their own rules.</strong> A project&rsquo;s files commit in that project&rsquo;s repository under its normal flow;
   Echo1 joins only when its owner agrees.</li>
 </ul>
+<h3>Three ways to sync, and when to move</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Record</th>
+<th>Fits when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Git syncs files</td>
+<td>Typed files</td>
+<td>Now</td>
+</tr>
+<tr>
+<td>B. One hosted Postgres</td>
+<td>Neon, branch per worktree</td>
+<td>A second machine runs daily</td>
+</tr>
+<tr>
+<td>C. Doltgres</td>
+<td>A database that pushes like git</td>
+<td>It matures</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Option A</strong> keeps every capability in Postgres and needs no shared server.</li>
+<li><strong>Option B</strong> makes the database the single record for all of our machines. Neon runs PG18 with pgvector 0.8.1,
+  branches a database per git branch through its GitHub integration, and signs a HIPAA business associate agreement
+  on paid plans. It needs a network on every read and a rule for files edited outside it.</li>
+<li><strong>Option C</strong> is the closest to &ldquo;a database on GitHub&rdquo;: Doltgres databases push, pull and clone through DoltHub. It
+  reached 1.0 in August 2026 after a data-loss post-mortem, and its pgvector support is unconfirmed.</li>
+</ul>
+<p><code>ws</code> reads its database address from configuration, so moving from A to B changes where the rows live and turns
+ingest into the merge step.</p>
 <h2>Everyone gets it with one command</h2>
 <ul>
-<li><strong>Setup:</strong> <code>ws setup</code> starts Postgres 18 with pgvector in Docker, or uses a native install if one exists, creates
-  the database, loads the views, and runs a health check.</li>
-<li><strong>The embedding model is optional.</strong> Without it, search is full-text only.</li>
-<li><strong>Backups:</strong> a nightly database dump beside the git views.</li>
-<li><strong>One database per machine,</strong> with a <code>scope</code> column on every record, so L1 can query across scopes. A project
-  is a scope, so adding one needs no new database.</li>
+<li><strong>Setup:</strong> <code>ws setup</code> starts Postgres 18 with pgvector in Docker by default, or uses a native install, creates the
+  database, ingests the typed files, and runs a health check. It extends the memory install and verify scripts that
+  team-lib already ships to teammates, and it sets up any agent&rsquo;s home, not only Rowan&rsquo;s.</li>
+<li><strong>Prerequisites:</strong> Docker or Postgres 18, Python, and Java 17 for the ontology reasoner (needed only where
+  ontology checks run). The embedding model is optional; without it, search is full text only.</li>
+<li><strong>Security:</strong> Postgres listens on localhost only, its password lives in the secrets file, and the nightly dump goes
+  to a git-ignored folder, never into a repository.</li>
+<li><strong>The read hook stays fast.</strong> It appends a line to a local event file in a few milliseconds and never waits on the
+  database; a background step loads the events. A database that is down costs a read nothing.</li>
+<li><strong>One database per machine,</strong> with scope on every row, so L1 can query across scopes.</li>
 <li><strong>The template</strong> (the published ai-workspace reference) ships <code>ws setup</code> and an empty schema, so a new user&rsquo;s first
   debrief writes into it.</li>
 </ul>
-<h2>Build in seven phases, each with a gate</h2>
+<h2>Build in eight phases, each with a gate</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -505,80 +752,126 @@ creation dates), and <code>ws</code> stamps the creation time itself.</p>
 <tr>
 <td>1</td>
 <td>Meta-schema</td>
-<td>All 1,318 memories validate</td>
+<td>Validator runs on all 1,318</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Postgres in shadow</td>
-<td>Round trip equals the files</td>
+<td>Postgres and ingest</td>
+<td>Rebuild matches the files</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Search</td>
-<td>Beats grep on the 35 misses</td>
+<td>Beats grep, keeps the 15</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Write path flip</td>
-<td>Two clean weeks</td>
+<td>Cue triggers</td>
+<td>Fewer misses, few false alarms</td>
 </tr>
 <tr>
 <td>5</td>
+<td><code>ws</code> writes, time, history</td>
+<td>Two clean weeks</td>
+</tr>
+<tr>
+<td>6</td>
 <td>RideCare ontology</td>
 <td>Examples catch planted errors</td>
 </tr>
 <tr>
-<td>6</td>
+<td>7</td>
 <td>Terms as you go</td>
-<td>Curator accepts most proposals</td>
+<td>70% of proposals accepted</td>
 </tr>
 <tr>
-<td>7</td>
+<td>8</td>
 <td>Template</td>
 <td>Fresh install works first time</td>
 </tr>
 </tbody>
 </table></div>
 <ol>
-<li><strong>Meta-schema.</strong> LinkML schema for memory kinds, term kinds, relations, scopes and time. Validate every existing
-   memory against it, read-only. The exceptions list becomes the migration&rsquo;s to-do list.</li>
-<li><strong>Postgres in shadow.</strong> Install Postgres 18 with pgvector here. An importer rebuilds the database from the files
-   every night while the files stay the record. Gate: exporting the database reproduces the files exactly, after
-   normalization.</li>
-<li><strong>Search.</strong> Full-text, pgvector and fused ranking behind a <code>recall</code> tool, for agents and for the context
-   assembler&rsquo;s slices. Extract the 35 in-the-moment sentences first. Gate: more of the 35 found in the top three than
-   grep finds, at no more false surfacings, with the weights reported.</li>
-<li><strong>Write path flip.</strong> <code>ws</code> becomes the only writer; the debrief, the dream wake and the memory hook use it; the files
-   become views. Temporal fields and supersession start here. Gate: two weeks with zero disagreement between the
-   database and the views. Rollback is the files, which stay complete throughout.</li>
-<li><strong>First project ontology.</strong> RideCare billing in ridecare-main, from the ontology assessment&rsquo;s build plan: the
-   billing model, contract examples as tests, and one typed action checked by an assertion plane. Gate: the examples
-   catch planted pricing errors.</li>
-<li><strong>Terms as you go.</strong> Term capture in the debrief, consolidation in the dream wake, curator acceptance. Gate: over a
-   month, the curator accepts most proposals, and the rejection reasons feed the capture prompt.</li>
-<li><strong>The template.</strong> <code>ws setup</code>, documentation, the empty schema, and the fallback. Gate: a fresh machine installs
-   and writes its first memory with one command.</li>
+<li><strong>Meta-schema.</strong> LinkML schema for memory kinds, term kinds, relations, scopes and time. Run the validator on every
+   existing memory, read-only. Gate: it runs on all 1,318, and every exception is listed; that list is the
+   migration&rsquo;s to-do list.</li>
+<li><strong>Postgres and ingest.</strong> Install Postgres 18 with pgvector here, and build <code>ws ingest</code> and <code>ws rebuild</code>. Gate:
+   exporting the rebuilt database reproduces the typed files exactly, after normalization.</li>
+<li><strong>Search.</strong> Full text, pgvector, edge expansion and fused ranking behind a <code>recall</code> tool, for agents and for the
+   context assembler&rsquo;s slices. First pull the in-the-moment sentence for each of the 35 recorded misses from its
+   transcript, and add negative controls (sentences where no memory should surface). Gate: more of the 35 found in
+   the top three than grep finds, no more false surfacings on the controls, and all 15 baseline questions still
+   answered.</li>
+<li><strong>Cue triggers.</strong> The three lens fixes, a <code>cue:</code> line on situation memories, and a claim-moment check that matches
+   a draft reply&rsquo;s verification sentences against cues and surfaces at most three memories. Gate: on replay, more
+   of the 35 surface at their moment, with false surfacings per session reported and below an agreed ceiling.</li>
+<li><strong><code>ws</code> writes, time and history.</strong> <code>ws</code> becomes the normal writer; the debrief, the dream wake and the memory hook
+   use it; valid time, the history table, contradiction closing and supersession start here. Gate: two weeks with
+   zero disagreement between the database and the files.</li>
+<li><strong>First project ontology,</strong> in parallel with phases 1 to 5. RideCare billing in ridecare-main, from the ontology
+   assessment&rsquo;s build plan: the billing model, contract examples as tests, and one typed action checked by an
+   assertion plane. Gate: the examples catch planted pricing errors.</li>
+<li><strong>Terms as you go.</strong> Term capture in the debrief, <code>same_as</code> and cluster proposals in the dream wake, curator
+   acceptance. Gate: over a month, the curator accepts at least 70% of proposals, and rejection reasons feed the
+   capture prompt.</li>
+<li><strong>The template.</strong> <code>ws setup</code>, documentation, the empty schema and the fallback. Gate: a fresh machine installs and
+   writes its first memory with one command.</li>
 </ol>
 <p>The pieces built this month fold in. The context-loading assembler reads the database. The nightly memory linter&rsquo;s
-checks become database constraints plus a lint of the views. The LinkML trial&rsquo;s check script becomes CI for project
+checks become <code>ws</code> validation plus a lint of the files. The LinkML trial&rsquo;s check script becomes CI for project
 ontologies.</p>
-<h2>Six decisions are open</h2>
+<h2>Seven decisions, with my recommendations</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sync model</td>
+<td>A now, B with a second machine</td>
+</tr>
+<tr>
+<td>Team memory</td>
+<td>Ontologies now, lessons later</td>
+</tr>
+<tr>
+<td>Embedding model</td>
+<td>Chosen by the phase 3 test</td>
+</tr>
+<tr>
+<td>Client curators</td>
+<td>Jaime approves; client reviews</td>
+</tr>
+<tr>
+<td>Template Postgres</td>
+<td>Docker, native optional</td>
+</tr>
+<tr>
+<td>Echo1</td>
+<td>After phase 6 proves out</td>
+</tr>
+<tr>
+<td>RideCare billing timing</td>
+<td>In parallel with phases 1 to 5</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li><strong>Team memory.</strong> Whether team-lib gets shared lessons, or holds ontologies only.</li>
-<li><strong>Embedding model.</strong> Which local model; it needs an install approval.</li>
-<li><strong>Client curators.</strong> Who at RideCare accepts billing terms, and through what review (a prez page with comments
-  is the default).</li>
-<li><strong>Docker or native Postgres</strong> as the default for template users.</li>
-<li><strong>Echo1.</strong> When, and whether, its owner wants it to join.</li>
-<li><strong>Order.</strong> Whether phase 5 (RideCare billing) runs in parallel with phases 1 to 4, since it is the measurable payoff.</li>
+<li><strong>Client curators.</strong> RideCare&rsquo;s billing lead reviews billing terms on a prez page with comments, and Jaime approves
+  them into the ontology.</li>
+<li><strong>Graphiti itself</strong> is not adopted. Its capabilities are rebuilt in Postgres, so the curated model, one schema and
+  the simple install all hold. Automatic building from raw conversation stays possible later as a proposal source.</li>
 </ul>
 <h2>Six risks need watching</h2>
 <ul>
 <li><strong>A server dependency.</strong> Mitigated by the text views and grep fallback; measured by sessions that hit the fallback.</li>
-<li><strong>Two sources during the shadow phase.</strong> The files stay the record until phase 4&rsquo;s gate passes, so there is never a
-  question of which one wins.</li>
+<li><strong>Files and database disagreeing.</strong> The files win until phase 5&rsquo;s gate passes, and ingest reports every file it
+  cannot load.</li>
 <li><strong>Over-building ontology.</strong> Narrow domains, proposals only from real use, and a curator on every term.</li>
-<li><strong>Embedding cost.</strong> Embeddings refresh only for changed records; the first full run takes minutes on this CPU.</li>
+<li><strong>Embedding cost.</strong> Embeddings refresh only for changed records; the first full run is measured in phase 3.</li>
 <li><strong>Breaking what works.</strong> The policy, the dream cycle and current-state rendering have months of tuning behind
   them. Each moves only when its output from the database matches its output from the files.</li>
 <li><strong>Template complexity.</strong> Phase 7&rsquo;s gate is a fresh-machine install, and the fallback keeps the workspace usable
@@ -596,7 +889,8 @@ ontologies.</p>
   constraints native in PG18, pgvector for vectors, and the widest use among agent-memory systems (Letta, Mem0,
   Cognee&rsquo;s single-Postgres mode). Dolt has native diffs but beta vectors; Doltgres reached 1.0 in August and is worth
   revisiting in 2027.</li>
-<li><strong>The field&rsquo;s main open problem is supersession,</strong> which the temporal model addresses directly.</li>
+<li><strong>Supersession is the open problem StateMemBench (arXiv 2608.19652) measured:</strong> most memory systems return a
+  replaced fact. Valid-time columns and <code>supersedes</code> edges record each replacement explicitly.</li>
 </ul>
 <h2>Sources</h2>
 <ul>
