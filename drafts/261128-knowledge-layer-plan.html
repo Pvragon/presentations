@@ -6,7 +6,7 @@
 <meta name="prez-comments" content="on">
 <meta name="prez-date" content="2026-11-28">
 <meta name="prez-topic" content="AI workspace">
-<meta name="prez-summary" content="The AI workspace update plan: memory and ontology as one knowledge layer built on Postgres, Graphiti capabilities rebuilt, scoped core/team/project, synced by git, built in eight gated phases.">
+<meta name="prez-summary" content="The AI workspace update plan: memory and ontology as one knowledge layer built on Postgres, Graphiti capabilities rebuilt, scoped core/team/project, synced by git with verified sync, built in seven gated phases.">
 
 <title>One knowledge layer for the AI workspace</title>
 <link rel="icon" href="data:image/png;base64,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">
@@ -158,7 +158,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.2.1</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.3.0</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -173,13 +173,13 @@ rules are drawn from lessons and documents, so the two belong in one system. The
   between them. It generates the Postgres tables, the JSON Schema the write command checks, and the documentation.</li>
 <li><strong>One write command.</strong> <code>ws</code> validates every write against the schema, writes the typed text file and the database
   row together, and stamps the creation time. Edits made outside it are ingested and checked.</li>
-<li><strong>Recommended: git syncs the typed files</strong> (Jaime has not chosen yet). Every record is a typed text file in its scope&rsquo;s repository. Git carries it between
-  worktrees, teammates and machines, and each machine&rsquo;s Postgres rebuilds from what arrives. One hosted Postgres as
-  the single record is the next step, when a second machine makes git sync painful.</li>
+<li><strong>Git syncs the typed files</strong> (decided 2026-11-28). Every record is a typed text file in its scope&rsquo;s repository. Git carries it between
+  worktrees, teammates and machines, and each machine&rsquo;s Postgres rebuilds from what arrives. Because sync is the point
+  of failure, it is checked on every pull, every session start and every night.</li>
 <li><strong>Three scopes for both.</strong> Core (an agent&rsquo;s cross-project lessons and the workspace&rsquo;s own ontology), team (shared
   ontologies such as billing or people), and project (each project&rsquo;s own memory and its own ontology).</li>
 <li><strong>Captured as work happens.</strong> The session debrief already writes lessons. It will also propose ontology terms and
-  rules, each with its source. The dream wake consolidates both, and a named curator accepts terms. Building memory
+  rules, each with its source. The dream wake consolidates both, and Jaime accepts terms. Building memory
   automatically from raw conversation can come later, as one more source of proposals.</li>
 <li><strong>One command to install.</strong> Anyone running the workspace gets Postgres with pgvector from one setup command. If the
   database is down, agents read the typed files, which is how memory works today.</li>
@@ -377,7 +377,7 @@ file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside ed
 <tr>
 <td>G-6</td>
 <td>Database-backed consolidation</td>
-<td>7</td>
+<td>6</td>
 </tr>
 <tr>
 <td>P-2</td>
@@ -392,7 +392,7 @@ file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside ed
 <tr>
 <td>In-the-moment capture</td>
 <td>Capture rules as they occur</td>
-<td>7</td>
+<td>6</td>
 </tr>
 <tr>
 <td>Recall in the moment</td>
@@ -424,7 +424,7 @@ file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside ed
 <li><strong>A memory record</strong> is dated experience with its Why: a lesson, a workstream, a reference, a person, a ruling. It
   can be superseded, and it is ranked by use.</li>
 <li><strong>An ontology term</strong> is a class, a relation, a controlled value or a rule. A charge kind is a term, and so is &ldquo;an
-  837P is only for each client&rsquo;s transport&rdquo;. A term has a definition, a source and a curator.</li>
+  837P is only for each client&rsquo;s transport&rdquo;. A term has a definition, a source and an acceptance by Jaime.</li>
 </ul>
 <h3>Three typed links connect memories and terms</h3>
 <ul>
@@ -455,7 +455,7 @@ that touched it, each with its date.</p>
 </tr>
 <tr>
 <td>Team</td>
-<td>Later</td>
+<td>Central context only</td>
 <td>Universal ontologies</td>
 <td>team-lib</td>
 </tr>
@@ -471,7 +471,7 @@ that touched it, each with its date.</p>
 <li><strong>Core</strong> is an agent&rsquo;s cross-project experience (Rowan&rsquo;s today, any agent&rsquo;s on another machine), plus the
   workspace&rsquo;s own ontology: functions, domains, memory kinds and the meta-schema itself.</li>
 <li><strong>Team</strong> holds ontologies more than one project uses: billing and claims concepts, people and organizations,
-  mappings to standard code sets such as FHIR and X12. Shared team lessons wait until a second person writes them.</li>
+  mappings to standard code sets such as FHIR and X12. Team scope holds ontologies and central domain context; it holds no lessons.</li>
 <li><strong>Project</strong> holds what is true only there. RideCare&rsquo;s billing ontology lives in ridecare-main; Deckwright&rsquo;s card
   ontology lives in deckwright.</li>
 </ul>
@@ -562,10 +562,10 @@ disagree, the term is the definition, and the nightly lint reports the lens.</p>
 <li><strong>At bootstrap,</strong> a project&rsquo;s first ontology is drafted from what already exists: LinkML&rsquo;s schema-automator infers
   terms from the project&rsquo;s data, and existing specifications such as RideCare&rsquo;s <code>fields.py</code> convert directly.</li>
 </ul>
-<h3>A curator accepts terms; tools check them</h3>
+<h3>Jaime accepts terms; tools check them</h3>
 <ul>
-<li><strong>The curator</strong> is named per scope: Jaime for core and team, the project owner for a project, and the client&rsquo;s
-  staff for client business terms such as a payer&rsquo;s rules.</li>
+<li><strong>Jaime reviews and accepts</strong> every term and rule, in every scope, client business terms included. Proposals
+  arrive on a prez page with comments.</li>
 <li><strong>The dream wake</strong> clusters lessons that keep touching the same idea and proposes a term or rule for them. It flags
   near-duplicate terms and synonyms, and checks drafted terms with a second model family, whose disagreements mark
   likely errors.</li>
@@ -620,7 +620,7 @@ share.</p>
 <tr>
 <td>Entity resolution</td>
 <td><code>same_as</code> edges, synonyms</td>
-<td>7</td>
+<td>6</td>
 </tr>
 <tr>
 <td>Hybrid search</td>
@@ -630,7 +630,7 @@ share.</p>
 <tr>
 <td>Community summaries</td>
 <td>Dream-wake cluster records</td>
-<td>7</td>
+<td>6</td>
 </tr>
 <tr>
 <td>Episodes</td>
@@ -652,15 +652,17 @@ share.</p>
 <ul>
 <li><strong>Contradiction.</strong> When <code>ws</code> writes a structured fact whose subject and predicate match a current fact with a
   different value, it closes the old version&rsquo;s valid time and links the two. For prose lessons, the dream wake looks
-  for conflicting pairs and proposes a <code>supersedes</code> link for the curator.</li>
+  for conflicting pairs and proposes a <code>supersedes</code> link for Jaime.</li>
 <li><strong>Entity resolution.</strong> A term lists its synonyms (&ldquo;David&rdquo;, &ldquo;David Roberts&rdquo;, &ldquo;DR&rdquo;). The dream wake proposes <code>same_as</code>
-  links where embeddings and names nearly match, and the curator accepts them.</li>
+  links where embeddings and names nearly match, and Jaime accepts them.</li>
 <li><strong>Hybrid search.</strong> One query ranks by full text and by vectors, expands one hop along typed edges, and fuses the
   rankings by reciprocal rank (each result scores by its position in each list).</li>
 </ul>
 <h3>Semantic search is built and tuned on our own misses</h3>
-<p>A small local embedding model keeps memory text on the machine, since memory
-holds client details. Phase 3 picks the model by testing two or three small models that run on this machine&rsquo;s CPU.
+<p>A local embedding model keeps memory text on the machine, since memory holds client details. Phase 3 picks it from
+the research first: the best-ranked retrieval models on public benchmarks (such as the MTEB retrieval leaderboard)
+that run on this machine&rsquo;s CPU, with independent results preferred over vendor claims. Our own replay set then
+confirms the choice on our data.
 The fusion weights between keyword and semantic ranking come from the same test. Without a model, search falls back
 to full text alone.</p>
 <h3>One schema generates the rest</h3>
@@ -685,10 +687,28 @@ secret and health-data scan, updates the row, and reports what fails instead of 
 <li><strong>Diffs and review stay in git.</strong> The debrief commits the files as it commits memory today.</li>
 <li><strong>Teammates without the database</strong> read and edit the files, and their edits are ingested where a database runs.</li>
 <li><strong>If the database is down,</strong> agents search the files with grep, which is today&rsquo;s behaviour. No session blocks.</li>
-<li><strong>Team repos keep their own rules.</strong> A project&rsquo;s files commit in that project&rsquo;s repository under its normal flow;
-  Echo1 joins only when its owner agrees.</li>
+<li><strong>Team repos keep their own rules.</strong> A project&rsquo;s files commit in that project&rsquo;s repository under its normal flow.</li>
 </ul>
-<h3>Three ways to sync, and when to move</h3>
+<h3>Sync is the point of failure, so it is checked everywhere</h3>
+<p>Git sync is the chosen design (option A), and it fails silently if a pull lands without an ingest.</p>
+<ul>
+<li><strong>Ingest on every route.</strong> Git hooks run <code>ws ingest</code> after merge, checkout and rebase in every checkout and
+  worktree that <code>ws setup</code> registers. A file watcher catches edits made outside git.</li>
+<li><strong>Every ingest records the commit it loaded.</strong> <code>ws status</code> compares that commit with each repository&rsquo;s current
+  commit. At session start a hook runs it and warns in the first message if the database is behind or ahead.</li>
+<li><strong>A nightly full reconcile.</strong> The dream cycle rebuilds into a scratch database from the files and compares it with
+  the live one. Any difference is a critical finding in the inbox.</li>
+<li><strong>Repositories stay current.</strong> The nightly infrastructure audit reports any scope repository that is behind or
+  ahead of its remote for more than a day.</li>
+<li><strong>Conflicts are refused and left for a person.</strong> One file per record keeps merge conflicts rare. A file with conflict markers
+  or a failed parse is refused by ingest, named in a finding, and left for a person.</li>
+<li><strong>Scripted failure tests.</strong> Phase 2&rsquo;s gate includes scripted scenarios, each of which must pass and must fail
+  when broken: a pull bringing new files, an edit in a worktree, a teammate&rsquo;s edit, a merge conflict, a deleted
+  file, and the database down.</li>
+<li><strong>Measured after.</strong> The nightly reconcile counts differences; the target is zero, and any non-zero night is
+  investigated.</li>
+</ul>
+<h3>Two other sync options, for later</h3>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -701,7 +721,7 @@ secret and health-data scan, updates the row, and reports what fails instead of 
 <tr>
 <td>A. Git syncs files</td>
 <td>Typed files</td>
-<td>Now</td>
+<td>Chosen</td>
 </tr>
 <tr>
 <td>B. One hosted Postgres</td>
@@ -740,7 +760,7 @@ ingest into the merge step.</p>
 <li><strong>The template</strong> (the published ai-workspace reference) ships <code>ws setup</code> and an empty schema, so a new user&rsquo;s first
   debrief writes into it.</li>
 </ul>
-<h2>Build in eight phases, each with a gate</h2>
+<h2>Build in seven phases, each with a gate</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -777,16 +797,11 @@ ingest into the merge step.</p>
 </tr>
 <tr>
 <td>6</td>
-<td>RideCare ontology</td>
-<td>Examples catch planted errors</td>
-</tr>
-<tr>
-<td>7</td>
 <td>Terms as you go</td>
 <td>70% of proposals accepted</td>
 </tr>
 <tr>
-<td>8</td>
+<td>7</td>
 <td>Template</td>
 <td>Fresh install works first time</td>
 </tr>
@@ -796,8 +811,9 @@ ingest into the merge step.</p>
 <li><strong>Meta-schema.</strong> LinkML schema for memory kinds, term kinds, relations, scopes and time. Run the validator on every
    existing memory, read-only. Gate: it runs on all 1,318, and every exception is listed; that list is the
    migration&rsquo;s to-do list.</li>
-<li><strong>Postgres and ingest.</strong> Install Postgres 18 with pgvector here, and build <code>ws ingest</code> and <code>ws rebuild</code>. Gate:
-   exporting the rebuilt database reproduces the typed files exactly, after normalization.</li>
+<li><strong>Postgres, ingest and sync checks.</strong> Install Postgres 18 with pgvector here, and build <code>ws ingest</code>, <code>ws rebuild</code>,
+   <code>ws status</code>, the git hooks and the nightly reconcile. Gate: exporting the rebuilt database reproduces the typed files
+   exactly, after normalization, and every sync scenario passes and fails as designed.</li>
 <li><strong>Search.</strong> Full text, pgvector, edge expansion and fused ranking behind a <code>recall</code> tool, for agents and for the
    context assembler&rsquo;s slices. First pull the in-the-moment sentence for each of the 35 recorded misses from its
    transcript, and add negative controls (sentences where no memory should surface). Gate: more of the 35 found in
@@ -809,42 +825,41 @@ ingest into the merge step.</p>
 <li><strong><code>ws</code> writes, time and history.</strong> <code>ws</code> becomes the normal writer; the debrief, the dream wake and the memory hook
    use it; valid time, the history table, contradiction closing and supersession start here. Gate: two weeks with
    zero disagreement between the database and the files.</li>
-<li><strong>First project ontology,</strong> in parallel with phases 1 to 5. RideCare billing in ridecare-main, from the ontology
-   assessment&rsquo;s build plan: the billing model, contract examples as tests, and one typed action checked by an
-   assertion plane. Gate: the examples catch planted pricing errors.</li>
-<li><strong>Terms as you go.</strong> Term capture in the debrief, <code>same_as</code> and cluster proposals in the dream wake, curator
-   acceptance. Gate: over a month, the curator accepts at least 70% of proposals, and rejection reasons feed the
+<li><strong>Terms as you go.</strong> Term capture in the debrief, <code>same_as</code> and cluster proposals in the dream wake, and
+   Jaime&rsquo;s acceptance. Gate: over a month, Jaime accepts at least 70% of proposals, and rejection reasons feed the
    capture prompt.</li>
 <li><strong>The template.</strong> <code>ws setup</code>, documentation, the empty schema and the fallback. Gate: a fresh machine installs and
    writes its first memory with one command.</li>
 </ol>
+<p>The first project ontology is RideCare billing, built in ridecare-main from the ontology assessment&rsquo;s build plan the
+next time RideCare work resumes. It uses the same schema and checks, and needs none of the phases above to start.</p>
 <p>The pieces built this month fold in. The context-loading assembler reads the database. The nightly memory linter&rsquo;s
 checks become <code>ws</code> validation plus a lint of the files. The LinkML trial&rsquo;s check script becomes CI for project
 ontologies.</p>
-<h2>Seven decisions, with my recommendations</h2>
+<h2>Decisions made on 2026-11-28</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Decision</th>
-<th>Recommendation</th>
+<th>Ruling</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Sync model</td>
-<td>A now, B with a second machine</td>
+<td>Record and sync</td>
+<td>Git syncs typed files (A)</td>
 </tr>
 <tr>
-<td>Team memory</td>
-<td>Ontologies now, lessons later</td>
+<td>Team scope</td>
+<td>Ontologies and central context</td>
 </tr>
 <tr>
 <td>Embedding model</td>
-<td>Chosen by the phase 3 test</td>
+<td>Best by research, confirmed locally</td>
 </tr>
 <tr>
-<td>Client curators</td>
-<td>Jaime approves; client reviews</td>
+<td>Term review</td>
+<td>Jaime reviews everything</td>
 </tr>
 <tr>
 <td>Template Postgres</td>
@@ -852,29 +867,28 @@ ontologies.</p>
 </tr>
 <tr>
 <td>Echo1</td>
-<td>After phase 6 proves out</td>
+<td>Out of scope</td>
 </tr>
 <tr>
-<td>RideCare billing timing</td>
-<td>In parallel with phases 1 to 5</td>
+<td>RideCare ontology</td>
+<td>Next time RideCare work resumes</td>
+</tr>
+<tr>
+<td>Graphiti</td>
+<td>Capabilities rebuilt in Postgres</td>
 </tr>
 </tbody>
 </table></div>
+<h2>Seven risks need watching</h2>
 <ul>
-<li><strong>Client curators.</strong> RideCare&rsquo;s billing lead reviews billing terms on a prez page with comments, and Jaime approves
-  them into the ontology.</li>
-<li><strong>Graphiti itself</strong> is not adopted. Its capabilities are rebuilt in Postgres, so the curated model, one schema and
-  the simple install all hold. Automatic building from raw conversation stays possible later as a proposal source.</li>
-</ul>
-<h2>Six risks need watching</h2>
-<ul>
+<li><strong>Sync failing silently.</strong> Covered by the checks above; measured by the nightly reconcile&rsquo;s difference count.</li>
 <li><strong>A server dependency.</strong> Mitigated by the typed files and grep fallback; measured by sessions that hit the fallback.</li>
 <li><strong>Files and database disagreeing.</strong> The files are the record; ingest reports every file it cannot load.</li>
-<li><strong>Over-building ontology.</strong> Narrow domains, proposals only from real use, and a curator on every term.</li>
+<li><strong>Over-building ontology.</strong> Narrow domains, proposals only from real use, and Jaime&rsquo;s acceptance on every term.</li>
 <li><strong>Embedding cost.</strong> Embeddings refresh only for changed records; the first full run is measured in phase 3.</li>
 <li><strong>Breaking what works.</strong> The policy, the dream cycle and current-state rendering have months of tuning behind
   them. Each moves only when its output from the database matches its output from the files.</li>
-<li><strong>Template complexity.</strong> Phase 8&rsquo;s gate is a fresh-machine install, and the fallback keeps the workspace usable
+<li><strong>Template complexity.</strong> Phase 7&rsquo;s gate is a fresh-machine install, and the fallback keeps the workspace usable
   without the database.</li>
 </ul>
 <h2>The evidence behind the plan</h2>
