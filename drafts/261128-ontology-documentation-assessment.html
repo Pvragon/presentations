@@ -398,26 +398,29 @@ starts from.</p>
   and links between tables become foreign keys. <code>enrich-using-llm</code> has a model write missing descriptions, and
   <code>annotate-schema</code> maps terms to existing ontology IDs through the Ontology Access Kit. It bootstraps a draft from
   a client&rsquo;s real data in minutes.</li>
-<li><strong>DRAGON-AI</strong> (Journal of Biomedical Semantics, October 2024) uses retrieval-augmented generation to draft terms,
+<li><strong>DRAGON-AI</strong> (Journal of Biomedical Semantics, October 2024, arXiv 2312.10904) uses retrieval-augmented generation to draft terms,
   definitions and logical relations, and takes instructions as GitHub issues. Over ten ontologies, its relations
   came close to a reasoner&rsquo;s precision, and its definitions scored below human ones. The authors conclude that
   expert curators must still drive the process.</li>
-<li><strong>Ontogenia</strong> (March 2025) drafts an ontology one competency question at a time, a competency question being a
+<li><strong>Ontogenia</strong> (March 2025, arXiv 2503.05388) drafts an ontology one competency question at a time, a competency question being a
   question the ontology must be able to answer. With o1-preview it beat novice ontology engineers, but mistakes
   and uneven quality persisted.</li>
 <li><strong>The Neo4j data-modeling MCP server and Palantir MCP</strong> let an agent design or change the model in conversation.
   Neo4j&rsquo;s exports OWL Turtle and Pydantic, and Palantir&rsquo;s writes only into Foundry.</li>
-<li><strong>Inferred-graph tools</strong> extract entities and relations from text with no schema. The schema-guided extraction
-  studies above found their typing inconsistent, which rules them out as the owner of billing terms.</li>
+<li><strong>Inferred-graph tools</strong> extract entities and relations from text with no schema. Without a schema, their types
+  are whatever the model chose, which cannot be audited against a contract. That rules them out as the owner of
+  billing terms.</li>
 </ul>
-<p>We already run this pattern. The RideCare workbook&rsquo;s extraction brief (<code>03-extraction-brief.md</code> beside <code>fields.py</code>)
-had agents read each contract and fill every field with the quoted clause and page. A person then reviewed the
-results. The long-run design adds the missing gate: agents write records only through a validated command.</p>
+<p>We already run the extraction half. Under the RideCare workbook&rsquo;s extraction brief (<code>03-extraction-brief.md</code> beside
+<code>fields.py</code>), agents filled every field of a fixed, human-written schema with the quoted clause and page. Agent
+review rounds then checked the answers, and Jaime ruled on what remained. Drafting the schema itself would be new.
+The long-run design adds the missing gate: agents write records only through a validated command.</p>
 <p>The workable loop for both uses has four steps:</p>
 <ol>
 <li>Bootstrap the draft schema from real data with schema-automator.</li>
 <li>An agent proposes each new term, definition or rule as a pull request, citing its source.</li>
-<li><code>linkml-validate</code> and the linter for cited IDs run in CI, so a change that breaks a rule cannot merge.</li>
+<li><code>linkml-validate</code> and the linter for cited IDs (ours to write) run in CI, so a change that breaks a rule cannot
+   merge.</li>
 <li>A named curator approves the meaning: Jaime for the workspace, the client&rsquo;s billing lead for client terms.</li>
 </ol>
 <h2>Four camps lead different parts of the market</h2>
@@ -1127,49 +1130,49 @@ adds machine checks. LinkML meets all three, two of them with a small addition.<
 </ul>
 <h2>Sources</h2>
 <ul>
-<li>Palantir Q3 2026 results, SEC 8-K: https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000045/a2026q3ex991pressrelease.htm</li>
-<li>Palantir Ontology MCP: https://palantir.com/docs/foundry/ontology-mcp</li>
-<li>Palantir ontology export: https://palantir.com/docs/foundry/ontology-manager/export-import/</li>
-<li>Palantir community thread on RDF export: https://community.palantir.com/t/is-there-a-native-rdf-or-owl-export-for-the-ontology/7187</li>
-<li>Neo4j 2026.06.0 release notes (graph types): https://neo4j.com/release-notes/database/neo4j-2026-06-0/</li>
-<li>Neo4j ARR, TechCrunch 2024-11-19: https://techcrunch.com/2024/11/19/database-startup-neo4j-embraces-ai-to-supercharge-growth</li>
-<li>Emil Eifrem, &ldquo;Thinner Agents on a Smarter Substrate&rdquo;, 2026-07-22: https://ai.engineer/talks/VGN22pPpb-8-thinner-agents-on-smarter-substrate-ontology-based</li>
-<li>ISO GQL: https://www.iso.org/standard/76120.html</li>
-<li>Kuzu archived: https://www.theregister.com/2025/10/14/kuzudb_abandoned/</li>
-<li>Apache AGE release notes: https://age.apache.org/release-notes</li>
-<li>RDF 1.2 Concepts: https://www.w3.org/TR/rdf12-concepts/</li>
-<li>SHACL 1.2 Core draft: https://www.w3.org/TR/2026/WD-shacl12-core-20260828/</li>
-<li>Protégé releases: https://github.com/protegeproject/protege-distribution/releases</li>
-<li>Ontology Development Kit: https://github.com/INCATools/ontology-development-kit/releases</li>
-<li>pySHACL: https://pypi.org/project/pyshacl/</li>
-<li>Graphwise merger: https://www.bigdatawire.com/this-just-in/semantic-web-company-and-ontotext-merge-to-create-knowledge-graph-and-ai-powerhouse-graphwise</li>
-<li>Apache Ossie: https://ossie.apache.org/updates/</li>
-<li>Fivetran and dbt Labs merger: https://www.businesswire.com/news/home/20251013172495/en/</li>
-<li>Microsoft Fabric IQ: https://learn.microsoft.com/fabric/iq/overview</li>
-<li>LinkML on PyPI: https://pypi.org/pypi/linkml/json</li>
-<li>LinkML generators: https://linkml.io/linkml/generators/index.html</li>
-<li>LinkML rules: https://linkml.io/linkml/schemas/advanced.html</li>
-<li>OntoGPT: https://github.com/monarch-initiative/ontogpt</li>
-<li>data.world knowledge-graph benchmark: https://arxiv.org/abs/2311.07509</li>
-<li>dbt semantic layer benchmark, 2026: https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026</li>
-<li>Paired semantic-layer benchmark: https://arxiv.org/abs/2604.25149</li>
-<li>State tracking in agent memory: https://arxiv.org/abs/2608.19652</li>
-<li>Zep and Graphiti: https://arxiv.org/abs/2501.13956</li>
-<li>Drizzle migrations: https://orm.drizzle.team/docs/migrations</li>
-<li>Ash policies: https://ash.hexdocs.pm/policies.html</li>
-<li>ZenStack: https://github.com/zenstackhq/zenstack</li>
-<li>Hasura v3 engine: https://hasura.io/blog/announcing-open-source-hasura-graphql-engine-v3</li>
-<li>Hasura command permissions: https://hasura.io/docs/3.0/auth/permissions/command-permissions</li>
-<li>TypeDB functions and rules: https://typedb.com/docs/typeql-reference/functions/functions-vs-rules/</li>
-<li>Ontop: https://ontop-vkg.org/guide/</li>
-<li>schema-automator: https://github.com/linkml/schema-automator</li>
-<li>DRAGON-AI: https://arxiv.org/abs/2312.10904</li>
-<li>Ontogenia: https://arxiv.org/abs/2503.05388</li>
-<li>MCP joins the Agentic AI Foundation: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/</li>
-<li>Cedar in the CNCF: https://www.cncf.io/projects/cedar/</li>
-<li>OPA graduation: https://cncf.io/announcements/2021/02/04/cloud-native-computing-foundation-announces-open-policy-agent-graduation/</li>
-<li>Operaton: https://github.com/operaton/operaton</li>
-<li>Hallucination and ontology size: https://arxiv.org/abs/2410.09244</li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000045/a2026q3ex991pressrelease.htm">Palantir Q3 2026 results, SEC 8-K</a></li>
+<li><a href="https://palantir.com/docs/foundry/ontology-mcp">Palantir Ontology MCP</a></li>
+<li><a href="https://palantir.com/docs/foundry/ontology-manager/export-import/">Palantir ontology export</a></li>
+<li><a href="https://community.palantir.com/t/is-there-a-native-rdf-or-owl-export-for-the-ontology/7187">Palantir community thread on RDF export</a></li>
+<li><a href="https://neo4j.com/release-notes/database/neo4j-2026-06-0/">Neo4j 2026.06.0 release notes (graph types)</a></li>
+<li><a href="https://techcrunch.com/2024/11/19/database-startup-neo4j-embraces-ai-to-supercharge-growth">Neo4j ARR, TechCrunch 2024-11-19</a></li>
+<li><a href="https://ai.engineer/talks/VGN22pPpb-8-thinner-agents-on-smarter-substrate-ontology-based">Emil Eifrem, &ldquo;Thinner Agents on a Smarter Substrate&rdquo;, 2026-07-22</a></li>
+<li><a href="https://www.iso.org/standard/76120.html">ISO GQL</a></li>
+<li><a href="https://www.theregister.com/2025/10/14/kuzudb_abandoned/">Kuzu archived</a></li>
+<li><a href="https://age.apache.org/release-notes">Apache AGE release notes</a></li>
+<li><a href="https://www.w3.org/TR/rdf12-concepts/">RDF 1.2 Concepts</a></li>
+<li><a href="https://www.w3.org/TR/2026/WD-shacl12-core-20260828/">SHACL 1.2 Core draft</a></li>
+<li><a href="https://github.com/protegeproject/protege-distribution/releases">Protégé releases</a></li>
+<li><a href="https://github.com/INCATools/ontology-development-kit/releases">Ontology Development Kit</a></li>
+<li><a href="https://pypi.org/project/pyshacl/">pySHACL</a></li>
+<li><a href="https://www.bigdatawire.com/this-just-in/semantic-web-company-and-ontotext-merge-to-create-knowledge-graph-and-ai-powerhouse-graphwise">Graphwise merger</a></li>
+<li><a href="https://ossie.apache.org/updates/">Apache Ossie</a></li>
+<li><a href="https://www.businesswire.com/news/home/20251013172495/en/">Fivetran and dbt Labs merger</a></li>
+<li><a href="https://learn.microsoft.com/fabric/iq/overview">Microsoft Fabric IQ</a></li>
+<li><a href="https://pypi.org/pypi/linkml/json">LinkML on PyPI</a></li>
+<li><a href="https://linkml.io/linkml/generators/index.html">LinkML generators</a></li>
+<li><a href="https://linkml.io/linkml/schemas/advanced.html">LinkML rules</a></li>
+<li><a href="https://github.com/monarch-initiative/ontogpt">OntoGPT</a></li>
+<li><a href="https://arxiv.org/abs/2311.07509">data.world knowledge-graph benchmark</a></li>
+<li><a href="https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026">dbt semantic layer benchmark, 2026</a></li>
+<li><a href="https://arxiv.org/abs/2604.25149">Paired semantic-layer benchmark</a></li>
+<li><a href="https://arxiv.org/abs/2608.19652">State tracking in agent memory</a></li>
+<li><a href="https://arxiv.org/abs/2501.13956">Zep and Graphiti</a></li>
+<li><a href="https://orm.drizzle.team/docs/migrations">Drizzle migrations</a></li>
+<li><a href="https://ash.hexdocs.pm/policies.html">Ash policies</a></li>
+<li><a href="https://github.com/zenstackhq/zenstack">ZenStack</a></li>
+<li><a href="https://hasura.io/blog/announcing-open-source-hasura-graphql-engine-v3">Hasura v3 engine</a></li>
+<li><a href="https://hasura.io/docs/3.0/auth/permissions/command-permissions">Hasura command permissions</a></li>
+<li><a href="https://typedb.com/docs/typeql-reference/functions/functions-vs-rules/">TypeDB functions and rules</a></li>
+<li><a href="https://ontop-vkg.org/guide/">Ontop</a></li>
+<li><a href="https://github.com/linkml/schema-automator">schema-automator</a></li>
+<li><a href="https://arxiv.org/abs/2312.10904">DRAGON-AI</a></li>
+<li><a href="https://arxiv.org/abs/2503.05388">Ontogenia</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/">MCP joins the Agentic AI Foundation</a></li>
+<li><a href="https://www.cncf.io/projects/cedar/">Cedar in the CNCF</a></li>
+<li><a href="https://cncf.io/announcements/2021/02/04/cloud-native-computing-foundation-announces-open-policy-agent-graduation/">OPA graduation</a></li>
+<li><a href="https://github.com/operaton/operaton">Operaton</a></li>
+<li><a href="https://arxiv.org/abs/2410.09244">Hallucination and ontology size</a></li>
 </ul>
 <h3>Unverified facts</h3>
 <ul>
