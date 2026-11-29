@@ -158,7 +158,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.3.1</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.3.2</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -237,7 +237,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Hot index, archive</td>
 <td>Generated MEMORY.md</td>
-<td>Generated from a query</td>
+<td>Generated from snapshot and events</td>
 </tr>
 <tr>
 <td>Read reinforcement</td>
@@ -257,7 +257,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Consolidation, meditation</td>
 <td>Dream wake</td>
-<td>Same, reading the database</td>
+<td>Same; files if the database is down</td>
 </tr>
 <tr>
 <td>Lenses (T3)</td>
@@ -307,7 +307,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>New band, pin, spacing</td>
 <td>Rerank rules</td>
-<td>Same rules, same query</td>
+<td>Same rules</td>
 </tr>
 <tr>
 <td>Reinforcement on edit and write</td>
@@ -327,7 +327,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Live-session skip in the dream</td>
 <td>File times</td>
-<td>Last write time in the database</td>
+<td>File times, unchanged</td>
 </tr>
 <tr>
 <td>Install and verify scripts</td>
@@ -338,7 +338,8 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 </table></div>
 <p>Lenses, identity and the always-on rules (T3 and T4) stay as files. They load by trigger or always, so a query adds
 nothing to how they are found. Two behaviours do change: reads append to an event log instead of rewriting each
-file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside edits ingested.</p>
+file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside edits ingested. The dream wake runs the same
+freshness check as <code>recall</code> before it consolidates, and works from the files when the database is down.</p>
 <h2>The roadmap&rsquo;s open items map onto the phases</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -416,7 +417,8 @@ file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside ed
 <li><strong>The August recall baseline</strong> answered 15 blind questions phrased in Jaime&rsquo;s words: 14 on a natural pass, 15
   on an exhaustive one. Body grep found all 15, and the auto-loaded index helped on one. Search must match that
   and cost less.</li>
-<li><strong>The 35 recorded repeat misses</strong> are the harder test, because each one is a moment when nothing went looking.</li>
+<li><strong>The 35 recorded repeat misses</strong> are the harder test, because in each one no memory search
+  ran at the moment the memory was needed.</li>
 </ul>
 <h2>Memory records link to the ontology terms they use</h2>
 <h3>Each kind of knowledge has its own record</h3>
@@ -432,7 +434,7 @@ file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside ed
   about the term Contract (Memorial) and the term Included miles.</li>
 <li><strong><code>evidenced_by</code>:</strong> every term and rule names the memories, documents or contract clauses that support it.</li>
 <li><strong><code>becomes</code>:</strong> a lesson that proves to hold turns into a rule. The memory stays, marked superseded, pointing to the
-  rule. This is the promotion path from the context-loading design, made into data.</li>
+  rule. The context-loading design&rsquo;s promotion path is recorded as this link.</li>
 </ul>
 <p>With those links, &ldquo;what do we know about Memorial&rsquo;s mileage&rdquo; returns the contract term, the rule, and every lesson
 that touched it, each with its date.</p>
@@ -480,7 +482,7 @@ folder belongs to that project. An ontology lives inside its domain&rsquo;s cont
 (<code>context/domains/&lt;domain&gt;/ontology/</code>), in the project or in team-lib, so its domain is known without a tag and the
 domain&rsquo;s generated <code>index.md</code> lists it. No scope or domain tag is written by hand. A project ontology imports the
 universal ones it uses, and a project term moves to team scope when a second project needs it.</p>
-<p>The levels slice exactly as the context-loading design specifies, now as queries:</p>
+<p>The levels slice exactly as the context-loading design specifies:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -572,7 +574,8 @@ never gets another project&rsquo;s rows, another branch&rsquo;s rows, stale rows
   folders with the database and ingests what changed, about a second for the whole corpus by the audit&rsquo;s prototype.
   A lesson the parent wrote ten seconds before the spawn is found.</li>
 <li><strong>In a worktree, <code>recall</code> also searches that worktree&rsquo;s own files,</strong> because its branch may hold lessons the main
-  checkout does not.</li>
+  checkout does not. Where the branch has its own copy of a record, the branch&rsquo;s file wins, and a record
+  the branch has deleted is dropped from the results.</li>
 <li><strong>When the database is down,</strong> <code>recall</code> falls back to grep over the same scope and says so in its output.</li>
 <li><strong><code>recall</code> ships as a command run through Bash, with an MCP wrapper,</strong> since MCP tools may not reach every kind of
   subagent.</li>
@@ -756,7 +759,7 @@ row, and reports what fails instead of dropping it. In projects, auto-memory is 
 stray per-project folders stays the backstop for writes outside any repository.</p>
 <p>One function validates everywhere: <code>ws validate</code> is called by <code>ws</code>, by ingest, by the memory write hook and by the
 nightly linter, so the checks cannot drift apart.</p>
-<h2>Git sync of typed files is the recommended start</h2>
+<h2>Git syncs the typed files, and each Postgres rebuilds</h2>
 <ul>
 <li><strong>One file per record,</strong> in its scope&rsquo;s repository: markdown with typed frontmatter for memories, LinkML YAML for
   ontology terms. The files hold every field except access events, which travel in the nightly snapshot.</li>
@@ -837,7 +840,7 @@ ingest into the merge step.</p>
   other address. The database password lives in the secrets file, and the nightly dump goes
   to a git-ignored folder, never into a repository.</li>
 <li><strong>The read hook stays fast.</strong> It appends a line to a local event file in a few milliseconds and never waits on the
-  database; a background step loads the events. A database that is down costs a read nothing.</li>
+  database; a background step loads the events.</li>
 <li><strong>One database per machine,</strong> with scope on every row, so L1 can query across scopes and <code>recall</code> filters
   everyone else to their own.</li>
 <li><strong>The template</strong> (the published ai-workspace reference) ships <code>ws setup</code> and an empty schema, so a new user&rsquo;s first
