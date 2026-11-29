@@ -158,7 +158,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.2.0</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.2.1</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -173,7 +173,7 @@ rules are drawn from lessons and documents, so the two belong in one system. The
   between them. It generates the Postgres tables, the JSON Schema the write command checks, and the documentation.</li>
 <li><strong>One write command.</strong> <code>ws</code> validates every write against the schema, writes the typed text file and the database
   row together, and stamps the creation time. Edits made outside it are ingested and checked.</li>
-<li><strong>Git syncs the typed files.</strong> Every record is a typed text file in its scope&rsquo;s repository. Git carries it between
+<li><strong>Recommended: git syncs the typed files</strong> (Jaime has not chosen yet). Every record is a typed text file in its scope&rsquo;s repository. Git carries it between
   worktrees, teammates and machines, and each machine&rsquo;s Postgres rebuilds from what arrives. One hosted Postgres as
   the single record is the next step, when a second machine makes git sync painful.</li>
 <li><strong>Three scopes for both.</strong> Core (an agent&rsquo;s cross-project lessons and the workspace&rsquo;s own ontology), team (shared
@@ -184,7 +184,7 @@ rules are drawn from lessons and documents, so the two belong in one system. The
 <li><strong>One command to install.</strong> Anyone running the workspace gets Postgres with pgvector from one setup command. If the
   database is down, agents read the typed files, which is how memory works today.</li>
 </ul>
-<p>This plan replaces the &ldquo;keep the medium&rdquo; recommendation in the memory audit (draft v0.2).</p>
+<p>This plan keeps the memory audit&rsquo;s files-as-record and replaces its SQLite index with Postgres.</p>
 <h2>This is the substrate step the memory roadmap planned</h2>
 <p>The memory system has a roadmap, <code>backlog/260712-memory-system-framework.md</code>, which splits the system into three
 layers. Two of them are built; this plan delivers the third.</p>
@@ -217,7 +217,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Tiers T0 to T4</td>
 <td>Files and lenses</td>
-<td>Unchanged; T1, T2 in the database</td>
+<td>Unchanged; T1, T2 indexed in the database</td>
 </tr>
 <tr>
 <td>Short-term facts, residue</td>
@@ -526,7 +526,7 @@ knowledge that is structured.</p>
 <tbody>
 <tr>
 <td>A method</td>
-<td>A skill</td>
+<td>A skill, or a directive that orchestrates skills</td>
 </tr>
 <tr>
 <td>Prose true about a domain</td>
@@ -591,7 +591,8 @@ share.</p>
   August&rdquo; is a query.</li>
 <li><strong>Prose memories</strong> version through <code>supersedes</code> links, the way lessons are replaced today.</li>
 <li><strong>Access state:</strong> reads append to an event log, and the two-strength score is computed from it. A nightly snapshot
-  file carries the policy state into git, so a rebuild restores it.</li>
+  file carries the policy state into git, so a rebuild restores it. The dream wake on the primary machine is the
+  snapshot&rsquo;s only writer; elsewhere, events wait in the local log until they are merged.</li>
 <li><strong>Search:</strong> a full-text column and embedding columns on every record. Long files are split into chunks before
   embedding, and each embedding records its model and version, so a model change triggers a re-embed of only what
   it covers.</li>
@@ -673,9 +674,9 @@ validates against the schema, scans for secrets and health data, writes the type
 transaction. It stamps the creation time itself, which closes today&rsquo;s fault class: broken YAML, missing summaries
 and missing creation dates.</p>
 <p>Files still change by other routes: Claude Code&rsquo;s built-in memory, scripts run through Bash, a teammate&rsquo;s edit,
-and a <code>git pull</code>. A file watcher and the post-pull hook run <code>ws ingest</code> on each changed file. Ingest validates it,
-updates the row, and reports what fails instead of dropping it.</p>
-<h2>Git syncs the typed files, and each Postgres rebuilds</h2>
+and a <code>git pull</code>. A file watcher and the post-pull hook run <code>ws ingest</code> on each changed file. Ingest runs the same validation and the same
+secret and health-data scan, updates the row, and reports what fails instead of dropping it.</p>
+<h2>Git sync of typed files is the recommended start</h2>
 <ul>
 <li><strong>One file per record,</strong> in its scope&rsquo;s repository: markdown with typed frontmatter for memories, LinkML YAML for
   ontology terms. The files hold every field except access events, which travel in the nightly snapshot.</li>
@@ -804,7 +805,7 @@ ingest into the merge step.</p>
    answered.</li>
 <li><strong>Cue triggers.</strong> The three lens fixes, a <code>cue:</code> line on situation memories, and a claim-moment check that matches
    a draft reply&rsquo;s verification sentences against cues and surfaces at most three memories. Gate: on replay, more
-   of the 35 surface at their moment, with false surfacings per session reported and below an agreed ceiling.</li>
+   of the 35 surface at their moment, with false surfacings at most one per session on average across the replay set.</li>
 <li><strong><code>ws</code> writes, time and history.</strong> <code>ws</code> becomes the normal writer; the debrief, the dream wake and the memory hook
    use it; valid time, the history table, contradiction closing and supersession start here. Gate: two weeks with
    zero disagreement between the database and the files.</li>
@@ -867,14 +868,13 @@ ontologies.</p>
 </ul>
 <h2>Six risks need watching</h2>
 <ul>
-<li><strong>A server dependency.</strong> Mitigated by the text views and grep fallback; measured by sessions that hit the fallback.</li>
-<li><strong>Files and database disagreeing.</strong> The files win until phase 5&rsquo;s gate passes, and ingest reports every file it
-  cannot load.</li>
+<li><strong>A server dependency.</strong> Mitigated by the typed files and grep fallback; measured by sessions that hit the fallback.</li>
+<li><strong>Files and database disagreeing.</strong> The files are the record; ingest reports every file it cannot load.</li>
 <li><strong>Over-building ontology.</strong> Narrow domains, proposals only from real use, and a curator on every term.</li>
 <li><strong>Embedding cost.</strong> Embeddings refresh only for changed records; the first full run is measured in phase 3.</li>
 <li><strong>Breaking what works.</strong> The policy, the dream cycle and current-state rendering have months of tuning behind
   them. Each moves only when its output from the database matches its output from the files.</li>
-<li><strong>Template complexity.</strong> Phase 7&rsquo;s gate is a fresh-machine install, and the fallback keeps the workspace usable
+<li><strong>Template complexity.</strong> Phase 8&rsquo;s gate is a fresh-machine install, and the fallback keeps the workspace usable
   without the database.</li>
 </ul>
 <h2>The evidence behind the plan</h2>
