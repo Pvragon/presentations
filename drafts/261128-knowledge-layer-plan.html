@@ -158,7 +158,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.4.2</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.4.3</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -566,8 +566,9 @@ or nothing.</p>
 </table></div>
 <ul>
 <li><strong>The assembler reads the database,</strong> and falls back to the export files when the database is down, saying so in
-  the assembly record. It also supplies the project memory index, which replaces the <code>@memory/MEMORY.md</code> import in
-  each personal project&rsquo;s <code>CLAUDE.md</code>, so a worktree never loads the stale copy frozen on its branch. Every worktree
+  the assembly record. It also supplies the project memory index in both memory modes, from phase 2 on, which replaces
+  the <code>@memory/MEMORY.md</code> import in each personal project&rsquo;s <code>CLAUDE.md</code>, so a worktree never loads the stale copy
+  frozen on its branch, and a rollback never has to restore the import. Every worktree
   sees the same memory, and a lesson learned on one branch reaches the whole project at once.</li>
 <li><strong>Memory is never stale.</strong> <code>ws</code> writes the database first, or the spool and the export file together when the
   database is down, so a lesson the parent wrote ten seconds before a spawn is visible to every reader.</li>
@@ -668,7 +669,9 @@ disagree, the term is the definition, and the nightly lint reports the lens.</p>
 <li><strong><code>ws validate</code> requires them,</strong> and the index and registry builders read them, so an ontology appears in its
   domain&rsquo;s <code>index.md</code> like every other file.</li>
 <li><strong>Memory records keep their frontmatter in the export files,</strong> now generated from typed columns, so every field is
-  present and valid by construction.</li>
+  present and valid by construction. The export also writes each record&rsquo;s outgoing links (<code>about</code>, <code>supersedes</code>,
+  <code>becomes</code>, <code>same_as</code>) and its <code>valid_to</code> into its frontmatter, so the files can stand alone after a rollback. The
+  history table stays in the database and in the nightly dumps; the committed exports keep a daily copy in git.</li>
 </ul>
 <h3>Narrow ontologies, per decision domain</h3>
 <p>A universal ontology of everything fails, because meaning depends on the decision being made. Each ontology covers
@@ -833,8 +836,8 @@ time itself, which closes today&rsquo;s fault class: broken YAML, missing summar
   the live one. A failed drill is a critical finding.</li>
 <li><strong>Nothing is lost while it is down:</strong> writes spool with their export files, reads fall back to the export, and the
   assembler says which it used.</li>
-<li><strong>A no-database mode for template users.</strong> Spooled writes with their export files, plus a rerank that reads the
-  export, give a working memory with no database at all. <code>ws setup</code> says plainly which mode the machine is in.</li>
+<li><strong>A machine with no database runs <code>memory_mode: files</code>,</strong> today&rsquo;s behaviour: <code>ws</code> writes and validates the files
+  directly, with no spool and no warning. <code>ws setup</code> says plainly which mode the machine is in.</li>
 <li><strong>Scripted failure tests</strong> in phase 2&rsquo;s gate, each of which must pass and must fail when broken: the database down
   during a write, a restore from dump, a hand edit to an export file, a definition changed in a worktree, and a
   migration rolled back.</li>
@@ -871,8 +874,8 @@ rehearsed before it is needed.</p>
 <tbody>
 <tr>
 <td>2 to 4</td>
-<td>Database runs beside files</td>
-<td>Nothing to undo; files are the record</td>
+<td>Database beside files; read hook writes events</td>
+<td>Read hook back to frontmatter</td>
 </tr>
 <tr>
 <td>5</td>
@@ -888,15 +891,19 @@ rehearsed before it is needed.</p>
 </table></div>
 <ul>
 <li><strong>Until cutover, nothing depends on the database.</strong> Phases 2 to 4 add it beside today&rsquo;s files, which stay the
-  record, so turning it off changes nothing.</li>
+  record. The one changed writer is the read hook, which logs events instead of rewriting frontmatter; rerank adds
+  those events to the frontmatter values, so ranking stays live, and rollback switches the hook back.</li>
 <li><strong>The cutover is reversible because the export is current.</strong> <code>ws</code> refreshes each record&rsquo;s export file on every
-  write, so the files are never more than one write behind. <code>ws rollback</code> sets <code>memory_mode: files</code>, drains the spool
-  to the export, switches the assembler, rerank, current-state and the dream wake back to the files, turns off the
-  redirect hook, and restores the debrief&rsquo;s file-writing instructions, which stay in the repository beside the new
-  ones until the two-week gate passes.</li>
+  write, so the files are never more than one write behind. <code>ws rollback</code> first runs a full export, links, end dates and the
+  day&rsquo;s policy fields included, and drains the spool to it. Then it sets <code>memory_mode: files</code>, switches the assembler,
+  rerank, current-state and the dream wake back to the files, turns off the redirect hook, and restores the debrief&rsquo;s
+  file-writing instructions and postflight&rsquo;s commit list, which stay in the repository beside the new ones until the
+  two-week gate passes. The pre-merge check on <code>memory/</code> stays on in both modes.</li>
+<li><strong>Going forward again</strong> after a rollback reruns the one-time import, since writes made in files mode never reached
+  the database, and passes phase 5&rsquo;s first-day gate again.</li>
 <li><strong>Every phase starts from a git tag and a database dump,</strong> so code and data return to a known point together.</li>
 <li><strong>The rollback is rehearsed.</strong> Phase 5&rsquo;s gate includes running <code>ws rollback</code> on a copy and checking that
-  <code>MEMORY.md</code>, current-state and a sample of assembler slices come back identical.</li>
+  <code>MEMORY.md</code>, current-state, a sample of assembler slices and every record&rsquo;s links come back identical.</li>
 <li><strong>No point of no return during the two-week gate.</strong> The old file paths are deleted only after it passes.</li>
 </ul>
 <h2>Build in seven phases, each with a gate</h2>
@@ -948,14 +955,18 @@ rehearsed before it is needed.</p>
 </table></div>
 <ol>
 <li><strong>Meta-schema.</strong> LinkML schema for memory kinds, term kinds, relations, scopes and time. Run the validator on every
-   existing memory, read-only. Gate: it runs on every memory file, and every exception is listed; that list is the
-   migration&rsquo;s to-do list.</li>
+   existing memory, read-only. Teach the workspace tools LinkML&rsquo;s metadata: the version gate stamps <code>last_updated_on</code>
+   in ontology files, and the index and registry builders read <code>summary</code> from <code>annotations:</code>. Gate: the validator runs
+   on every memory file with every exception listed (that list is the migration&rsquo;s to-do list), and the three tools
+   handle the Sedgwick schema correctly.</li>
 <li><strong>Postgres, import, export and protection.</strong> Install Postgres 18 with pgvector here, and build the one-time
    import of every memory file, the export, the definitions loader, the spool, backups and the restore drill. The read
-   hook stops rewriting frontmatter here and writes events instead, so the files under test stop changing. Probe the
+   hook stops rewriting frontmatter here and writes events instead, and rerank adds the events to the frontmatter
+   values, so ranking stays live while the files under test stop changing. Probe the
    schema-diff tool, and whether the redirect hook&rsquo;s refusal overrides <code>allow_memory_writes</code> and leads the model to
    <code>ws</code> rather than a Bash heredoc. Gate:
-   importing the files and exporting them again reproduces them exactly, after normalization, the restore drill
+   importing the files and exporting them again reproduces them exactly, after normalization and leaving out the
+   policy fields, the restore drill
    passes, and every failure scenario passes and fails as designed.</li>
 <li><strong>Search.</strong> Full text, pgvector, edge expansion and fused ranking behind a scoped <code>recall</code> command, with its
    definition freshness check. First pull the in-the-moment sentence for each of the 35 recorded misses from its
@@ -972,8 +983,7 @@ rehearsed before it is needed.</p>
 <li><strong>Cutover.</strong> <code>ws</code> becomes the only writer of memory records. The session debrief&rsquo;s instructions and its postflight
    step are rewritten to write through <code>ws</code> (Subagent A and B by field update, the commit list from <code>ws</code>), and the
    redirect hook, the events table, valid time, the history table, contradiction closing and supersession start here.
-   The assembler, rerank, current-state and the dream wake read the database, and the assembler takes over the project
-   memory index from the <code>CLAUDE.md</code> imports. Gate: on the first day, <code>MEMORY.md</code>, current-state and a sample of assembler slices match
+   The assembler, rerank, current-state and the dream wake read the database. Gate: on the first day, <code>MEMORY.md</code>, current-state and a sample of assembler slices match
    what the files produced the day before, and a rehearsed <code>ws rollback</code> returns them identical. Then two weeks with
    no lost write, every spooled write loaded, the nightly export matching the database, and the restore drill
    passing.</li>
