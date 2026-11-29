@@ -158,7 +158,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.4.3</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.4.4</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -810,7 +810,9 @@ time itself, which closes today&rsquo;s fault class: broken YAML, missing summar
   it does today. Personal repositories push as usual; nothing goes to a team repository this way.</li>
 <li><strong>The export is never read back in,</strong> except through the nightly check&rsquo;s offer to load a hand edit.</li>
 <li><strong>Branches never carry memory.</strong> A pre-merge check refuses a merge that changes a personal project&rsquo;s <code>memory/</code>
-  folder, so merging an old branch cannot write stale files over the export.</li>
+  folder, so merging an old branch cannot write stale files over the export. From phase 2, the debrief&rsquo;s
+  <code>project_memory.sh</code> resolves the main checkout (the parent of <code>git rev-parse --git-common-dir</code>) instead of the
+  worktree, so in either memory mode a lesson debriefed in a worktree lands where the project index is read.</li>
 </ul>
 <h3>Definitions stay files and load one way</h3>
 <ul>
@@ -960,7 +962,8 @@ rehearsed before it is needed.</p>
    on every memory file with every exception listed (that list is the migration&rsquo;s to-do list), and the three tools
    handle the Sedgwick schema correctly.</li>
 <li><strong>Postgres, import, export and protection.</strong> Install Postgres 18 with pgvector here, and build the one-time
-   import of every memory file, the export, the definitions loader, the spool, backups and the restore drill. The read
+   import of every memory file, the export, the definitions loader, the spool, backups, the restore drill, the
+   pre-merge check on <code>memory/</code>, and the main-checkout fix to <code>project_memory.sh</code>. The read
    hook stops rewriting frontmatter here and writes events instead, and rerank adds the events to the frontmatter
    values, so ranking stays live while the files under test stop changing. Probe the
    schema-diff tool, and whether the redirect hook&rsquo;s refusal overrides <code>allow_memory_writes</code> and leads the model to
