@@ -158,7 +158,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.3.2</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.3.3</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -174,7 +174,8 @@ rules are drawn from lessons and documents, so the two belong in one system. The
 <li><strong>One write command.</strong> <code>ws</code> validates every write against the schema, writes the typed text file and the database
   row together, and stamps the creation time. Edits made outside it are ingested and checked.</li>
 <li><strong>Git syncs the typed files</strong> (decided 2026-11-28). Every record is a typed text file in its scope&rsquo;s repository. Git carries it between
-  worktrees, teammates and machines, and each machine&rsquo;s Postgres rebuilds from what arrives. Because sync is the point
+  worktrees and teammates, and Postgres rebuilds from what arrives. All work happens on one machine (Jaime
+  connects to it remotely). Because sync is the point
   of failure, it is checked on every pull, every session start and every night.</li>
 <li><strong>Three scopes for both.</strong> Core (an agent&rsquo;s cross-project lessons and the workspace&rsquo;s own ontology), team (shared
   ontologies such as billing or people), and project (each project&rsquo;s own memory and its own ontology).</li>
@@ -577,8 +578,9 @@ never gets another project&rsquo;s rows, another branch&rsquo;s rows, stale rows
   checkout does not. Where the branch has its own copy of a record, the branch&rsquo;s file wins, and a record
   the branch has deleted is dropped from the results.</li>
 <li><strong>When the database is down,</strong> <code>recall</code> falls back to grep over the same scope and says so in its output.</li>
-<li><strong><code>recall</code> ships as a command run through Bash, with an MCP wrapper,</strong> since MCP tools may not reach every kind of
-  subagent.</li>
+<li><strong><code>recall</code> ships as a command run through Bash, with an MCP wrapper.</strong> Agent-tool subagents see the parent&rsquo;s MCP
+  tools (checked 2026-11-28). A <code>claude -p</code> child that loads only project settings does not see user-level MCP
+  servers, so long-run workers use the command, or get the server passed with <code>--mcp-config</code>.</li>
 <li><strong>Subagents do not write.</strong> A subagent returns term candidates in its report and the parent proposes them. The
   debrief&rsquo;s helpers are the one exception, as today, and write through <code>ws</code>. <code>ws term propose</code> drops a proposal
   identical to one already open, so parallel workers cannot flood the review page.</li>
@@ -763,8 +765,8 @@ nightly linter, so the checks cannot drift apart.</p>
 <ul>
 <li><strong>One file per record,</strong> in its scope&rsquo;s repository: markdown with typed frontmatter for memories, LinkML YAML for
   ontology terms. The files hold every field except access events, which travel in the nightly snapshot.</li>
-<li><strong>Git is the sync between machines and people;</strong> on one machine, the files themselves are current the moment they
-  are written. The database loads each repository&rsquo;s main checkout. Worktrees are served from their own files, so a
+<li><strong>Git is the sync between people and between checkouts;</strong> on this machine, the files themselves are current the
+  moment they are written. The database loads each repository&rsquo;s main checkout. Worktrees are served from their own files, so a
   lesson on one branch never reaches a subagent on another.</li>
 <li><strong>Diffs and review stay in git.</strong> The debrief commits the files as it commits memory today.</li>
 <li><strong>Teammates without the database</strong> read and edit the files, and their edits are ingested where a database runs.</li>
@@ -810,7 +812,7 @@ nightly linter, so the checks cannot drift apart.</p>
 <tr>
 <td>B. One hosted Postgres</td>
 <td>Neon, branch per worktree</td>
-<td>A second machine runs daily</td>
+<td>Others share the memory</td>
 </tr>
 <tr>
 <td>C. Doltgres</td>
@@ -821,7 +823,8 @@ nightly linter, so the checks cannot drift apart.</p>
 </table></div>
 <ul>
 <li><strong>Option A</strong> keeps every capability in Postgres and needs no shared server.</li>
-<li><strong>Option B</strong> makes the database the single record for all of our machines. Neon runs PG18 with pgvector 0.8.1,
+<li><strong>Option B</strong> makes the database the single record for everyone who shares this memory, such as teammates or an
+  always-on background host. Neon runs PG18 with pgvector 0.8.1,
   branches a database per git branch through its GitHub integration, and signs a HIPAA business associate agreement
   on paid plans. It needs a network on every read and a rule for files edited outside it.</li>
 <li><strong>Option C</strong> is the closest to &ldquo;a database on GitHub&rdquo;: Doltgres databases push, pull and clone through DoltHub. It
@@ -907,8 +910,10 @@ ingest into the merge step.</p>
    35 sentences and 15 questions. Gate: <code>recall</code> finds more of the 35 than that grep, with no more false surfacings on
    the controls, and answers at least the 15 the baseline did.</li>
 <li><strong>Cue triggers.</strong> The three lens fixes, a <code>cue:</code> line on situation memories, and a claim-moment check that matches
-   a draft reply&rsquo;s verification sentences against cues and surfaces at most three memories. It needs a hook that sees a draft reply before it is sent; phase 4 probes
-   that the Stop hook can do this before building on it. Gate: on replay, more
+   a draft reply&rsquo;s verification sentences against cues and surfaces at most three memories. The Stop hook receives the
+   reply&rsquo;s text and can block it, so Claude continues and amends the reply (checked 2026-11-28). In an interactive
+   session the draft has usually been shown by then, so the check appends a correction; phase 4 tests whether the
+   <code>MessageDisplay</code> hook, which runs while text streams, can catch it earlier. Gate: on replay, more
    of the 35 surface at their moment, with false surfacings at most one per session on average across the replay set.</li>
 <li><strong><code>ws</code> writes, time and history.</strong> <code>ws</code> becomes the normal writer; the debrief, the dream wake and the memory hook
    use it; valid time, git-based recorded time, contradiction closing and supersession start here. Gate: two weeks with
@@ -924,6 +929,48 @@ next time RideCare work resumes. It uses the same schema and checks, and needs n
 <p>The pieces built this month fold in. The context-loading assembler keeps reading files; only <code>recall</code> reads the database. The nightly memory
 linter&rsquo;s checks become <code>ws validate</code> plus a lint of the files. The LinkML trial&rsquo;s check script becomes CI for project
 ontologies.</p>
+<h2>Claude Code behaviours the plan relies on, checked</h2>
+<p>Checked on Claude Code 2.1.332 on 2026-11-28, by live probes and the official documentation.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Behaviour</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent subagents see MCP tools</td>
+<td>Yes, all 322</td>
+</tr>
+<tr>
+<td><code>claude -p</code>, project settings only</td>
+<td>No user-level MCP servers</td>
+</tr>
+<tr>
+<td>SubagentStart injects context</td>
+<td>Yes, marker received</td>
+</tr>
+<tr>
+<td>Stop hook gets the reply text</td>
+<td>Yes, <code>last_assistant_message</code></td>
+</tr>
+<tr>
+<td>Stop hook can make Claude amend</td>
+<td>Yes, one extra pass</td>
+</tr>
+<tr>
+<td>Memory writes use the Write tool</td>
+<td>Yes, hooks see them</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Probes:</strong> <code>my-lib/runtime/.tmp/261128-platform-probe/</code> holds the hook scripts and logs. The memory-write probe was
+  refused permission to write Rowan&rsquo;s memory, and the folder&rsquo;s file count was unchanged.</li>
+<li><strong>Auto-memory&rsquo;s write path is undocumented.</strong> The probe shows a memory write passing through the Write tool in this
+  setup, where the workspace rules direct the path. It is worth re-checking after Claude Code updates.</li>
+</ul>
 <h2>Decisions made on 2026-11-28</h2>
 <div class="table-scroll"><table>
 <thead>
