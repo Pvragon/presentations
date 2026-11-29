@@ -6,7 +6,7 @@
 <meta name="prez-comments" content="on">
 <meta name="prez-date" content="2026-11-29">
 <meta name="prez-topic" content="AI workspace">
-<meta name="prez-summary" content="The AI workspace update plan: memory in Postgres, definitions in git, ontology integrated, Graphiti capabilities rebuilt, built in seven gated phases with one-step rollback.">
+<meta name="prez-summary" content="The AI workspace update plan: memory in Postgres or files (a permanent choice), definitions in git, ontology integrated, Graphiti capabilities rebuilt, seven gated phases with one-step rollback.">
 
 <title>One knowledge layer for the AI workspace</title>
 <link rel="icon" href="data:image/png;base64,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">
@@ -158,7 +158,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.4.5</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.5.0</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -862,6 +862,66 @@ by changing its database address.</p>
 <li><strong>The template</strong> (the published ai-workspace reference) ships <code>ws setup</code> and an empty schema, so a new user&rsquo;s first
   debrief writes into it.</li>
 </ul>
+<h2>Files mode and database mode are both permanent choices</h2>
+<p>Each person running the workspace chooses a memory mode and can keep it for good. Both are supported, documented and
+tested on every change.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Files mode</th>
+<th>Database mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory record</td>
+<td>Typed files in git</td>
+<td>Postgres</td>
+</tr>
+<tr>
+<td>Writes</td>
+<td><code>ws</code>, validated</td>
+<td><code>ws</code>, validated</td>
+</tr>
+<tr>
+<td>Install</td>
+<td>Nothing extra</td>
+<td>Postgres with pgvector</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Keyword (grep)</td>
+<td>Keyword, semantic, links</td>
+</tr>
+<tr>
+<td>Time questions</td>
+<td>Git history</td>
+<td>Valid time and history</td>
+</tr>
+<tr>
+<td>Ontology checks</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Subagent slices</td>
+<td>From files</td>
+<td>From the database</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>ws</code> is the one interface in both modes.</strong> In files mode it validates and writes the typed files directly; in
+  database mode it writes Postgres and the export. Skills, the debrief and the dream wake call <code>ws</code> and never need to
+  know the mode.</li>
+<li><strong>Switching is one command, either way.</strong> <code>ws mode postgres</code> imports the files and passes the first-day check;
+  <code>ws mode files</code> runs a full export and switches back. The phase 5 cutover and its rollback are this command,
+  so the rollback gets exercised in ordinary use.</li>
+<li><strong>Both modes run in every test.</strong> Each merge to team-lib runs the memory test suites and the clean-container
+  install in files mode and in database mode.</li>
+<li><strong>Files mode is the default</strong> for a fresh install, so a new user needs nothing beyond the workspace itself.</li>
+</ul>
 <h2>Teammates and the public repo keep today&rsquo;s behaviour</h2>
 <p>Most of the memory system lives in team-lib, which teammates pull, and <code>publish_public_reference.py</code> publishes
 team-lib to the public repository when run with <code>--apply</code>. So the build is isolated from both until it has proved
@@ -973,8 +1033,8 @@ rehearsed before it is needed.</p>
 </tr>
 <tr>
 <td>7</td>
-<td>Template</td>
-<td>Fresh install works first time</td>
+<td>Template and guides</td>
+<td>Fresh Windows and Mac installs</td>
 </tr>
 </tbody>
 </table></div>
@@ -1016,8 +1076,10 @@ rehearsed before it is needed.</p>
 <li><strong>Terms as you go.</strong> Term capture in the debrief, <code>same_as</code> and cluster proposals in the dream wake, and
    Jaime&rsquo;s acceptance. Gate: over a month, Jaime accepts at least 70% of proposals, and rejection reasons feed the
    capture prompt.</li>
-<li><strong>The template.</strong> <code>ws setup</code>, documentation, the empty schema and the fallback. Gate: a fresh machine installs and
-   writes its first memory with one command.</li>
+<li><strong>The template and install guides.</strong> <code>ws setup</code>, the empty schema, and guides in the public repository for choosing a
+   mode and installing database mode on Windows (Docker Desktop, or the native PostgreSQL installer with pgvector),
+   macOS (Postgres.app or Homebrew, or Docker Desktop) and Linux (the distribution&rsquo;s packages). Gate: a fresh Windows
+   machine and a fresh Mac each install in both modes and write a first memory by following the guides alone.</li>
 </ol>
 <p>The first project ontology is RideCare billing, built in ridecare-main from the ontology assessment&rsquo;s build plan the
 next time RideCare work resumes. It uses the same schema and checks, and needs none of the phases above to start.</p>
@@ -1093,6 +1155,14 @@ ontologies.</p>
 <tr>
 <td>Template Postgres</td>
 <td>Docker, native optional</td>
+</tr>
+<tr>
+<td>This machine</td>
+<td>Native Arch packages (PG 18.6, pgvector 0.8.7)</td>
+</tr>
+<tr>
+<td>Memory mode</td>
+<td>Files or database, a permanent per-user choice</td>
 </tr>
 <tr>
 <td>Echo1</td>
