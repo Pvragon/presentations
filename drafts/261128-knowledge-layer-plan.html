@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="prez-comments" content="on">
-<meta name="prez-date" content="2026-11-28">
+<meta name="prez-date" content="2026-11-29">
 <meta name="prez-topic" content="AI workspace">
-<meta name="prez-summary" content="The AI workspace update plan: memory and ontology as one knowledge layer built on Postgres, Graphiti capabilities rebuilt, scoped core/team/project, synced by git with verified sync, built in seven gated phases.">
+<meta name="prez-summary" content="The AI workspace update plan: memory in Postgres, definitions in git, ontology integrated, Graphiti capabilities rebuilt, built in seven gated phases.">
 
 <title>One knowledge layer for the AI workspace</title>
 <link rel="icon" href="data:image/png;base64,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">
@@ -158,34 +158,33 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.3.3</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.4.0</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
 <h2>Memory and ontology become one layer, built on Postgres</h2>
-<p>Memory holds what happened; an ontology holds what things are and which rules hold. Lessons refer to ontology terms, and
-rules are drawn from lessons and documents, so the two belong in one system. The plan:</p>
+<p>Memory holds what happened; an ontology holds what things are and which rules hold. Lessons refer to ontology terms,
+and rules are drawn from lessons and documents, so the two belong in one system. The plan:</p>
 <ul>
-<li><strong>Every capability in Postgres 18.</strong> Memory records and ontology terms live in one database with full-text
-  search, semantic search (pgvector), typed relations, validity in time and a recorded history (from git). Together these
-  reproduce what Graphiti offers, without its graph server.</li>
+<li><strong>Data in Postgres, definitions in git</strong> (decided 2026-11-29). Memory is data: Postgres 18 is its record. Ontology
+  schemas, domain context files, lenses and identity are curated definitions: files in git stay their record, and
+  Postgres loads them for search and links. All work happens on one machine (Jaime connects to it remotely), so
+  memory needs no sync between copies.</li>
+<li><strong>Every capability in one database.</strong> Full-text search, semantic search (pgvector), typed relations, validity in
+  time and a recorded history, reproducing what Graphiti offers without its graph server.</li>
 <li><strong>One schema.</strong> A LinkML schema defines the kinds of memory, the kinds of ontology term and the relations
   between them. It generates the Postgres tables, the JSON Schema the write command checks, and the documentation.</li>
-<li><strong>One write command.</strong> <code>ws</code> validates every write against the schema, writes the typed text file and the database
-  row together, and stamps the creation time. Edits made outside it are ingested and checked.</li>
-<li><strong>Git syncs the typed files</strong> (decided 2026-11-28). Every record is a typed text file in its scope&rsquo;s repository. Git carries it between
-  worktrees and teammates, and Postgres rebuilds from what arrives. All work happens on one machine (Jaime
-  connects to it remotely). Because sync is the point
-  of failure, it is checked on every pull, every session start and every night.</li>
+<li><strong>One write command.</strong> <code>ws</code> is the only writer of memory. It validates every write, stamps the creation time, and
+  queues the write in a local spool if the database is down, so nothing is lost.</li>
+<li><strong>A git export of every memory.</strong> Each record is also written as a markdown file in today&rsquo;s memory folders and
+  committed nightly, which keeps review, diffs, backup, a portable copy and a fallback for reads.</li>
 <li><strong>Three scopes for both.</strong> Core (an agent&rsquo;s cross-project lessons and the workspace&rsquo;s own ontology), team (shared
-  ontologies such as billing or people), and project (each project&rsquo;s own memory and its own ontology).</li>
-<li><strong>Captured as work happens.</strong> The session debrief already writes lessons. It will also propose ontology terms and
-  rules, each with its source. The dream wake consolidates both, and Jaime accepts terms. Building memory
-  automatically from raw conversation can come later, as one more source of proposals.</li>
-<li><strong>One command to install.</strong> Anyone running the workspace gets Postgres with pgvector from one setup command. If the
-  database is down, agents read the typed files, which is how memory works today.</li>
+  ontologies and central context), and project (each project&rsquo;s own memory and its own ontology).</li>
+<li><strong>Captured as work happens.</strong> The debrief writes lessons and proposes ontology terms and rules, each with its
+  source. The dream wake consolidates both, and Jaime accepts terms. Building memory automatically from raw
+  conversation can come later, as one more source of proposals.</li>
+<li><strong>One command to install,</strong> for anyone running the workspace.</li>
 </ul>
-<p>This plan keeps the memory audit&rsquo;s files-as-record and replaces its SQLite index with Postgres.</p>
 <h2>This is the substrate step the memory roadmap planned</h2>
 <p>The memory system has a roadmap, <code>backlog/260712-memory-system-framework.md</code>, which splits the system into three
 layers. Two of them are built; this plan delivers the third.</p>
@@ -218,7 +217,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Tiers T0 to T4</td>
 <td>Files and lenses</td>
-<td>Unchanged; T1, T2 indexed in the database</td>
+<td>T1, T2 in Postgres; T3, T4 files</td>
 </tr>
 <tr>
 <td>Short-term facts, residue</td>
@@ -228,7 +227,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Two-strength ranking</td>
 <td>Frontmatter fields</td>
-<td>Event log, same formula</td>
+<td>Events table, same formula</td>
 </tr>
 <tr>
 <td>Importance floor</td>
@@ -238,7 +237,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Hot index, archive</td>
 <td>Generated MEMORY.md</td>
-<td>Generated from snapshot and events</td>
+<td>Generated from the database</td>
 </tr>
 <tr>
 <td>Read reinforcement</td>
@@ -253,12 +252,12 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Dream linters</td>
 <td>memory_self_check</td>
-<td>Constraints plus view lint</td>
+<td>Constraints plus export check</td>
 </tr>
 <tr>
 <td>Consolidation, meditation</td>
 <td>Dream wake</td>
-<td>Same; files if the database is down</td>
+<td>Same, reading the database</td>
 </tr>
 <tr>
 <td>Lenses (T3)</td>
@@ -273,12 +272,12 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Project memory</td>
 <td>Project folders</td>
-<td>Project scope</td>
+<td>Project scope, exported there</td>
 </tr>
 <tr>
 <td>Level slicing</td>
 <td>Planned assembler</td>
-<td>Same assembler, reading files</td>
+<td>Assembler reads the database</td>
 </tr>
 <tr>
 <td>Promotion paths</td>
@@ -328,7 +327,7 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 <tr>
 <td>Live-session skip in the dream</td>
 <td>File times</td>
-<td>File times, unchanged</td>
+<td>Last write in the database</td>
 </tr>
 <tr>
 <td>Install and verify scripts</td>
@@ -337,10 +336,10 @@ that extension its substrate and adds each project&rsquo;s ontology beside its m
 </tr>
 </tbody>
 </table></div>
-<p>Lenses, identity and the always-on rules (T3 and T4) stay as files. They load by trigger or always, so a query adds
-nothing to how they are found. Two behaviours do change: reads append to an event log instead of rewriting each
-file&rsquo;s frontmatter, and writes go through <code>ws</code>, with outside edits ingested. The dream wake runs the same
-freshness check as <code>recall</code> before it consolidates, and works from the files when the database is down.</p>
+<p>Lenses, identity and the always-on rules (T3 and T4) stay as files: they are definitions, loaded by trigger or
+always. Memory (T1 and T2) moves to Postgres, so three behaviours change. Reads append to an events table instead of
+rewriting each file&rsquo;s frontmatter. Writes go through <code>ws</code>. The memory files become a generated export, current
+within moments of each write and committed nightly.</p>
 <h2>The roadmap&rsquo;s open items map onto the phases</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -444,9 +443,9 @@ that touched it, each with its date.</p>
 <thead>
 <tr>
 <th>Scope</th>
-<th>Memory</th>
-<th>Ontology</th>
-<th>Typed files live in</th>
+<th>Memory (Postgres)</th>
+<th>Definitions (git)</th>
+<th>Export and files in</th>
 </tr>
 </thead>
 <tbody>
@@ -458,8 +457,8 @@ that touched it, each with its date.</p>
 </tr>
 <tr>
 <td>Team</td>
-<td>Central context only</td>
-<td>Universal ontologies</td>
+<td>None</td>
+<td>Ontologies, central context</td>
 <td>team-lib</td>
 </tr>
 <tr>
@@ -478,10 +477,11 @@ that touched it, each with its date.</p>
 <li><strong>Project</strong> holds what is true only there. RideCare&rsquo;s billing ontology lives in ridecare-main; Deckwright&rsquo;s card
   ontology lives in deckwright.</li>
 </ul>
-<p>Scope and domain come from where a file lives, as the context-loading design says. A file in a project&rsquo;s <code>memory/</code>
-folder belongs to that project. An ontology lives inside its domain&rsquo;s context folder
+<p>Scope comes from where a record belongs, as the context-loading design says: a project&rsquo;s lessons export to that
+project&rsquo;s <code>memory/</code> folder, and core lessons to the agent&rsquo;s. An ontology lives inside its domain&rsquo;s context folder
 (<code>context/domains/&lt;domain&gt;/ontology/</code>), in the project or in team-lib, so its domain is known without a tag and the
-domain&rsquo;s generated <code>index.md</code> lists it. No scope or domain tag is written by hand. A project ontology imports the
+domain&rsquo;s generated <code>index.md</code> lists it. No scope or domain tag is written by hand. Team repositories shared with other people (ridecare-main, team-lib) keep
+their project memory as files, which the database reads one way, because git is how people share them. A project ontology imports the
 universal ones it uses, and a project term moves to team scope when a second project needs it.</p>
 <p>The levels slice exactly as the context-loading design specifies:</p>
 <div class="table-scroll"><table>
@@ -519,9 +519,9 @@ universal ones it uses, and a project term moves to team scope when a second pro
 </tbody>
 </table></div>
 <h3>Every kind of subagent gets the right slice</h3>
-<p>Identity and project memory reach subagents from files, as the context-loading design builds them; this plan does
-not change that. What it adds is the memory slice, ontology terms and <code>recall</code>, and each has a rule so a subagent
-never gets another project&rsquo;s rows, another branch&rsquo;s rows, stale rows or nothing.</p>
+<p>Identity reaches subagents from files, as the context-loading design builds it. Memory slices, ontology terms and
+<code>recall</code> now come from the database, and each has a rule so a subagent never gets another project&rsquo;s rows, stale rows
+or nothing.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -565,19 +565,18 @@ never gets another project&rsquo;s rows, another branch&rsquo;s rows, stale rows
 </tbody>
 </table></div>
 <ul>
-<li><strong>The assembler reads files,</strong> as the design builds it: frontmatter from the typed files, in the checkout the
-  subagent runs in. It works with the database down and in any worktree, so no subagent loses its slice when Docker
-  is not running.</li>
+<li><strong>The assembler reads the database,</strong> and falls back to the export files when the database is down, saying so in
+  the assembly record. Every worktree sees the same memory, so a lesson learned on one branch reaches the whole
+  project at once.</li>
+<li><strong>Memory is never stale.</strong> <code>ws</code> is the only writer and writes the database first, so a lesson the parent wrote ten
+  seconds before a spawn is already there.</li>
+<li><strong>Definitions are checked for freshness.</strong> Before <code>recall</code> answers, it compares file times and hashes in the
+  caller&rsquo;s definition folders (ontologies, domain context, team-repo memory) with the database and loads what
+  changed. In a worktree, that worktree&rsquo;s own definition files win over the main checkout&rsquo;s.</li>
 <li><strong><code>recall</code> is scoped to the caller.</strong> By default it searches core plus the caller&rsquo;s project and the ontologies that
   project imports. Only L1 may pass <code>--all</code>. Each call&rsquo;s scope is logged beside the assembly record, so the audit
   that checks for cross-project leaks sees <code>recall</code> too.</li>
-<li><strong><code>recall</code> is fresh before it answers.</strong> It compares file modification times and hashes in the caller&rsquo;s scope
-  folders with the database and ingests what changed, about a second for the whole corpus by the audit&rsquo;s prototype.
-  A lesson the parent wrote ten seconds before the spawn is found.</li>
-<li><strong>In a worktree, <code>recall</code> also searches that worktree&rsquo;s own files,</strong> because its branch may hold lessons the main
-  checkout does not. Where the branch has its own copy of a record, the branch&rsquo;s file wins, and a record
-  the branch has deleted is dropped from the results.</li>
-<li><strong>When the database is down,</strong> <code>recall</code> falls back to grep over the same scope and says so in its output.</li>
+<li><strong>When the database is down,</strong> <code>recall</code> falls back to grep over the export files in the same scope and says so.</li>
 <li><strong><code>recall</code> ships as a command run through Bash, with an MCP wrapper.</strong> Agent-tool subagents see the parent&rsquo;s MCP
   tools (checked 2026-11-28). A <code>claude -p</code> child that loads only project settings does not see user-level MCP
   servers, so long-run workers use the command, or get the server passed with <code>--mcp-config</code>.</li>
@@ -653,24 +652,21 @@ share.</p>
 <h2>Postgres carries every capability in one place</h2>
 <h3>The data model</h3>
 <ul>
-<li><strong>Records:</strong> one table per kind of thing (memory, term, rule, source), keyed by repository and record ID, each
-  with <code>scope</code>, <code>status</code>, provenance and full text. Rows load from each repository&rsquo;s main checkout only.</li>
+<li><strong>Records:</strong> one table per kind of thing (memory, term, rule, source), each with <code>scope</code>, <code>status</code>, provenance and
+  full text. Memory rows are keyed by scope and record ID. Definition rows are keyed by repository and path, and load
+  from each repository&rsquo;s main checkout.</li>
 <li><strong>Relations:</strong> one typed edges table (<code>about</code>, <code>evidenced_by</code>, <code>becomes</code>, <code>supersedes</code>, <code>is_a</code>, <code>instance_of</code>,
   <code>same_as</code>), queried with recursive SQL. Apache AGE can add a graph query language later if plain SQL proves clumsy.</li>
 <li><strong>Valid time:</strong> structured facts (terms, values, rules, such as a contract&rsquo;s mileage rate) carry when they were
   true. PG18 enforces that two versions of one fact never overlap (<code>WITHOUT OVERLAPS</code>, with the <code>btree_gist</code>
   extension). A fact is identified by its subject and predicate. Where the start date is unknown it stays empty, and
-  no date is invented for existing memories. <code>ws</code> writes <code>valid_to</code> and the <code>supersedes</code> link into the file itself,
-  never only into the row.</li>
-<li><strong>Recorded time comes from git.</strong> Ingest stores each record&rsquo;s commit and date. &ldquo;What did we believe in August&rdquo;
-  loads the files as they stood at an August commit into a scratch database. Nothing lives only in the database, so a
-  rebuild loses nothing.</li>
+  no date is invented for existing memories.</li>
+<li><strong>Recorded time:</strong> a trigger copies every changed memory row into a history table, so &ldquo;what did we believe in
+  August&rdquo; is a query. The nightly export commits add a daily copy of that history to git.</li>
 <li><strong>Prose memories</strong> version through <code>supersedes</code> links, the way lessons are replaced today.</li>
-<li><strong>Access state:</strong> reads append to a local event file under <code>~/.local/state/</code>, and the two-strength score is
-  computed from it. A nightly snapshot in the agents repo, keyed by repository and record, carries it into git for
-  every scope, so no team repository gets a nightly commit. The snapshot records the last event it includes, and
-  replay starts after it, so nothing is counted twice. Rerank reads the snapshot plus the event file, so the index
-  ranks correctly with no database. The dream wake on the primary machine is the snapshot&rsquo;s only writer.</li>
+<li><strong>Access state:</strong> the read hook appends to a local event file under <code>~/.local/state/</code> in a few milliseconds and
+  never waits on the database. A background loader moves the events into an events table, and the two-strength score
+  is computed there. The nightly export writes each memory&rsquo;s policy fields, so the export alone can still rank.</li>
 <li><strong>Search:</strong> a full-text column and embedding columns on every record. Long files are split into chunks before
   embedding, and each embedding records its model and version, so a model change triggers a re-embed of only what
   it covers.</li>
@@ -687,7 +683,7 @@ share.</p>
 <tbody>
 <tr>
 <td>Bi-temporal edges</td>
-<td>Valid time plus git history</td>
+<td>Valid time plus history table</td>
 <td>5</td>
 </tr>
 <tr>
@@ -746,104 +742,70 @@ to full text alone.</p>
 <h3>One schema generates the rest</h3>
 <p>The LinkML meta-schema generates the Postgres tables, the JSON Schema the write command validates, the per-kind
 documentation, and the OWL and SHACL for the ontology checks. Each project ontology is its own LinkML schema,
-importing the universal ones. A schema change rebuilds the database from the typed files, which is cheap because the
-files hold everything, history included through git; no separate migration tool is needed.</p>
-<h3>One write command, and outside edits are ingested</h3>
+importing the universal ones. A schema change is a numbered SQL migration, generated from the LinkML diff, read by Jaime, and
+rehearsed on a copy restored from the last dump before <code>ws migrate</code> applies it.</p>
+<h3>One write command, and nothing writes memory around it</h3>
 <p><code>ws</code> is the write command and MCP tool: <code>ws memory add</code>, <code>ws term propose</code>, <code>ws term accept</code>, <code>ws relate</code>. Each write
-validates against the schema and scans for secrets and health data. It then writes the typed file atomically (a
-temporary file, then a rename) and only then the row. When the database is down it writes the file alone, and the
-next ingest adds the row; <code>ws</code> never blocks on the database. It stamps the creation time itself, which closes today&rsquo;s fault class: broken YAML, missing summaries
-and missing creation dates.</p>
-<p>Files still change by other routes: Claude Code&rsquo;s built-in memory in Rowan&rsquo;s homes, scripts run through Bash, a
-teammate&rsquo;s edit, and a <code>git pull</code>. The freshness check before every <code>recall</code> and the git hooks run <code>ws ingest</code> on
-each changed file. Ingest skips the generated <code>MEMORY.md</code>, runs the same validation and secret scan, updates the
-row, and reports what fails instead of dropping it. In projects, auto-memory is off, and the nightly audit&rsquo;s check of
-stray per-project folders stays the backstop for writes outside any repository.</p>
-<p>One function validates everywhere: <code>ws validate</code> is called by <code>ws</code>, by ingest, by the memory write hook and by the
-nightly linter, so the checks cannot drift apart.</p>
-<h2>Git syncs the typed files, and each Postgres rebuilds</h2>
+validates against the schema and scans for secrets and health data. It writes the row, then refreshes that record&rsquo;s
+export file, so the fallback stays current within moments. It stamps the creation time itself, which closes today&rsquo;s
+fault class: broken YAML, missing summaries and missing creation dates.</p>
 <ul>
-<li><strong>One file per record,</strong> in its scope&rsquo;s repository: markdown with typed frontmatter for memories, LinkML YAML for
-  ontology terms. The files hold every field except access events, which travel in the nightly snapshot.</li>
-<li><strong>Git is the sync between people and between checkouts;</strong> on this machine, the files themselves are current the
-  moment they are written. The database loads each repository&rsquo;s main checkout. Worktrees are served from their own files, so a
-  lesson on one branch never reaches a subagent on another.</li>
-<li><strong>Diffs and review stay in git.</strong> The debrief commits the files as it commits memory today.</li>
-<li><strong>Teammates without the database</strong> read and edit the files, and their edits are ingested where a database runs.</li>
-<li><strong>If the database is down,</strong> agents search the files with grep, which is today&rsquo;s behaviour. No session blocks.</li>
-<li><strong>Team repos keep their own rules.</strong> A project&rsquo;s files commit in that project&rsquo;s repository under its normal flow.</li>
+<li><strong>If the database is down,</strong> <code>ws</code> appends the write to a local spool file and returns at once. The spool loads in
+  order when the database is back, and session start warns while anything is waiting.</li>
+<li><strong>Writes around <code>ws</code> are redirected.</strong> A PreToolUse hook refuses Write and Edit calls on the memory export folders,
+  including Claude Code&rsquo;s built-in memory in Rowan&rsquo;s homes, with a message to use <code>ws memory add</code>. The probe on
+  2026-11-28 showed memory writes pass through the Write tool, so the hook sees them.</li>
+<li><strong>Writes the hook cannot see</strong> (a script through Bash, a hand edit) are caught nightly: the export check compares
+  the files with the database, and any file edited outside <code>ws</code> becomes a finding offering to load the edit.</li>
+<li><strong>One function validates everywhere:</strong> <code>ws validate</code> is called by <code>ws</code>, by the definitions loader and by the nightly
+  check, so the checks cannot drift apart.</li>
 </ul>
-<h3>Sync is the point of failure, so it is checked everywhere</h3>
-<p>Git sync is the chosen design (option A), and it fails silently if a pull lands without an ingest.</p>
+<h2>Data lives in Postgres; definitions live in git</h2>
+<h3>Memory is written to Postgres and exported to git</h3>
 <ul>
-<li><strong>Freshness before every answer.</strong> <code>recall</code> checks file times and hashes in the caller&rsquo;s scope and ingests what
-  changed, which covers writes that are not commits, <code>git reset</code> and <code>stash pop</code>.</li>
-<li><strong>Git hooks speed it up.</strong> One set per repository (worktrees share it) ingests the changed paths after merge,
-  checkout and rebase, in the main checkout only. Adding a worktree triggers nothing.</li>
-<li><strong><code>ws status</code> at session start.</strong> It compares the database with the files and warns in the first message if they
-  differ. Long-run workers&rsquo; brief builder runs it too.</li>
-<li><strong>A nightly full reconcile.</strong> The dream cycle rebuilds into a scratch database from the files and compares it with
-  the live one. Any difference is a critical finding in the inbox.</li>
-<li><strong>Repositories stay current.</strong> The nightly infrastructure audit reports any scope repository that is behind or
-  ahead of its remote for more than a day.</li>
-<li><strong>Merge conflicts.</strong> One file per record keeps merge conflicts rare. A file with conflict markers
-  or a failed parse is refused by ingest, named in a finding, and left for a person.</li>
-<li><strong>Scripted failure tests.</strong> Phase 2&rsquo;s gate includes scripted scenarios, each of which must pass and must fail
-  when broken: a pull bringing new files, an edit in a worktree, a teammate&rsquo;s edit, a merge conflict, a deleted
-  file, and the database down.</li>
-<li><strong>Measured after.</strong> The nightly reconcile counts differences; the target is zero, and any non-zero night is
-  investigated.</li>
+<li><strong>The export layout is today&rsquo;s.</strong> Core lessons export to <code>agents/rowan-anicca/memory/</code>, and a project&rsquo;s lessons to
+  that project&rsquo;s <code>memory/</code> folder, as markdown with typed frontmatter. <code>MEMORY.md</code> and current-state are generated
+  from the database.</li>
+<li><strong>The debrief and the nightly job commit the export,</strong> so git keeps diffs, review, history and a portable copy, as
+  it does today. Personal repositories push as usual; nothing goes to a team repository this way.</li>
+<li><strong>The export is never read back in,</strong> except through the nightly check&rsquo;s offer to load a hand edit.</li>
 </ul>
-<h3>Two other sync options, for later</h3>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Record</th>
-<th>Fits when</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A. Git syncs files</td>
-<td>Typed files</td>
-<td>Chosen</td>
-</tr>
-<tr>
-<td>B. One hosted Postgres</td>
-<td>Neon, branch per worktree</td>
-<td>Others share the memory</td>
-</tr>
-<tr>
-<td>C. Doltgres</td>
-<td>A database that pushes like git</td>
-<td>It matures</td>
-</tr>
-</tbody>
-</table></div>
+<h3>Definitions stay files and load one way</h3>
 <ul>
-<li><strong>Option A</strong> keeps every capability in Postgres and needs no shared server.</li>
-<li><strong>Option B</strong> makes the database the single record for everyone who shares this memory, such as teammates or an
-  always-on background host. Neon runs PG18 with pgvector 0.8.1,
-  branches a database per git branch through its GitHub integration, and signs a HIPAA business associate agreement
-  on paid plans. It needs a network on every read and a rule for files edited outside it.</li>
-<li><strong>Option C</strong> is the closest to &ldquo;a database on GitHub&rdquo;: Doltgres databases push, pull and clone through DoltHub. It
-  reached 1.0 in August 2026 after a data-loss post-mortem, and its pgvector support is unconfirmed.</li>
+<li><strong>Ontology schemas, domain context, lenses, identity and team-repo memory</strong> are files in git, edited and reviewed
+  there.</li>
+<li><strong>They load into Postgres one way:</strong> a git hook per repository loads changed paths after merge, checkout and rebase
+  in the main checkout, and <code>recall</code> checks freshness before it answers.</li>
+<li><strong>A nightly reconcile</strong> loads every definition into a scratch database and compares it with the live one; any
+  difference is a critical finding.</li>
 </ul>
-<p><code>ws</code> reads its database address from configuration, so moving from A to B changes where the rows live and turns
-ingest into the merge step.</p>
+<h3>The database is critical, so it is protected</h3>
+<ul>
+<li><strong>It starts by itself.</strong> Docker runs Postgres with a restart policy, and session start runs <code>ws status</code>, which warns
+  in the first message if the database is down or the spool is not empty.</li>
+<li><strong>Backups:</strong> a nightly <code>pg_dump</code> to a git-ignored folder, kept for 30 days, beside the git export.</li>
+<li><strong>A restore drill:</strong> once a week the dream cycle restores the last dump into a scratch database and compares it with
+  the live one. A failed drill is a critical finding.</li>
+<li><strong>Nothing is lost while it is down:</strong> writes spool, reads fall back to the export, and the assembler says which it
+  used.</li>
+<li><strong>Scripted failure tests</strong> in phase 2&rsquo;s gate, each of which must pass and must fail when broken: the database down
+  during a write, a restore from dump, a hand edit to an export file, a definition changed in a worktree, and a
+  migration rolled back.</li>
+</ul>
+<h3>Hosted Postgres later</h3>
+<p>When someone else shares this memory, such as a teammate or an always-on background host, <code>ws</code> points at one hosted
+Postgres instead. Neon runs PG18 with pgvector 0.8.1, branches a database per git branch, and signs a HIPAA business
+associate agreement on paid plans. The change is the database address; nothing else in the design moves.</p>
 <h2>Everyone gets it with one command</h2>
 <ul>
 <li><strong>Setup:</strong> <code>ws setup</code> starts Postgres 18 with pgvector in Docker by default, or uses a native install, creates the
-  database, ingests the typed files, and runs a health check. It extends the memory install and verify scripts that
+  database, imports any existing memory files once, loads the definitions, and runs a health check. It extends the memory install and verify scripts that
   team-lib already ships to teammates, and it sets up any agent&rsquo;s home, not only Rowan&rsquo;s.</li>
 <li><strong>Prerequisites:</strong> Docker or Postgres 18, Python, and Java 17 for the ontology reasoner (needed only where
   ontology checks run). The embedding model is optional; without it, search is full text only.</li>
 <li><strong>Security:</strong> Docker publishes Postgres on <code>127.0.0.1</code> only, and the health check fails if the port answers on any
   other address. The database password lives in the secrets file, and the nightly dump goes
   to a git-ignored folder, never into a repository.</li>
-<li><strong>The read hook stays fast.</strong> It appends a line to a local event file in a few milliseconds and never waits on the
-  database; a background step loads the events.</li>
 <li><strong>One database per machine,</strong> with scope on every row, so L1 can query across scopes and <code>recall</code> filters
   everyone else to their own.</li>
 <li><strong>The template</strong> (the published ai-workspace reference) ships <code>ws setup</code> and an empty schema, so a new user&rsquo;s first
@@ -866,8 +828,8 @@ ingest into the merge step.</p>
 </tr>
 <tr>
 <td>2</td>
-<td>Postgres and ingest</td>
-<td>Rebuild matches the files</td>
+<td>Postgres, import, export</td>
+<td>Round trip and restore pass</td>
 </tr>
 <tr>
 <td>3</td>
@@ -881,8 +843,8 @@ ingest into the merge step.</p>
 </tr>
 <tr>
 <td>5</td>
-<td><code>ws</code> writes, time, history</td>
-<td>Two clean weeks</td>
+<td>Cutover to <code>ws</code></td>
+<td>Two weeks, nothing lost</td>
 </tr>
 <tr>
 <td>6</td>
@@ -900,11 +862,12 @@ ingest into the merge step.</p>
 <li><strong>Meta-schema.</strong> LinkML schema for memory kinds, term kinds, relations, scopes and time. Run the validator on every
    existing memory, read-only. Gate: it runs on every memory file, and every exception is listed; that list is the
    migration&rsquo;s to-do list.</li>
-<li><strong>Postgres, ingest and sync checks.</strong> Install Postgres 18 with pgvector here, and build <code>ws ingest</code>, <code>ws rebuild</code>,
-   <code>ws status</code>, the git hooks and the nightly reconcile. Gate: exporting the rebuilt database reproduces the typed files
-   exactly, after normalization, and every sync scenario passes and fails as designed.</li>
-<li><strong>Search.</strong> Full text, pgvector, edge expansion and fused ranking behind a scoped, freshness-checked <code>recall</code>
-   command. First pull the in-the-moment sentence for each of the 35 recorded misses from its
+<li><strong>Postgres, import, export and protection.</strong> Install Postgres 18 with pgvector here, and build the one-time
+   import of every memory file, the export, the definitions loader, the spool, backups and the restore drill. Gate:
+   importing the files and exporting them again reproduces them exactly, after normalization, the restore drill
+   passes, and every failure scenario passes and fails as designed.</li>
+<li><strong>Search.</strong> Full text, pgvector, edge expansion and fused ranking behind a scoped <code>recall</code> command, with its
+   definition freshness check. First pull the in-the-moment sentence for each of the 35 recorded misses from its
    transcript, and add negative controls (sentences where no memory should surface). Fix the comparison first: grep
    means the August baseline&rsquo;s method (keyword grep over bodies), and <code>recall</code> is scored alone, top three, on the same
    35 sentences and 15 questions. Gate: <code>recall</code> finds more of the 35 than that grep, with no more false surfacings on
@@ -915,9 +878,11 @@ ingest into the merge step.</p>
    session the draft has usually been shown by then, so the check appends a correction; phase 4 tests whether the
    <code>MessageDisplay</code> hook, which runs while text streams, can catch it earlier. Gate: on replay, more
    of the 35 surface at their moment, with false surfacings at most one per session on average across the replay set.</li>
-<li><strong><code>ws</code> writes, time and history.</strong> <code>ws</code> becomes the normal writer; the debrief, the dream wake and the memory hook
-   use it; valid time, git-based recorded time, contradiction closing and supersession start here. Gate: two weeks with
-   zero disagreement between the database and the files.</li>
+<li><strong>Cutover.</strong> <code>ws</code> becomes the only writer of memory; the redirect hook, the events table, valid time, the history
+   table, contradiction closing and supersession start here, and the assembler, rerank, current-state and the dream
+   wake read the database. Gate: on the first day, <code>MEMORY.md</code>, current-state and a sample of assembler slices match
+   what the files produced the day before. Then two weeks with no lost write, every spooled write loaded, the nightly
+   export matching the database, and the restore drill passing.</li>
 <li><strong>Terms as you go.</strong> Term capture in the debrief, <code>same_as</code> and cluster proposals in the dream wake, and
    Jaime&rsquo;s acceptance. Gate: over a month, Jaime accepts at least 70% of proposals, and rejection reasons feed the
    capture prompt.</li>
@@ -926,8 +891,8 @@ ingest into the merge step.</p>
 </ol>
 <p>The first project ontology is RideCare billing, built in ridecare-main from the ontology assessment&rsquo;s build plan the
 next time RideCare work resumes. It uses the same schema and checks, and needs none of the phases above to start.</p>
-<p>The pieces built this month fold in. The context-loading assembler keeps reading files; only <code>recall</code> reads the database. The nightly memory
-linter&rsquo;s checks become <code>ws validate</code> plus a lint of the files. The LinkML trial&rsquo;s check script becomes CI for project
+<p>The pieces built this month fold in. The context-loading assembler moves from files to the database at cutover, with the export as its fallback. The
+nightly memory linter&rsquo;s checks become <code>ws validate</code> plus the export check. The LinkML trial&rsquo;s check script becomes CI for project
 ontologies.</p>
 <h2>Claude Code behaviours the plan relies on, checked</h2>
 <p>Checked on Claude Code 2.1.332 on 2026-11-28, by live probes and the official documentation.</p>
@@ -971,7 +936,7 @@ ontologies.</p>
 <li><strong>Auto-memory&rsquo;s write path is undocumented.</strong> The probe shows a memory write passing through the Write tool in this
   setup, where the workspace rules direct the path. It is worth re-checking after Claude Code updates.</li>
 </ul>
-<h2>Decisions made on 2026-11-28</h2>
+<h2>Decisions made on 2026-11-28 and 29</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -981,8 +946,8 @@ ontologies.</p>
 </thead>
 <tbody>
 <tr>
-<td>Record and sync</td>
-<td>Git syncs typed files (A)</td>
+<td>Record</td>
+<td>Memory in Postgres, definitions in git (11/29)</td>
 </tr>
 <tr>
 <td>Team scope</td>
@@ -1016,15 +981,17 @@ ontologies.</p>
 </table></div>
 <h2>Seven risks need watching</h2>
 <ul>
-<li><strong>Sync failing silently.</strong> Covered by the checks above; measured by the nightly reconcile&rsquo;s difference count.</li>
-<li><strong>A server dependency.</strong> Mitigated by the typed files and grep fallback; measured by sessions that hit the fallback.</li>
-<li><strong>Files and database disagreeing.</strong> The files are the record; ingest reports every file it cannot load.</li>
+<li><strong>The database failing.</strong> Covered by the restart policy, the spool, the export fallback, nightly dumps and the
+  weekly restore drill; measured by spool size and drill results.</li>
+<li><strong>Writes going around <code>ws</code>.</strong> The redirect hook blocks what it can see, and the nightly export check catches the
+  rest.</li>
+<li><strong>A bad migration.</strong> Each one is read by Jaime and rehearsed on a restored copy first.</li>
 <li><strong>Over-building ontology.</strong> Narrow domains, proposals only from real use, and Jaime&rsquo;s acceptance on every term.</li>
 <li><strong>Embedding cost.</strong> Embeddings refresh only for changed records; the first full run is measured in phase 3.</li>
 <li><strong>Breaking what works.</strong> The policy, the dream cycle and current-state rendering have months of tuning behind
-  them. Each moves only when its output from the database matches its output from the files.</li>
-<li><strong>Template complexity.</strong> Phase 7&rsquo;s gate is a fresh-machine install, and the fallback keeps the workspace usable
-  without the database.</li>
+  them. The cutover gate requires their output from the database to match their output from the files.</li>
+<li><strong>Template complexity.</strong> Phase 7&rsquo;s gate is a fresh-machine install, and a user without the database still has the
+  export files.</li>
 </ul>
 <h2>The evidence behind the plan</h2>
 <ul>
@@ -1060,7 +1027,7 @@ ontologies.</p>
 
 <footer>
   
-  <p class="mono">Internal &middot; Pvragon &middot; built 2026-11-28</p>
+  <p class="mono">Internal &middot; Pvragon &middot; built 2026-11-29</p>
 </footer>
 
 </div>
