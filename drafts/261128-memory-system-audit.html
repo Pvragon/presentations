@@ -6,7 +6,7 @@
 <meta name="prez-comments" content="on">
 <meta name="prez-date" content="2026-11-28">
 <meta name="prez-topic" content="AI workspace">
-<meta name="prez-summary" content="Is our markdown memory still serving us? Keep the architecture, upgrade grep to hybrid search, and make the memory model typed while the files stay markdown.">
+<meta name="prez-summary" content="Is our markdown memory still serving us? Keep the files and tiers, replace grep with a derived index, gate semantic search on our own misses, and make the memory model typed.">
 
 <title>Is our markdown memory still serving us?</title>
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAATlElEQVR42tWbeZAd1XXGf+fcfu/NG40k8GgBS2xGjECbcWkJtuNIxHIAg6SQeARx2YVBJqlKYie4XE4lwQaVnfyROFWJy6l4wTKVxFk0GIyMbQzE0sTYATHCWMsIIYRsMEYLWkbSLO9133vyR3fP9Dy9kZBEIrmrXs2rnn63+3z3LN/9zm3hV+wwkK5OdPI+ZAlAN0EgHH+l8OI7bUpMy4xK3eZalFztsPnOkD4Ly+Y8wx7rxMm5bCggdCIb9iFLpmDShW927QszZlSY8sp0rdc6VKPZZn6uiVylZpcaMnmcgopRM6FFYDDwk4ND4fqrN7NPfrVmFZ799bbJE5Njl3nT2VEIc4PoHBfoCDCtGhG1YniBukFskAQwCJiZiEgwtfNLuGPePyc1bjpnPeC718+oXHH4lYtCsJklSeZ4dK6azcK4tCR2fqszFEgsN9bwJkGMIIAJCoiknjQacCOZGBEd9jxz1gFYv/iSlmn+wPja0NClVQmzETfXBT8nQIcJ09ucRWUBMyEJUMeoGyaGtzzYJQ2XZsaO4XGhqtAf+HF0tgy/B/ResGeHXrusZPHjbY5pglLRgBcjNhgC+j2+3zDFANRk2OBImiQ+sDeCgEWCM+NpOcuxrwLhxQXc0OJ4wIJUauAFXGbNG57VhnEtjQK06f+N0OrQPqIP69kEQCCs7cTN6OF7/Z4VolIvKWVLDdc3YryBpUmOBCMxIyhIi6A6xq9V0cGAr/h427lRBRYTSTfJjgUsHedknYdq4gkiIzOYzyqW/QURQSMRKQmU1BAgNmHAW+xFXnZmU1VoCzYasIogNeOX++X8q86ZKtAzn9KCTcQ7rmFpm8k6b1RjIxZDDNQJWlIoCziBYDAQhAQ5qMFe8k62m8kWpLy15Ad2vDRu4sGLB45srggX1Y1AHg6Gb4twx7z88G3PhN+IzhUAFmwizjzhid75umJiZA+Pd1YNpPW8P1ALJr+oGS84s611ibaUzbYPTajunvVfRw+MjJQA8NN3Dc4UkWmxGVlIDXtASSBR6QV40wBY24kDWDkGW3tDOaGbJAXBP/7CfFaUSu6Dh4NsrpBsiyuVnTMHar+QTcTp1dkfjgKIdaIb9iHTqrgrHiXeVa/PbotEjyV4kfTZinUimG150wAw0Jym5pl9zGvNpPAshYlJ65eIJAYqm3gc/OMjv6wN32vD4tSdlywhsBoTRmiyLU6T6w5x8yIJWFoNRu4vaC2AiWx7UwDIE9iu+e7GmrqyPFN/KD/XYLRmBvqC0c0AcgC2cqXbsK9LAJZMwe7twu5NjQl0ZwB3NxlgSjpuhJ8bUtOlmAAdaH+QobqUX4TBMwMgN3TbApa2aHiogkWbF5WXSXf9O7aYiA3mASciCWQzlIJxATAFGJcN1Q/sBfYWAMJsfQRLvIgYwOo3EEXShb8H1NArYzMy0jQ8ZFmRxHh5xyU3vcbGLuTMS5db2qZhXQwtYpg68YdCdPO8jfXvFGZ1InAdcAOwELgEaGsY8ijwc2Aj8CjwqIgczb2iCMyJ2OVqCL3zWy9s0dpOJ2FcYljOJ8zwEyJcn5dvz3gmLLdO3GkRofW52y9wS8cL6zxSTQyLAfMWTZLkwZ8uKN9gZu0W1z4LbAX+E/gIMLtgfGAkX4wH5gB3AGuBrWa22szaRcSbmRbyR9NjdmdqqNNwRcWFcT5dGEkhAZoKBCebAdiH6OkkvGu7SZ5fyHurEtZ5sWrdQlAxVdDYMBMptwzVv9n3g64tROW7gelZCCSZwXn8KyN01bL/5eFyMfAZ4Dkzu01EgoiYmY35zJ37UmMjHZrTIinlbVx2e1MCpc0AGxiDK49p/D1phn9pfnnFeSLrYqGlZha0wNhE0EFvVmnR6sG7b7+w78mHE8DMJy5Lukpzipsnyoh0LWAZGNOB+81sjZlVRCScCAQAH9zbm95AcP0Bq5t7Pq8ip+YBvemDq8mUSFxrSLUHyQrRCNfGxCsWagO25xO3REeefFjERViSNEzIqE8zQKKCV9wOPGpmE8YEoTtNtCXCrMQYlQCHCZCxv+RadpNmVTslAKQLb/eglz5b++pBH+6oOiIHITQxQMxESyplX2fPXbfQ96NvIVFEiGuWubg0fPIQaRwr94oYWAKsM7NKegsrGigCtnXx5DYzrqinDzXimUYoCyj24lU/Png0v/6Uc4CsJthioo6e8PX+xFZVI3El58SazWIIUFJKoc7eu27h8A/XoaWKZC6eAIeyj8/ORQUwGo9SBsJi4EtZVdAGj8HVDl+mypQ4FRVHlcBIwYv0grFhccoOT6sKSDdJz3xKl/ew5uhg+Ij0J/0OzLJ63RSEuB6O/MUtHHj0/meAG2oHXpsHzMg+s4FO4J8zTuBOAsJHzOyDWXVwADk7jKVy5TgVwcxLQ7wJYJZVgIJ7ndbx7Zvu8dbZ6S7/iXVVP/PFYz6YEjIi3AQEK6vI0FAYuOv2izeV5FjLpLduF5GD2WeHiDwgIrcBVwPfyEAITUIiP/95MzsvpfWWiqlA1ffPLRFS0Wx0RtHBoGiwrTm7PCMA7r33XpGuLh+GBu6e9IE/mjr+019J6nVLHVOaiFVmUhcVd3409YJFpe7t7x6/DIStnbPKWY13GeF5UUQ+BPxJ9nyNIOTnLgQ+lrFEl1PgIG6hCZJraEUKXPNhcMCVdwLc23UGAGQKszezCdrSegfB2+QVd7rJn7ufWi0gQZp6gmIymPgQ4kQm+P4HeheVbpzT1VvftECciPgC4YlE5AsZCI7jF1eagfL7ZjYuDZdODKQU7O/7gwxGSimM8AArKwSRl+ddMvhaRqvPyAPy5eV1wFTUBfOJtC+7jUl/dR9DdY/5EJrlhJwsJcHKEyV5cMvC8k25FpAtlgLgzayUgdDVJCfkAEwH3isixtq1APK2Z/z3BxJboTBYVjQYAUtLYMB2SBfeRngGZ6oJ3pTXcXER5hPal61i8ue+gkpZlWZZMSVLcSB4s9JbNPnm5kXlG/PEmoFgGQgCfDJLjNoQCnloLBsZNqtQm3i839tyhwxWFAW8S4vtFgAWj1SH06sCIkmWfRcWGBzi0jrfvuxOxn38s9uTPl8vRRHNSqQKWg9YYlY6X5KHeheVb2ziCSoiLwMPNymPOaNclAHli6LKzB6e6POyQmHQKVEcxCSrABvOpAoUyMeUjK+PWnNrqRIwY/KHPvXH1scHqwpjkSUVNDEsmEUTJXmwt8ETCmTn4cb7FL5fArRn6wQplulZm/zjx4Itj4R6HZV62W0bFlJOBICdGJj8xlML6/misuMQSWqv7n61Yw/fPOy5s8XhXCpfW5PBNA6YNyvlIBQ8IWThsDVzedekLE7IJmMUQPkYM3t4Iq7p78QWXtkXtb6aU+ATApCJrnoSAFoLsdh4HK1Mu2y/gV7xVHLfkcRWtTjRE3lCnIXDRImHPYGVs3PB5kCWB5q1gaTJRAwTtrXgLnvOfy/x4dol+/sG8mXxmACsX3xJy9O/Xu4QCGtHsv1p9DxSILd2XlXu6GHNQBJWVZyM7QmSVQdj2BOka3vdzjBRrwRvoB2b2CW91JtUpVH9eKb1/Xx8ez3ufn4h168EnyelBlZJYUaaPWAb0A4we+22Ydo8kIQTewJpTkiycNjy7rZlAqG+9xfFcDuO3RaexU7Vo4dPdnWm35OW0kWtwgVtyEO7Fril0k3y5ZGkVLzJ3iY3zrNxBMzJxdAFm4iH1w5JWNXicE5OnhPabejBn07iPeWp0y/GgmYLqEaGdSR7Fk7UGR1LqR4GYHKmprSEeI6qs2CUqyrreue79/3B6PKU32Q/8HKTG+ffb86utTwp9cyn1NHDmv7EVlVVVMFOlBMwiyqT+Pahx/7trxHFx3XX5D4/Aw5m7NRONUSGAVgyvG4pzSuD1IUkFl+dEIWHdyxgqXSTrM9AyKiqB54uSFlFlmjAzWY2PVusaBGEy3tY05+EVdU0HJqCIIIOJMGq43Xi0c/+4dy+Hz2CK5XFfNJIhJ4aXg+cxqEFNSVkTz/HB0PAxYHgodqmsu6F+bzv2m4SG83IHmlocORhELI88Hf5w+U1+ngQGBMExSQRLDnWF/b+6Qc48uQ6csZZIEKPnEmS1IKaEtZ2ziob1pFY2qRR0NgTQgrCwzsXch1grFyZ//4xYE9hhVb0Ag+sNLOPiUicgdDEE2xV1YlGJ1CWpOK0FOrsuaszByEQvGQh+IMiEzxdDxCAt+/eNV3ET69bGD6ngtaNuBpRFeR2Aduwr0uyMDgK/FNh1hvH9sAXzOzjIpJkWp4zMze/x/zWzlnly3tkTb+6O8dVIlc+mbJkCa99YiWH//tbhjqhNvhlERnImi92+gBkerpFdLS6dBk5Sk83JIAFcU8VxdcM+S8C+5p4gRTO/YOZ/buZdeTLXhEJc7p662Bc/uP4vv3Pxb9rR5IjTk6gLEVKOamFvj+/1R187D9+TqX6t9bZ6U539ocB2JDr6SGeWxJLt5U1UOO6iUQkvbmakiGuInIQ+ERhxptJ3R64NdP4v2Fmt5rZbDObamZTawf3zLvqqIXWz/zN3hBM1Zs1V5Y8lFSkXgt9f/Z7E3oXRkulq8uzRE6XsGUz34mTLvzORe5fznPhQ0cSSwSJCmqKJEr99XL5ymt+WNtd7ADnbSszux+4LdPsSs3k+iaZ+mihKwTA6+vWcPDTqyhXHKaWUphGHBCrRIhg8UH05nn/47+zfjHRtYWG7KkBkEnELy2UnqrK/IFAkEwxNggtitYTXroUu1I2EefXN3R+I+D7mWo7FgjFkukapzfEiWqpLAfWfY0Dd3+UckXTpzBrNlCIBIlE4sNEN89+uv7dk7Xmm4bAsJ5+zYS3eLg8zipA4U5WFojFvZAZr8XFRE52RKQGLAfWZ8YnTRJjLom74xsj6rRUFksS2pevov1z96XymremypKkyhJxsOg8/LrnF5V/O990dUoA5BS4FB+ZUVE7L8ZMGvYUOAERv6UoPzcIJMHMVESOANcDawptsGSMFWNjYyQ9GUVYEtO+fFVo/+xXE4hUbYwUb5gqanAswh8xkM4uTqkaaN5QDFFpVqsKEka3oYU0DE2jzSdRiXIQ6iKyCvhwVqejQiIsNketSZssAIlEJQ/opBUfjdo++flXrd+HcoOyFIzQ4kQjk8P9iVw3Y6P/QS6LnRYTLIVkniLNVieuP4DC9kY1ZQwQJAPiX4F3AJ8Gdhc6P1qYdSus6hqbo7uoDf7lpFs/PkdadFVFApotoHLj1ezwsURvmLkpedoWE52q8VmJTxPHzkXy2ETlfUc9XsQcJllDUaRuHHytMn7Ge57sO1RMgCeRzoY3NWTS9VLg/ZmOeClwXsH1A9CXAbUR+B7wREZyANi1iDvGqX5twFtSUiI1OVzzev3bNiVPn24FGE52L8ygIue7F6oaLq6ZhbSHKGD41kjcYGI9l/XYwjdq/Gj9cIMTuTZpOD8JmFzYKHEM2C8irzdcFwGeJeKkm2T3Ar19fEnX9Ad/tGb2Wx0beapxP9KpHhFAbcqE6W3xsbfGZoiN6ilaSQLHxG0HnzYUT3Kz/EWHDYtRlghMwayz0+W6fUaJXwdeHwO0KM8H2d4iIF2JXtYdvr5rERLQ3R0b/VPrz9D4YQDa6kMdbZFERzxBEB2961owSeXkJceHD/mLDgBLuvGSx3V3MR67MBGV0RuljtsmJyJWMHrUka9EZWNYk7PTMzV+GIChKMyZqAFJJCBobryBxkGoS3mbkejOKs4WA9nrK5LaNqpqbH9X+/hxduCSftquLCeDc9vU5vYn8iXZ5B/L3bUolJxivAbrxNGVbZd7E44IoGQ21453ZVNB+4MlqgPbBQKPZrsVs8f52XuqF/b7+oxKSGYLbp7zYY4lh2YE5MJ2N0AUGYKRRHJ973xWSDePn2nMyhnsRB0DVGHnIt3YpmHhgCfIiEYQWhQdNNl1tDp+QeuQv7AcBq80lTmCnxeQqzTIJWUNbRVNf5QxM2ITzMyDWBCspJScMdgfbPnMHp7IN0ZzDhzy6vy2STUd3B5pmBSHkT11mRZACBxDOGQi08erSZRJrIWXkkxGVoFiMnqff0akQknRkjF4xHT5zB7/hL0JCezNOHRvOelAaPfhuC0lqZastJWFi9RMjib4QzFJX4IfDITEMElfYImyj2scwzJ9rx4IiVBt07Au1xhPlbf/nwAwwSdzW9XExhAVstkOBiaCEyGS1NBTeqNDwOqBemKUx6mse3G+e//KtFV9Vt9aUcPeroSTpeSx9vYdZyyGL76+4kCqik6IcOeXKFccLqhUyyr/+MqvcQVg95xFECI1f01sEk7l5aTi6yvphkxEBFcWpKy4KDNnyIR6sIEB01ckhOeDsMWpbDmK2x5aW1+5en/fgIy9T/D/BwAEKoLWTBLk+G1zBiY2sk/HBHWgZUVKWRx4U/qDUTPZG5vtSkx6xWwzErYOVVpefOA3h15dvTqv21ag/udAFdhxDdNagjzS5rj6cEyCoBhGSgk1fSEJSlm7sxaM/iBDCC+L8bxX2ZruvXXb1So/69h46EizCbVOXK49Fl90OOsAADz3Tqa0e3m0RXlH3VJjvcGgF29iewx5yVR61WRLHdfr0J3fuOFTv1y9enVothbINyHun4Jt68JWn2U3P/FyOBNEty7kgvHqHvRmtQR5VtDnosDWA+e1vbTgiUNN/dU6cexDNpxjs3oqx/8Cjq96HujWxwAAAAAASUVORK5CYII=">
@@ -158,35 +158,36 @@
   </div>
   <h1>Is our markdown memory still serving us?</h1>
   
-  <div class="meta"><span>Version 0.1.0</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.2.0</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
-<h2>Keep the architecture and upgrade grep to hybrid search</h2>
-<p>The memory architecture does not need to change. The files, tiers, debrief and dream wake stay as they are. What
-fails is finding the right file: the index can show only 8% of the corpus, grep finds a memory only when the query
+<h2>Keep the files and tiers, and replace grep with an index</h2>
+<p>The medium and the tiers stay: markdown files in git, the debrief and the dream wake. What fails is finding the
+right file: the index can show only 8% of the corpus, grep finds a memory only when the query
 shares its words, subagents need tag queries, nothing records which memory replaced which, and most repeat misses
 happen when nothing links the current moment to a memory that exists. The recommendation has four parts, in order:</p>
 <ol>
-<li><strong>Replace grep with hybrid search over the same files.</strong> One derived SQLite file holds keyword search, semantic
-   (vector) search and the frontmatter fields as columns, and ranks results by fusing the keyword and semantic
-   rankings. Agents get a <code>recall</code> tool, and the context assembler slices memory with one query. The markdown stays
-   the record; the index rebuilds from the files in seconds.</li>
+<li><strong>Replace grep with a derived search index over the same files.</strong> One SQLite file holds keyword search and the
+   frontmatter fields as columns. Agents get a ranked <code>recall</code> tool, and the context assembler slices memory with one
+   query. The markdown stays the record; the keyword index rebuilds from the files in about a second.</li>
 <li><strong>Structured supersession.</strong> <code>supersedes:</code> and <code>superseded_by:</code> fields, written by the debrief and the dream wake,
    so search returns the current lesson and hides the replaced one.</li>
 <li><strong>Cue triggers.</strong> A <code>cue:</code> line on each situation memory, written as the sentence I would be saying when I need
    it, matched at the moment of a claim. This targets the largest group of repeat misses.</li>
-<li><strong>Tune the search on our own misses.</strong> Run the 35 recorded repeat misses through keyword, semantic and fused
-   ranking, and set the fusion weights from the results rather than from vendor benchmarks.</li>
+<li><strong>Add semantic search if it wins on our own misses.</strong> Score keyword, semantic and fused ranking on the 35
+   recorded repeat misses, and add vectors to the same SQLite file when semantic or fused ranking finds more of them
+   at the same rate of false surfacings.</li>
 </ol>
 <p>Separately from search, the storage model should become typed while the files stay markdown: named kinds of memory,
 typed relations between them, and a schema that checks each write. The reasons are organization, portability and
-ontology, not search capability.</p>
+ontology.</p>
 <p>Do not move memory into Cognee, Mem0, Graphiti or Letta. No independent evidence shows a graph or vector memory
 service beating well-organized files with search for an agent like ours, and each adds a second store with its own
 extraction cost.</p>
 <h2>The corpus grew past what the index can show</h2>
-<p>Measured on 2026-11-28 from <code>agents/rowan-anicca/memory/</code>:</p>
+<p>Measured on 2026-11-28 from <code>agents/rowan-anicca/memory/</code> by
+<code>my-lib/runtime/.tmp/261128-memory-audit/count_memory_corpus.py</code>, which parses frontmatter as YAML:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -201,11 +202,11 @@ extraction cost.</p>
 </tr>
 <tr>
 <td>Size of topic files</td>
-<td>7.0 MB</td>
+<td>6.69 MB</td>
 </tr>
 <tr>
 <td>New files per month, Sep to Nov</td>
-<td>131 to 173</td>
+<td>126 to 168</td>
 </tr>
 <tr>
 <td>Rows in the auto-loaded index</td>
@@ -217,15 +218,15 @@ extraction cost.</p>
 </tr>
 <tr>
 <td>Files never opened</td>
-<td>862 (65%)</td>
+<td>868 (66%)</td>
 </tr>
 <tr>
 <td>Files opened in the last 30 days</td>
-<td>93</td>
+<td>87</td>
 </tr>
 <tr>
 <td>Project folders linked to this memory</td>
-<td>5,962</td>
+<td>5,963</td>
 </tr>
 <tr>
 <td>Files with structured supersession</td>
@@ -239,12 +240,14 @@ extraction cost.</p>
 </table></div>
 <p>The access counts come from a hook that counts file reads, so a memory found by grep and never opened counts as
 unread. &ldquo;Never opened&rdquo; overstates how many memories go unused, though not by enough to change the picture.</p>
-<p>Three hygiene faults:</p>
+<p>Four hygiene faults:</p>
 <ul>
 <li><code>memory/memory</code> is a symlink to its own parent folder. <code>grep -r</code> skips it, but any tool that follows symlinks
   recurses forever.</li>
-<li>78 files have no <code>summary:</code>, so their index rows are empty.</li>
-<li>117 memories mark themselves replaced only by writing &ldquo;SUPERSEDED&rdquo; in their summary text.</li>
+<li>16 files have frontmatter that fails a YAML parse, so tools that parse it properly lose their fields.</li>
+<li>88 files have no <code>summary:</code>, so their index rows are empty.</li>
+<li>93 memories mark themselves replaced only by writing &ldquo;SUPERSEDED&rdquo; in their summary text (114 carry the word
+  somewhere in the file).</li>
 </ul>
 <h2>Search, slicing and supersession fail, and so does cueing</h2>
 <h3>Discovery depends on guessing the right words</h3>
@@ -254,7 +257,7 @@ The rerank keeps the index honest about what is used, but it cannot make the unu
 <h3>Subagent slicing needs a query layer</h3>
 <p>The context-loading design from earlier today has every instantiation load &ldquo;rows tagged with the instance&rsquo;s
 functions and domains, plus importance 8 and above&rdquo;. Today that means parsing 1,318 frontmatter blocks on each
-start. Only 33 files carry the tags so far, and the 5,962 linked project folders each load the full index. The
+start. Only 33 files carry the tags so far, and the 5,963 linked project folders each load the full index. The
 design is right; it needs a fast, queryable view of the frontmatter.</p>
 <h3>Nothing records which memory replaced which</h3>
 <p>The August 2026 StateMemBench paper (arXiv 2608.19652) measured that agents often answer from a superseded fact, and
@@ -263,8 +266,9 @@ lesson was replaced. The rerank cannot demote a replaced memory that is still re
 <h3>Repeat misses happen at the moment of action</h3>
 <p>The recall-in-the-moment work (<code>project_recall-in-the-moment.md</code>, sits 1 to 3) classified 35 memories that recorded
 a second or later miss. A blind reader put 3 as cued by a typed command, 8 as cued by a harness event and 24 as cued
-by the situation, most often &ldquo;I am about to say this passed&rdquo;. In each case the memory existed. What was missing was
-a link from the moment to the memory. A trigger at the moment of the claim creates that link.</p>
+by the situation, most often &ldquo;I am about to say this passed&rdquo;. In most cases the memory existed and nothing linked
+the moment to it. In three, a lens fired at the right moment and its text lacked the rule. A trigger at the moment
+of the claim creates the missing link.</p>
 <h2>The field has not shown that graphs or vectors beat files</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -327,15 +331,15 @@ a link from the moment to the memory. A trigger at the moment of the claim creat
   earlier ones. Systems that saturate LoCoMo do poorly on it. Supersession, which StateMemBench measures, is the
   failure no system has solved.</li>
 </ul>
-<p>Two systems deserve a closer look for specific features rather than as stores:</p>
+<p>Two systems have features worth borrowing:</p>
 <ul>
 <li><strong>Graphiti</strong> stores when each fact was true and invalidates the old fact instead of overwriting it. That is the
   best supersession model available. Structured frontmatter fields give us the same behaviour without the
   graph database.</li>
 <li><strong>Cognee</strong> can ground what it extracts against an OWL ontology, checking entity types against classes and
   subclasses. By default ungrounded entities still enter the graph; a strict mode drops them. I found no evidence
-  that it builds the ontology for you. This is useful for turning documents into a graph, which belongs to the
-  ontology path, not to agent memory.</li>
+  that it builds the ontology for you. It suits turning documents into a graph, which is work for the ontology
+  path.</li>
 </ul>
 <h2>The April plan put Graphiti under the markdown</h2>
 <p><code>backlog/260403-memory-infrastructure-v2.md</code> planned Graphiti over FalkorDB as a query layer under the markdown files:
@@ -346,7 +350,8 @@ exit ramp was Cognee on embedded SQLite, LanceDB and Kuzu. Since then:</p>
   importance floor and the rerank all shipped without a graph.</li>
 <li><strong>Kuzu, the exit ramp&rsquo;s embedded graph, was bought by Apple and archived in October 2025.</strong></li>
 <li><strong>The measured failures are discovery, slicing, supersession and cueing.</strong> Graphiti addresses supersession and
-  part of discovery. It does so at the cost of an LLM call on every write and a second authoritative store.</li>
+  part of discovery. The plan kept the graph as a derived, rebuildable index, which was right. Its costs are an LLM
+  extraction call on every write and a graph server to run.</li>
 <li><strong>The plan&rsquo;s own principle survives:</strong> the markdown stays the record, and any database is derived from it.</li>
 </ul>
 <p>So the recommendation keeps the plan&rsquo;s direction (a query layer under markdown) and swaps the engine for one with no
@@ -354,74 +359,96 @@ server, no per-write extraction cost and a rebuild that takes a fraction of a se
 <h2>Four changes, in order, each with a test</h2>
 <h3><span class="num">1</span>Hybrid search replaces grep</h3>
 <p>A prototype (<code>my-lib/runtime/.tmp/261128-memory-audit/build_memory_fts.py</code>, with a self-check) indexed all 1,318
-files in 0.25 seconds into an 11.9 MB file, using SQLite&rsquo;s built-in full-text search with stemming. Sample queries:</p>
+files in 0.94 seconds into a 12.0 MB file, using SQLite&rsquo;s built-in full-text search with stemming and a YAML parse of
+each file&rsquo;s frontmatter. The rank of the memory each query was looking for:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Query</th>
-<th>Top result</th>
+<th>Memory sought</th>
+<th>Rank</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>email draft plain text wraps</td>
-<td>never-plain-text-email-always-html</td>
+<td>never-plain-text-email</td>
+<td>1</td>
 </tr>
 <tr>
 <td>vault password locked</td>
 <td>vaultwarden-cli-access</td>
+<td>1</td>
 </tr>
 <tr>
 <td>kill a background process by pattern</td>
-<td>long-runs-use-run-in-background-and-pkill-own-call</td>
+<td>pkill-own-call</td>
+<td>2</td>
+</tr>
+<tr>
+<td>health check says ok but is it complete</td>
+<td>liveness-check</td>
+<td>9</td>
 </tr>
 <tr>
 <td>about to say all checks pass verified</td>
-<td>gate-measures-presence-not-currency</td>
+<td>liveness-check</td>
+<td>34</td>
 </tr>
 </tbody>
 </table></div>
-<p>The last query found two gate lessons in the top four and placed the most-repeated lesson in the corpus
-(liveness-check-is-not-a-completeness-check) ninth. A rephrased query (&ldquo;health check says ok but is it complete&rdquo;)
-missed it in the top ten. Keyword search already beats grep on ranking, and it fails on paraphrase, which is the
-gap semantic search fills. Exact strings (commands, file names, error text) favour keyword search, so the build fuses
-the two rather than choosing one.</p>
-<p>Semantic search needs an embedding model. A small local model keeps memory text on this machine; an API model
-(such as Gemini&rsquo;s, whose key we hold) is easier but sends every memory to Google. The prototype is keyword-only
-because no embedding model is installed here yet.</p>
+<p>Questions phrased in a memory&rsquo;s own words rank it first or second. The most-repeated lesson in the corpus
+(liveness-check-is-not-a-completeness-check) ranks 9th for a question about health checks and 34th for the
+sentence I would actually be writing when I need it. That second case is the cue problem: the words at the moment
+of a claim are not the words the lesson was written in. Keyword search alone does not close that gap, and whether
+semantic search does is the test in step 4.</p>
 <p>The build:</p>
 <ul>
 <li><strong>Columns from frontmatter:</strong> name, type, summary, importance, functions, domains, status, created, supersedes.
   The assembler&rsquo;s slice becomes one SQL query.</li>
-<li><strong>Vectors in the same file:</strong> <code>sqlite-vec</code> with embeddings of each summary and body, refreshed for changed files
-  only.</li>
-<li><strong>A <code>recall</code> command and MCP tool:</strong> fused keyword and semantic ranking over summaries and bodies, excluding
-  superseded memories by default.</li>
-<li><strong>Rebuilt at session start and after each debrief,</strong> and treated like every other index here: for discovery,
-  never truth (AGENTS.md Op #12).</li>
+<li><strong>A <code>recall</code> command and MCP tool:</strong> ranked search over summaries and bodies, excluding superseded memories by
+  default.</li>
+<li><strong>Safe under many sessions.</strong> The build writes to a temporary file and renames it over the old one, so a reader
+  never sees a missing or half-built index. The prototype already does this.</li>
+<li><strong>Fresh within a session.</strong> <code>recall</code> compares file modification times with the index and re-indexes changed
+  files first, so a memory a sibling session wrote a minute ago is found.</li>
+<li><strong>Location.</strong> The database lives beside the memory folder and is ignored by git, since it is derived and
+  rebuildable. It is treated like every other index here: for discovery, never truth (AGENTS.md Op #12).</li>
 <li><strong>Test:</strong> the assembler&rsquo;s output for a sample of instances matches a slow grep-based reference exactly.</li>
 </ul>
 <h3><span class="num">2</span>Supersession becomes two fields and a lint</h3>
 <p><code>supersedes:</code> on the new memory and <code>superseded_by:</code> on the old one, both written by the debrief and the dream wake
-when one lesson replaces another. The 117 text tags migrate by script. The rerank and <code>recall</code> hide superseded
+when one lesson replaces another. The 93 text markers in summaries migrate by script. The rerank and <code>recall</code> hide superseded
 memories unless asked. A lint fails when one side of the pair is missing. Test: StateMemBench-style cases built from
 our own replaced lessons, checking that <code>recall</code> returns the current one.</p>
 <h3><span class="num">3</span>Cue triggers reach the moment of a claim</h3>
 <p>From the recall work&rsquo;s own design candidates, now with an index to match against:</p>
 <ul>
 <li><strong>Lens content first.</strong> Three repeat misses already have a lens that fires at the right moment and says nothing
-  about them (sit 3). Adding a line to each costs nothing.</li>
+  about them (sit 3). Each fix is one line in a lens, and lens edits wait on Jaime&rsquo;s approval.</li>
 <li><strong>A <code>cue:</code> field</strong> on situation memories, written as the sentence I would be saying when I need the memory.</li>
 <li><strong>A claim-moment check</strong> that matches a draft reply&rsquo;s verification sentences against <code>cue:</code> lines and surfaces at
   most three memories. Scored on hits and false surfacings per session, against the 35-case replay set.</li>
 </ul>
-<h3><span class="num">4</span>Fusion weights come from our own replay set</h3>
-<p>Run the 35 replay cases through keyword, semantic and fused ranking, and score hits and false surfacings for each.
-The weights that win become the default. If semantic search adds nothing on our cases, the fused ranking falls back
-to keyword search at no cost. The cue match in step 3 is where semantic search should help most, because the
-wording at the moment of a claim varies the most.</p>
+<h3><span class="num">4</span>Semantic search joins if it wins on our replay set</h3>
+<p>The 35 replay cases name the memory that should have surfaced but not the words in use at the time. The first job
+is to pull, from each case&rsquo;s transcript, the sentence written at the moment of the miss (the recall work&rsquo;s planned
+sit 4). Those sentences become the queries.</p>
+<ul>
+<li><strong>The test:</strong> run each query through keyword, semantic and fused ranking, and score hits in the top three and
+  false surfacings.</li>
+<li><strong>The decision:</strong> add <code>sqlite-vec</code> and embeddings to the same SQLite file if semantic or fused ranking finds more
+  of the 35 at the same false-surfacing rate. Otherwise the index stays keyword-only and needs no model.</li>
+<li><strong>The model:</strong> a small local embedding model is the default. Memories carry RideCare and client details, so
+  sending them to an API such as Gemini&rsquo;s is ruled out. A local model also needs an install, which needs approval.</li>
+<li><strong>The cost:</strong> embedding 1,318 files on this machine&rsquo;s CPU takes minutes, against about a second for the keyword
+  index, so embeddings refresh only for changed files.</li>
+</ul>
+<p>The cue match in step 3 is where semantic search should help most, because the wording at the moment of a claim
+varies the most.</p>
 <h3>Hygiene, now</h3>
-<p>Remove the <code>memory/memory</code> symlink loop and backfill the 78 missing summaries.</p>
+<p>Remove the <code>memory/memory</code> symlink loop, repair the 16 files whose frontmatter fails a YAML parse, and backfill the
+88 missing summaries.</p>
 <h3>What this does not recommend</h3>
 <ul>
 <li>A graph or vector memory service (Cognee, Mem0, Graphiti, Letta, Supermemory) as the store.</li>
@@ -445,20 +472,21 @@ point in two directions.</p>
 <li><strong>The derived SQLite file holds the typed graph.</strong> Typed relations become an edges table next to the search
   index, so &ldquo;every lesson that is an instance of this failure class&rdquo; is one query. The same tables export as RDF
   when we want Cognee or Graphiti to read them, so the graph-store option stays open without becoming the record.</li>
-<li><strong>Organization comes from the model, not from folders.</strong> A flat folder of 1,318 files is fine for a machine and
-  hard for a person browsing in Obsidian. Typed kinds and domains make generated views (per domain, per failure
-  class, superseded or current) instead of moving files. Links use names, not paths, so nothing breaks.</li>
+<li><strong>Organization comes from the model.</strong> A flat folder of 1,318 files is fine for a machine and
+  hard for a person browsing in Obsidian. Typed kinds and domains generate views (per domain, per failure class,
+  superseded or current) while the files stay where they are. Links use names, so nothing breaks.</li>
 </ul>
-<p>The cost is a schema and a migration of the existing frontmatter, done by script, with relations added as the dream
-wake reads files. The <code>allow_memory_writes</code> hook already checks frontmatter at write time; it would check against
-the schema.</p>
+<p>The cost is a schema, a validator and a migration of the existing frontmatter, done by script, with relations added
+as the dream wake reads files. The validator is new work: today the <code>allow_memory_writes</code> hook only approves memory
+writes and checks nothing. The context-loading design already plans to make it check tags at write time; it would
+check against the schema instead.</p>
 <h2>Memory and the ontology path share one pattern</h2>
 <p>The ontology assessment from earlier today reaches the same architecture for a different kind of knowledge: plain
 files in git are the record, a typed schema says what fields mean, and everything else is generated and checked.</p>
 <ul>
 <li><strong>One schema language for both.</strong> The typed memory model above is a small ontology. A LinkML schema declares its
   kinds, fields and relations, with the function and domain lists as enums. The memory write
-  hook validates against it. This is step 5 of the ontology build plan, the workspace frontmatter, applied to memory
+  hook, once it validates, checks against it. This is step 5 of the ontology build plan, the workspace frontmatter, applied to memory
   first.</li>
 <li><strong>Lessons move from memory into domain context files.</strong> Memory holds experience (what happened, with its Why), and domain context
   files and ontologies hold knowledge (what is true). A lesson that proves to hold moves from memory into a domain
