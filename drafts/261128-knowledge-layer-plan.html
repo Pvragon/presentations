@@ -158,7 +158,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace</h1>
   
-  <div class="meta"><span>Version 0.4.4</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.4.5</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -862,6 +862,29 @@ by changing its database address.</p>
 <li><strong>The template</strong> (the published ai-workspace reference) ships <code>ws setup</code> and an empty schema, so a new user&rsquo;s first
   debrief writes into it.</li>
 </ul>
+<h2>Teammates and the public repo keep today&rsquo;s behaviour</h2>
+<p>Most of the memory system lives in team-lib, which teammates pull, and <code>publish_public_reference.py</code> publishes
+team-lib to the public repository when run with <code>--apply</code>. So the build is isolated from both until it has proved
+itself.</p>
+<ul>
+<li><strong><code>memory_mode: files</code> is the default everywhere.</strong> Files mode runs today&rsquo;s code paths unchanged. Only this machine
+  sets <code>memory_mode: postgres</code>, in its own configuration, never in a team-lib default.</li>
+<li><strong>New code is new modules.</strong> <code>ws</code>, the Postgres layer and the export are new files. Existing scripts (rerank, the
+  memory linter, the dream cycle, current-state, the install scripts, the debrief skill) gain a branch on the mode,
+  and their files-mode behaviour does not change.</li>
+<li><strong>Built on a team-lib branch</strong> (<code>feat/knowledge-layer</code>), merged one phase at a time. Each merge needs Jaime&rsquo;s
+  go-ahead, as every team-lib push does, and must first pass three checks:</li>
+<li>the existing memory test suites in files mode (<code>test_memory_ranking.py</code>, <code>test_memory_self_check.py</code>,
+    <code>verify_memory_install.py</code>);</li>
+<li>a fresh clone of team-lib installed in a clean container in files mode, the workspace&rsquo;s existing pristine-container
+    test;</li>
+<li>a git tag on main before the merge, so reverting it restores the previous state.</li>
+<li><strong>The public repository waits for phase 7.</strong> Until then the publisher&rsquo;s exclude list keeps the new modules out, and
+  a dry run is checked before any <code>--apply</code>. After phase 7&rsquo;s fresh-install gate, they publish with files mode still
+  the default and setup documented.</li>
+<li><strong>Personal pieces stay personal.</strong> The redirect hook, this machine&rsquo;s database settings and Rowan&rsquo;s memory paths are
+  installed by <code>ws setup</code> on this machine only, through the existing personal-layer configuration.</li>
+</ul>
 <h2>Each phase ships behind a switch with a one-step rollback</h2>
 <p>Each phase ships behind a mode switch in <code>ws</code> configuration, and every switch has a one-command rollback that has been
 rehearsed before it is needed.</p>
@@ -1086,6 +1109,10 @@ ontologies.</p>
 <tr>
 <td>Rollback</td>
 <td>One command per phase, rehearsed (11/29)</td>
+</tr>
+<tr>
+<td>Team-lib and public repo</td>
+<td>Files mode by default; merged per phase (11/29)</td>
 </tr>
 </tbody>
 </table></div>
