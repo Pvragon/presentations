@@ -187,7 +187,7 @@ service beating well-organized files with search for an agent like ours, and eac
 extraction cost.</p>
 <h2>The corpus grew past what the index can show</h2>
 <p>Measured on 2026-11-28 from <code>agents/rowan-anicca/memory/</code> by
-<code>my-lib/runtime/.tmp/261128-memory-audit/count_memory_corpus.py</code>, which parses frontmatter as YAML:</p>
+<code>my-lib/runtime/.tmp/261128-memory-audit/count_memory_corpus.py</code>:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -206,7 +206,7 @@ extraction cost.</p>
 </tr>
 <tr>
 <td>New files per month, Sep to Nov</td>
-<td>126 to 168</td>
+<td>131 to 173</td>
 </tr>
 <tr>
 <td>Rows in the auto-loaded index</td>
@@ -218,15 +218,15 @@ extraction cost.</p>
 </tr>
 <tr>
 <td>Files never opened</td>
-<td>868 (66%)</td>
+<td>860 (65%)</td>
 </tr>
 <tr>
 <td>Files opened in the last 30 days</td>
-<td>87</td>
+<td>93</td>
 </tr>
 <tr>
 <td>Project folders linked to this memory</td>
-<td>5,963</td>
+<td>5,962</td>
 </tr>
 <tr>
 <td>Files with structured supersession</td>
@@ -245,7 +245,7 @@ unread. &ldquo;Never opened&rdquo; overstates how many memories go unused, thoug
 <li><code>memory/memory</code> is a symlink to its own parent folder. <code>grep -r</code> skips it, but any tool that follows symlinks
   recurses forever.</li>
 <li>16 files have frontmatter that fails a YAML parse, so tools that parse it properly lose their fields.</li>
-<li>88 files have no <code>summary:</code>, so their index rows are empty.</li>
+<li>72 files have no <code>summary:</code>, so their index rows are empty.</li>
 <li>93 memories mark themselves replaced only by writing &ldquo;SUPERSEDED&rdquo; in their summary text (114 carry the word
   somewhere in the file).</li>
 </ul>
@@ -257,7 +257,7 @@ The rerank keeps the index honest about what is used, but it cannot make the unu
 <h3>Subagent slicing needs a query layer</h3>
 <p>The context-loading design from earlier today has every instantiation load &ldquo;rows tagged with the instance&rsquo;s
 functions and domains, plus importance 8 and above&rdquo;. Today that means parsing 1,318 frontmatter blocks on each
-start. Only 33 files carry the tags so far, and the 5,963 linked project folders each load the full index. The
+start. Only 33 files carry the tags so far, and the 5,962 linked project folders each load the full index. The
 design is right; it needs a fast, queryable view of the frontmatter.</p>
 <h3>Nothing records which memory replaced which</h3>
 <p>The August 2026 StateMemBench paper (arXiv 2608.19652) measured that agents often answer from a superseded fact, and
@@ -448,7 +448,7 @@ sit 4). Those sentences become the queries.</p>
 varies the most.</p>
 <h3>Hygiene, now</h3>
 <p>Remove the <code>memory/memory</code> symlink loop, repair the 16 files whose frontmatter fails a YAML parse, and backfill the
-88 missing summaries.</p>
+72 missing summaries.</p>
 <h3>What this does not recommend</h3>
 <ul>
 <li>A graph or vector memory service (Cognee, Mem0, Graphiti, Letta, Supermemory) as the store.</li>
@@ -465,7 +465,7 @@ point in two directions.</p>
   fields. A typed model would name the kinds (lesson, workstream, reference, person, ruling) and the relations
   (<code>supersedes</code>, <code>instance_of</code> a failure class, <code>applies_to</code> a function or domain, <code>evidenced_by</code> a session or
   file). A schema would then check every write.</li>
-<li><strong>The medium should stay markdown in git.</strong> It is the most portable format there is. Claude Code, Codex, Gemini,
+<li><strong>The medium should stay markdown in git.</strong> It is portable: Claude Code, Codex, Gemini,
   basic-memory and Cognee all read it without conversion. A teammate&rsquo;s machine gets it with <code>git clone</code>, and every
   change is reviewable as a diff. A database as the record would give up review and diffs for no capability we
   lack.</li>
