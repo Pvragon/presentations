@@ -158,7 +158,7 @@
   </div>
   <h1>Documenting ontologies for the workspace and for clients</h1>
   
-  <div class="meta"><span>Version 0.1.0</span><span>Updated 2026-11-28</span></div>
+  <div class="meta"><span>Version 0.2.0</span><span>Updated 2026-11-28</span></div>
 </header>
 
 <article>
@@ -339,6 +339,86 @@ only when run against a full census of the constructs, which none of the 12 rule
 </ul>
 <p>Two pitfalls repeat across the sources. Hallucination rises as the ontology placed in context grows (a 2024 study, arXiv 2410.09244). A rigid schema limits what extraction
 finds. Both argue for small, typed schemas that agents receive as rendered slices and tool contracts.</p>
+<h3>A 2026 study backs a schema plus typed operations</h3>
+<p>OaK (&ldquo;Toward Effective and Reliable LLM Agents via Dynamic Ontology&rdquo;, Zhang and others, Nanjing University, arXiv
+2608.22974, 2026-08-24) tests the pattern this page recommends. It gives the agent a kernel of two parts:</p>
+<ul>
+<li><strong>A schema</strong> of entity types, properties and typed relations, drafted as YAML or JSON. It is converted to OWL and
+  checked with the HermiT reasoner, and any inconsistency is fed back to the drafter.</li>
+<li><strong>A catalog of typed Python functions</strong> built from generic operators (lookup, traverse, filter, aggregate).</li>
+</ul>
+<p>An LLM extracts a knowledge graph from the task data. A judge model (claude-sonnet-4.6) then refines the schema and
+the functions for at most 5 rounds, each on a fresh 20% sample of the training split. The kernel is then frozen and
+becomes the agent&rsquo;s only route to the data.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Model</th>
+<th>OaK</th>
+<th>Best baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TravelPlanner final pass</td>
+<td>DeepSeek-v4-flash</td>
+<td>55.90</td>
+<td>51.50 (MemP)</td>
+</tr>
+<tr>
+<td>TravelPlanner final pass</td>
+<td>gpt-4o-mini</td>
+<td>19.70</td>
+<td>16.30 (MemP)</td>
+</tr>
+<tr>
+<td>CRMArenaPro B2B average</td>
+<td>DeepSeek-v4-flash</td>
+<td>78.38</td>
+<td>66.44 (MemP)</td>
+</tr>
+<tr>
+<td>CRMArenaPro B2C average</td>
+<td>DeepSeek-v4-flash</td>
+<td>75.20</td>
+<td>67.27 (MemP)</td>
+</tr>
+<tr>
+<td>CRMArenaPro B2B average</td>
+<td>gpt-4o-mini</td>
+<td>63.93</td>
+<td>49.24 (MemP)</td>
+</tr>
+<tr>
+<td>CRMArenaPro B2C average</td>
+<td>gpt-4o-mini</td>
+<td>67.62</td>
+<td>49.89 (MemP)</td>
+</tr>
+<tr>
+<td>ToolQA average</td>
+<td>DeepSeek-v4-flash</td>
+<td>64.58</td>
+<td>55.02 (MemP)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Plain ReAct, the agent with no kernel, scored 15.30 on TravelPlanner with DeepSeek. Across three seeds OaK&rsquo;s
+TravelPlanner score was 55.90 ± 2.13. The gains are largest on CRMArenaPro&rsquo;s policy and database tasks, which, like
+billing work, need business rules applied to the right records, fields and relations.</p>
+<p>Four limits matter for us:</p>
+<ul>
+<li><strong>The tasks answer questions and plan trips.</strong> None builds software, so the paper says nothing directly about
+  agents implementing a user flow.</li>
+<li><strong>The reasoner proves the schema is consistent.</strong> It does not prove an answer or a piece of code is correct.</li>
+<li><strong>The paper reports no significance tests,</strong> describes cost only qualitatively, and links no code.</li>
+<li><strong>The schema is learned from task data and then frozen.</strong> Our recommendation has a curator approve the schema,
+  which the paper does not test.</li>
+</ul>
+<p>The transferable result is that business objects plus a fixed catalog of permitted, typed operations beat free
+reasoning over the same data. That is Foundry&rsquo;s Actions design and the shape proposed for the Echo1 billing pilot
+below.</p>
 <h2>Agents can draft an ontology, with a curator approving</h2>
 <p>A set of tools exists for the other direction: agents writing the ontology itself. They split by what the agent
 starts from.</p>
@@ -414,7 +494,7 @@ starts from.</p>
 <p>We already run the extraction half. Under the RideCare workbook&rsquo;s extraction brief (<code>03-extraction-brief.md</code> beside
 <code>fields.py</code>), agents filled every field of a fixed, human-written schema with the quoted clause and page. Agent
 review rounds then checked the answers, and Jaime ruled on what remained. Drafting the schema itself would be new.
-The long-run design adds the missing gate: agents write records only through a validated command.</p>
+The long-run design adds the missing check: agents write records only through a validated command.</p>
 <p>The workable loop for both uses has four steps:</p>
 <ol>
 <li>Bootstrap the draft schema from real data with schema-automator.</li>
@@ -974,7 +1054,8 @@ agent then changes billing data only through an action that enforces the contrac
    Sedgwick&rsquo;s fixed fares, its $2.85-per-mile fallback and its en-route cancellation, which is the greater of $45 or
    the mileage. Each row runs as a test against the pricing code.</li>
 <li><strong>Actions.</strong> Route one billing change, such as marking a transport reviewed, through a typed action that checks
-   the schema&rsquo;s rules before it writes.</li>
+   the schema&rsquo;s rules before it writes. Expose the billing data to agents only through a small catalog of such typed
+   operations, as OaK does.</li>
 <li><strong>Measure.</strong> Give the domain schema, the action and the examples to the next agent-built billing change. Count user
    acceptance defects against a comparable earlier change.</li>
 </ol>
@@ -1173,6 +1254,7 @@ adds machine checks. LinkML meets all three, two of them with a small addition.<
 <li><a href="https://cncf.io/announcements/2021/02/04/cloud-native-computing-foundation-announces-open-policy-agent-graduation/">OPA graduation</a></li>
 <li><a href="https://github.com/operaton/operaton">Operaton</a></li>
 <li><a href="https://arxiv.org/abs/2410.09244">Hallucination and ontology size</a></li>
+<li><a href="https://arxiv.org/abs/2608.22974">OaK, dynamic ontology for LLM agents</a></li>
 </ul>
 <h3>Unverified facts</h3>
 <ul>
