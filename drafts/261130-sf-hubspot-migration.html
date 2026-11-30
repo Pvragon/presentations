@@ -157,30 +157,30 @@
   </div>
   <h1>Salesforce to HubSpot migration: quote, tooling and product</h1>
   
-  <div class="meta"><span>Version 0.2.0</span><span>Updated 2026-11-30</span></div>
+  <div class="meta"><span>Version 0.2.1</span><span>Updated 2026-11-30</span></div>
 </header>
 
 <article>
 <h2>Quote Wilshire Quinn $1,500 fixed, with activity history</h2>
 <p>Wilshire Quinn Capital asked on 11/30 for HubSpot set up and their Salesforce export imported, this week, for about $1,000. A competing consultant quoted $1,700, scope unknown. Jaime ruled that Task history is in scope.</p>
 <ul>
-<li><strong>Price:</strong> $1,500 fixed, $200 under the competing quote, for up to 6 million activity rows. Above that, $250 per extra million. If they push on price, the floor is $1,250 with Chatter posts moved to the archive file as well.</li>
+<li><strong>Price:</strong> $1,500 fixed, $200 under the competing quote, for up to 6 million activity rows. Above that, $250 per extra million. Activity rows are the Task, Event, EmailMessage and FeedPost rows in the export before deduplication, as counted by the profiling report. If they push on price, the floor is $1,250 with Chatter posts moved to the archive file as well.</li>
 <li><strong>Included:</strong> Accounts, Contacts, Leads, Opportunities, Salesforce users matched to HubSpot owners, and the links between them. History covers Tasks, Events and EmailMessages as dated HubSpot activities, plus Chatter posts (FeedPost) as notes. HubSpot setup covers the properties, deal pipeline, lifecycle stages and owners the data needs.</li>
 <li><strong>Archive only:</strong> field-change history (EntityHistory, FeedTrackedChange) goes to CSV files the client keeps.</li>
 <li><strong>Excluded:</strong> attachments and files, workflows, sequences, reports and forms. These are quoted hourly on request.</li>
-<li><strong>Timeline:</strong> &ldquo;this week&rdquo; is not credible for the full job. Records can be live 4 business days after the signed agreement and files arrive, and history 2 business days after that. Files on Tuesday 12/1 would mean records on Monday 12/7 and history on Wednesday 12/9.</li>
-<li><strong>List price:</strong> at the likely task volume this job belongs in the $2,500 Full History tier below. $1,500 is a first-client price in exchange for a case study.</li>
+<li><strong>Timeline:</strong> the full job cannot finish this week. Records can be live 4 business days after the agreement is signed, the files arrive and the client approves the field list. History follows 2 business days later. Files on Tuesday 12/1 would mean records on Monday 12/7 and history on Wednesday 12/9.</li>
+<li><strong>List price:</strong> if profiling finds more than 2 million activity rows, this job is in the $2,500 Full History tier below, and $1,500 is a first-client price in exchange for a case study.</li>
 </ul>
-<p>The first job also pays for building the pipeline, which no client data is needed for. Building starts now against a synthetic Salesforce export, so the build does not wait on the agreement. Expected effort for this first job:</p>
+<p>The pipeline can be built without client data. Building it now against a synthetic Salesforce export means the build does not wait on the agreement. Expected effort for this first job:</p>
 <ul>
 <li><strong>Pipeline build:</strong> about 3 working days of agent work, with about 6 hours of Jaime&rsquo;s review.</li>
 <li><strong>Client work:</strong> about 15 to 25 hours of Saifullah&rsquo;s time, or $225 to $375 at $15 an hour, plus about 4 hours of Jaime&rsquo;s time. It covers profiling, the mapping file, HubSpot setup, the test load, the full load and the verification walkthrough.</li>
 <li><strong>Later jobs:</strong> about 12 to 20 hours each, because the pipeline already exists.</li>
 </ul>
-<h2>Existing tools do not cover this job</h2>
+<h2>Existing tools reviewed</h2>
 <p>Of 17 open-source repositories and 8 agent tools (Claude skills and MCP servers), none moves a Salesforce export into HubSpot with activity history. None handles Task, EmailMessage, Feed or EntityHistory, maps Salesforce users to HubSpot owners, or streams a multi-gigabyte CSV.</p>
 <p>Agent tools split two ways. HubSpot&rsquo;s official MCP server and most community servers ask a human to confirm each write. One community server, shinzo-labs/hubspot-mcp, batches 100 records per call, but it has no retry on rate limits and sends usage telemetry to <code>api.otel.shinzo.tech</code> by default (<code>src/index.ts:77</code>).</p>
-<p>Gidzman/Salesforce-to-HubSpot-Migration targets this job, but reports numbers that were never counted. <code>associator.js:118-119</code> sets the association counts to 945 and 300 when nothing was counted. <code>hubspotMigrator.js:50-53</code> gives records without an email a random <code>migrated_record_&lt;n&gt;@placeholder.com</code> address.</p>
+<p>Gidzman/Salesforce-to-HubSpot-Migration targets this job but hard-codes its reported numbers. <code>associator.js:118-119</code> sets the association counts to 945 and 300 when nothing was counted. <code>hubspotMigrator.js:50-53</code> gives records without an email a random <code>migrated_record_&lt;n&gt;@placeholder.com</code> address.</p>
 <h3>What we reuse</h3>
 <div class="table-scroll"><table>
 <thead>
@@ -238,7 +238,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Code from repositories without a license is not copied; only their designs are reused. The five designs worth taking:</p>
+<p>We do not copy code from unlicensed repositories; we reuse only their designs. Five designs to reuse:</p>
 <ol>
 <li><strong>A unique <code>sf_id</code> property on every HubSpot object.</strong> A rerun updates records instead of duplicating them. A Salesforce-to-HubSpot ID table in staging resolves every association.</li>
 <li><strong>A staging database with a status per row.</strong> Each row keeps its raw values, transformed values, HubSpot ID, status and error. API results are matched back by <code>sf_id</code>, never by position in the batch.</li>
@@ -253,8 +253,8 @@
 <li><strong>Associations:</strong> each record may hold up to 250,000 associations of each type (for example contacts per company). Lower exceptions apply to some pairs, such as 1,000 contacts per deal and 1,000 records per activity.</li>
 <li><strong>Marketing status:</strong> each contact import sets marketing or non-marketing for the whole file. Marketing Hub Professional bills by marketing contacts, so all migrated contacts load as non-marketing unless Wilshire Quinn picks some.</li>
 <li><strong>Original dates:</strong> activities keep their Salesforce dates through <code>hs_timestamp</code>. HubSpot does not document record create dates as writable, so the Salesforce CreatedDate goes in a custom <code>sf_created_date</code> property.</li>
-<li><strong>Sensitive data:</strong> HubSpot&rsquo;s Sensitive Data feature (for Social Security numbers, financial account numbers, health data) requires an Enterprise subscription. On Professional those fields cannot be loaded at all.</li>
-<li><strong>Email is a contact&rsquo;s import key:</strong> when contacts import with a custom unique key, the email property must still be unique within the account. Duplicate emails fail rather than merge, so duplicates are merged in staging first.</li>
+<li><strong>Sensitive data:</strong> HubSpot&rsquo;s Sensitive Data feature (for Social Security numbers, financial account numbers, health data) requires an Enterprise subscription. HubSpot&rsquo;s terms permit that data only with this feature, so on Professional those fields stay out.</li>
+<li><strong>Email is a contact&rsquo;s import key:</strong> when contacts import with a custom unique key, the email property must still be unique within the account. Duplicate emails collide on import, so duplicates are merged in staging first.</li>
 </ul>
 <h2>The migration pipeline</h2>
 <p>The engine is a Python program in our repository. Everything client-specific is in a mapping file: object and field maps, picklist translations, owner matches, excluded fields, which history to bring, and marketing status. A new client needs a mapping file and a profiling run.</p>
@@ -335,7 +335,7 @@
 <p>Shared activities (<code>TaskRelation</code>, <code>EventRelation</code>) add their extra people. Events become meetings with their start and end times.</p>
 <h3><span class="num">5</span>Verify and report</h3>
 <p>Read back a random sample of each object through the batch read API and compare it field by field with the staged values. Compare counts per object and associations per record against the source. The client gets a one-page report covering rows in, rows loaded, merges, defaults applied, and rejected rows with their reasons.</p>
-<h2>Wilshire Quinn&rsquo;s data: what each table becomes</h2>
+<h2>Wilshire Quinn&rsquo;s tables and where they go</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -394,20 +394,47 @@
 </table></div>
 <ol>
 <li><strong>Leads become contacts at lifecycle stage &ldquo;lead&rdquo;.</strong> HubSpot&rsquo;s own Lead object is a sales-prospecting record meant for reps with paid seats, and each one needs a contact anyway. The Salesforce lead status is kept in a property.</li>
-<li><strong>The HTML Notes field becomes a note on each contact.</strong> Note bodies render formatting on the timeline. Bodies over HubSpot&rsquo;s size limit are split across notes.</li>
+<li><strong>The HTML Notes field becomes a note on each contact.</strong> Note bodies render formatting on the timeline. Bodies over 60,000 characters are split across notes.</li>
 <li><strong>The Task row count is unmeasured.</strong> 8 GB could be 1 million rows with full email bodies or 8 million short ones. The fixed price holds to 6 million activity rows, and the profiling run measures the real figure before loading starts.</li>
-<li><strong>Field history goes to an archive.</strong> FeedTrackedChange and EntityHistory record every field edit. As HubSpot notes they would bury the useful timeline.</li>
+<li><strong>Field history goes to an archive.</strong> FeedTrackedChange and EntityHistory record every field edit. They would bury the useful timeline in HubSpot.</li>
 </ol>
 <p>The data is borrower and investor personal information held by a licensed California lender. Nothing is requested or opened until an NDA and data agreement are signed. The files stay on one encrypted machine and are deleted after sign-off. Saifullah works from the schema and a redacted sample, not the raw files.</p>
-<h2>Upwork shows little demand for this job</h2>
-<p>Upwork shows logged-out visitors only the first page of each search, so these figures are a sample of open jobs.</p>
+<h2>Upwork demand</h2>
+<p>Open Upwork jobs on 11/30 (about 3:20 PM Pacific), first page of each logged-out search:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Search</th>
+<th>Open jobs</th>
+<th>Dedicated SF-to-HubSpot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&ldquo;salesforce to hubspot&rdquo; (exact)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>salesforce hubspot migration</td>
+<td>14</td>
+<td>0</td>
+</tr>
+<tr>
+<td>hubspot migration</td>
+<td>27</td>
+<td>0 of 10 read</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li><strong>Open now (11/30):</strong> 56 distinct jobs across seven searches (&ldquo;salesforce to hubspot&rdquo;, &ldquo;salesforce hubspot migration&rdquo;, &ldquo;crm migration hubspot&rdquo; and others). None is a dedicated Salesforce-to-HubSpot data migration.</li>
-<li><strong>Nearest open jobs:</strong> &ldquo;HubSpot Account Setup and Contact Import&rdquo; at $300 fixed. An agency is also hiring a contract HubSpot engineer for &ldquo;Client CRM Builds &amp; Migrations (Claude Code)&rdquo; at $70 to $90 an hour.</li>
+<li><strong>The 14 &ldquo;salesforce hubspot migration&rdquo; jobs:</strong> 13 are hourly HubSpot admin or RevOps roles. The one fixed-price job is &ldquo;HubSpot Account Setup and Contact Import&rdquo;, at $100 to $500.</li>
+<li><strong>The 27 &ldquo;hubspot migration&rdquo; jobs:</strong> 24 hourly and 3 fixed; none of the 10 shown is a Salesforce migration.</li>
+<li><strong>An agency posting:</strong> a contract HubSpot engineer for &ldquo;Client CRM Builds &amp; Migrations (Claude Code)&rdquo; at $70 to $90 an hour.</li>
 <li><strong>Recent closed jobs found through search engines:</strong> &ldquo;Salesforce Developer for HubSpot Integration&rdquo;, $200 fixed, posted 10/22 (https://www.upwork.com/freelance-jobs/apply/Salesforce-Developer-for-HubSpot-Integration_~022113417408396494086/). &ldquo;Salesforce CRM/HubSpot Specialist Needed&rdquo;, $500 fixed, posted 9/29 (https://www.upwork.com/freelance-jobs/apply/Salesforce-CRM-HubSpot-Specialist-Needed_~022104926381957873725/).</li>
 </ul>
-<p>Upwork buyers for this work expect a few hundred dollars. One agency posting asks for client migrations done with Claude Code, which suggests HubSpot agencies already subcontract this work.</p>
-<h2>Pricing tiers compared</h2>
+<p>Logged-out search shows only open jobs and only the first page, so these counts are a floor. Upwork buyers for adjacent work expect a few hundred dollars. The agency posting suggests HubSpot agencies already subcontract migrations done with Claude Code.</p>
+<h2>Pricing tiers</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -419,8 +446,8 @@
 <tbody>
 <tr>
 <td>MigrateMyCRM self-serve</td>
-<td>$149–$599</td>
-<td>≤25k records</td>
+<td>$149 to $599</td>
+<td>Up to 25k records</td>
 </tr>
 <tr>
 <td>Import2</td>
@@ -449,13 +476,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>Self-serve tools stop at about 25,000 records on their posted tiers and include no HubSpot setup. Wilshire Quinn&rsquo;s Leads alone are 15 times that. Agency prices published on agency blogs start around $5,000. The tiers:</p>
-<ul>
-<li><strong>Essentials, $750:</strong> up to 50,000 records, standard objects, owners and links, no activity history.</li>
-<li><strong>Standard, $1,500:</strong> up to 500,000 records and 2 million activities, HubSpot setup for the migrated data, and a verification report.</li>
-<li><strong>Full History, $2,500:</strong> up to 10 million activities, Chatter posts as notes, field history as an archive. Above 10 million, $250 per extra million.</li>
-<li><strong>Add-ons:</strong> custom objects at $300 each; attachments, workflows and reports at $100 an hour.</li>
-</ul>
+<p>Self-serve tools stop at about 25,000 records on their posted tiers and include no HubSpot setup. Wilshire Quinn&rsquo;s Leads alone are 15 times that. Agency prices published on agency blogs start around $5,000.
+- <strong>Essentials, $750:</strong> up to 50,000 records, standard objects, owners and links, no activity history.
+- <strong>Standard, $1,500:</strong> up to 500,000 records and 2 million activities, HubSpot setup for the migrated data, and a verification report.
+- <strong>Full History, $2,500:</strong> up to 10 million activities, Chatter posts as notes, field history as an archive. Above 10 million, $250 per extra million.
+- <strong>Add-ons:</strong> custom objects at $300 each; attachments, workflows and reports at $100 an hour.</p>
 <p>The likely sales channels, best first: HubSpot agencies (as a subcontract service), the HubSpot Solutions Directory, and referrals like this one.</p>
 <h2>Questions for Sudaba before a firm quote</h2>
 <ol>
@@ -463,20 +488,20 @@
 <li>How many rows does the Task file hold? If it will not open, we count it ourselves once the agreement is signed.</li>
 <li>Should any Leads or Contacts be marketing contacts in HubSpot, or all non-marketing?</li>
 <li>How many HubSpot seats are there, and which Salesforce users should own records?</li>
-<li>Do the files hold Social Security numbers, bank or loan account numbers, or birth dates? HubSpot Professional cannot store them, so they stay out.</li>
+<li>Do the files hold Social Security numbers, bank or loan account numbers, or birth dates? HubSpot&rsquo;s terms allow them only on Enterprise, so they stay out.</li>
 <li>Should open Salesforce tasks become open HubSpot tasks, or history only?</li>
 <li>Is field-change history needed in HubSpot, or is an archive file enough?</li>
 <li>Do they have an NDA and data agreement template, or should we send ours?</li>
 </ol>
-<h2>Method and sources</h2>
+<h2>Sources</h2>
 <ul>
 <li>Gmail thread &ldquo;Req quote for Hubspot configuration + import data&rdquo;, 11/30, 1:52 to 2:54 PM Pacific.</li>
-<li>Code reviews: <code>eval-open-source.md</code> and <code>eval-agent-tools.md</code> in this folder.</li>
+<li>Tool evaluations with file and line citations: <code>eval-open-source.md</code> and <code>eval-agent-tools.md</code> in this folder.</li>
 <li>HubSpot developer documentation, read 11/30: https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines.md and https://developers.hubspot.com/docs/api-reference/latest/crm/imports/guide.md</li>
 <li>HubSpot limits catalog (associations, daily calls): https://legal.hubspot.com/hubspot-product-and-services-catalog/technical-limits</li>
 <li>HubSpot Sensitive Data: https://knowledge.hubspot.com/properties/store-sensitive-data</li>
 <li>Pricing: https://import2.com/pricing (from $499). The MigrateMyCRM tiers are as reported by a competitor at https://clonepartner.com/blog/best-trujay-alternatives-for-hubspot-migrations-2026 (secondhand). Agency ranges: https://huble.com/blog/salesforce-to-hubspot-migration-cost and https://www.trycaddi.com/crm-migration/salesforce-to-hubspot</li>
-<li>Upwork: page 1 of seven searches, read the afternoon of 11/30 (Pacific), in <code>upwork-jobs.jsonl</code>. Closed postings were found through search engines.</li>
+<li>Upwork: logged-out searches on 11/30 about 3:20 PM Pacific; job cards in <code>upwork-jobs.jsonl</code>. Closed postings were found through search engines.</li>
 <li>Not verified: Salesforce&rsquo;s TaskSubtype values and archived-activity export behaviour (Salesforce&rsquo;s reference blocked automated reads); whether a contact can be created by import without an email. The profiling run and a 50-row test-account load settle both.</li>
 </ul>
 </article>
