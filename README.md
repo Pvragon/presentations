@@ -28,7 +28,7 @@ presentations/
 ## How to Add a Presentation to an Existing Category
 
 1. Create a `.md` source file with slide content.
-2. Generate the `.html` using the Pvragon branded HTML presentation template (see `team-lib/context/indexed/companies/pvragon/brand/assets/templates/html-presentation.html`).
+2. Generate the `.html` using the Pvragon branded HTML presentation template (see `team-lib/context/entities/companies/pvragon/brand/assets/templates/html-presentation.html`).
 3. Place both `.md` and `.html` files in the category folder (e.g., `echo1/`).
 4. Add a `<li>` entry to the category's `index.html` inside the appropriate `<ul class="prez-grid">` within a topic group:
 
