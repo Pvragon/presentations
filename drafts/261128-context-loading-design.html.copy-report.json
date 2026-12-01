@@ -3,17 +3,17 @@
   "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261128-context-loading-design.html",
   "model": "opus",
   "scope": "all",
-  "seconds": 23.7,
-  "sentences_checked": 1002,
+  "seconds": 22.5,
+  "sentences_checked": 617,
   "carried_forward": 0,
   "acknowledged": false,
-  "checked": "2026-11-30T22:56:23",
+  "checked": "2026-11-30T23:52:11",
   "findings": [
     {
-      "quote": "These stay here as the detailed companion: the twelve measured diagrams and the block matrix, the gaps, the hook internals and fallback, the verification results, the key files and the appendix.",
-      "rule": "stance:shape 1",
-      "why": "Lists the document's own sections back to the reader, which describes the page rather than its subject.",
-      "rewrite": ""
+      "quote": "Key files",
+      "rule": "humanizer:overused AI words",
+      "why": "'key' as an adjective is on the stock AI word list, and the heading needs only a plain label for the table of files, what they hold and what runs them",
+      "rewrite": "Files"
     }
   ],
   "dropped_unquoted": []
