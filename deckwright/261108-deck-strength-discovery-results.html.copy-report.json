@@ -1,0 +1,41 @@
+{
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/deckwright/261108-deck-strength-discovery-results.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/deckwright/261108-deck-strength-discovery-results.html",
+  "model": "sonnet",
+  "seconds": 5.9,
+  "sentences_checked": 214,
+  "acknowledged": false,
+  "checked": "2026-11-08T02:13:28",
+  "findings": [
+    {
+      "quote": "The litmus: a card score must not track play count or release year (Spearman under 0.20 for both).",
+      "rule": "stance:shape 1",
+      "why": "Defines a test the reader can see applied in the table; mostly acceptable, but the term is explained, so low confidence. Kept only as convention explanation.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Held-out-4 has 66 cases: 22 weak-to-strong swaps that keep the main card type (artifact for artifact, instant for instant), each applied to 3 real decks. The estimate rose in 55 of them.",
+      "rule": "stance:shape 1",
+      "why": "Mostly explains the set's construction, but it states facts the reader needs; low value flag.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Readable features plus card terms reached 0.924 in an approximate split of each estimate, but that combination was picked after seeing these 66 cases.",
+      "rule": "humanizer:not-X-but-Y contrast",
+      "why": "Clipped 'but' caveat; however it changes how the reader should treat the number, so it is a caveat that stays.",
+      "rewrite": ""
+    },
+    {
+      "quote": "You called this good news: \"it implies that our deck architecture features are doing their job.\"",
+      "rule": "humanizer:inflated significance",
+      "why": "Editorializes the finding as good news rather than stating the result.",
+      "rewrite": "The card terms recover the rise on 2 of 3 decks."
+    },
+    {
+      "quote": "The next round should test readable features with card terms",
+      "rule": "stance:shape 3",
+      "why": "Heading is a plain label of the section's content; not a flourish.",
+      "rewrite": ""
+    }
+  ]
+}

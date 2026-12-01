@@ -1,0 +1,20 @@
+{
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261126-project-foundation-plan.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261126-project-foundation-plan.html",
+  "model": "sonnet",
+  "scope": "changed",
+  "seconds": 7.2,
+  "sentences_checked": 70,
+  "carried_forward": 256,
+  "acknowledged": false,
+  "checked": "2026-11-26T23:30:20",
+  "findings": [
+    {
+      "quote": "This is the self-maintaining part.",
+      "rule": "humanizer:one-line closers and dramatic fragments",
+      "why": "Restates the point of the preceding list of automatic fixes and adds no new fact.",
+      "rewrite": ""
+    }
+  ],
+  "dropped_unquoted": []
+}

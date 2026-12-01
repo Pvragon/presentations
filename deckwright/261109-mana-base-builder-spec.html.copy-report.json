@@ -1,0 +1,47 @@
+{
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/deckwright/261109-mana-base-builder-spec.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/deckwright/261109-mana-base-builder-spec.html",
+  "model": "sonnet",
+  "seconds": 5.5,
+  "sentences_checked": 159,
+  "acknowledged": false,
+  "checked": "2026-11-09T20:40:48",
+  "findings": [
+    {
+      "quote": "The guided path should be fun: a walk through the steps that presents cards, shows prices and lets the player choose.",
+      "rule": "stance:shape 3",
+      "why": "Describes the feature's intent in a flourish rather than stating what it does; the next sections already specify it.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Nothing is stored on a server in v1.",
+      "rule": "stance:shape 1",
+      "why": "Restates what 'kept in the browser's local storage' already says.",
+      "rewrite": ""
+    },
+    {
+      "quote": "The page code reads fields by name, ignores unknown fields and renders whatever tiers, groups and steps the data names.",
+      "rule": "stance:shape 2",
+      "why": "Narrates how the page is built rather than what the reader gets; the following sentence states the consequence.",
+      "rewrite": "A new cycle, a re-tiered land, a new step or new explanation text is a data change and needs no code change."
+    },
+    {
+      "quote": "Each step shows only its own cards, filtered to the identity.",
+      "rule": "stance:shape 1",
+      "why": "Repeats the step descriptions and the opening summary, explaining the page's own structure.",
+      "rewrite": ""
+    },
+    {
+      "quote": "The page shows the date. Memorabilia printings",
+      "rule": "stance:shape 1",
+      "why": "Duplicates 'The page shows the date of its data' stated in the refresh section.",
+      "rewrite": "Memorabilia printings"
+    },
+    {
+      "quote": "The page shows the date of its data.",
+      "rule": "stance:shape 1",
+      "why": "Third statement of the same fact (also in 3.4 and 'dated'); explains the page's own convention.",
+      "rewrite": ""
+    }
+  ]
+}

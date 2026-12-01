@@ -1,5 +1,5 @@
 {
-  "input": "/home/jkhereford/ai-workspace/my-lib/runtime/deliverables/261117-augur-collection-teardown/prez/261117-collection-data-models.md",
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261117-collection-data-models.md",
   "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261117-collection-data-models.html",
   "model": "sonnet",
   "seconds": 7.5,

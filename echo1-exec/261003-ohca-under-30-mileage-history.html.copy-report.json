@@ -1,0 +1,17 @@
+{
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/echo1-exec/261003-ohca-under-30-mileage-history.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/echo1-exec/261003-ohca-under-30-mileage-history.html",
+  "model": "sonnet",
+  "seconds": 8.2,
+  "sentences_checked": 105,
+  "acknowledged": false,
+  "checked": "2026-10-03T17:20:24",
+  "findings": [
+    {
+      "quote": "No Teams or email record; it was likely a call.",
+      "rule": "humanizer:knowledge-limit disclaimers and guesses",
+      "why": "'Likely a call' is a guess about what happened, with no source supporting it, so it should not appear as a finding.",
+      "rewrite": "No Teams or email record of the confirmation was found."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/echo1-exec/261106-humana-claims-findings.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/echo1-exec/261106-humana-claims-findings.html",
+  "model": "sonnet",
+  "seconds": 10.1,
+  "sentences_checked": 101,
+  "acknowledged": false,
+  "checked": "2026-11-06T09:48:17",
+  "findings": [
+    {
+      "quote": "so its second row holds voided rides only",
+      "rule": "stance:shape 1",
+      "why": "Describes the table's own layout (which row holds what) instead of the subject; the row label already says what it covers.",
+      "rewrite": "so it counts voided rides only"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261128-rowan-instantiation-explainer.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261128-rowan-instantiation-explainer.html",
+  "model": "sonnet",
+  "scope": "all",
+  "seconds": 6.3,
+  "sentences_checked": 99,
+  "carried_forward": 0,
+  "acknowledged": false,
+  "checked": "2026-11-28T07:19:08",
+  "findings": [
+    {
+      "quote": "Every copy of Rowan is shared rules plus a slice for its job",
+      "rule": "stance:shape 3",
+      "why": "Heading is a flourish-style slogan that repeats the opening paragraph instead of naming the section plainly.",
+      "rewrite": "What every copy loads"
+    },
+    {
+      "quote": "Level 1 loads everything and oversees the other levels",
+      "rule": "humanizer:Avoiding is, are, and has",
+      "why": "Heading restates content and the verb phrasing is staged; a plain label does the job.",
+      "rewrite": "Level 1: everpresent pane and dream wake"
+    },
+    {
+      "quote": "Level 2 loads Rowan plus the place it works",
+      "rule": "stance:shape 3",
+      "why": "Heading is a slogan-like restatement of the paragraph rather than a plain label.",
+      "rewrite": "Level 2: work threads"
+    },
+    {
+      "quote": "Level 3 gets a job, an expert and a subject",
+      "rule": "humanizer:Forced triads",
+      "why": "Heading is a forced triad written for rhythm where a plain label was needed.",
+      "rewrite": "Level 3: subagents"
+    },
+    {
+      "quote": "Memory records experience and context files hold knowledge",
+      "rule": "stance:shape 3",
+      "why": "Aphoristic heading written for effect where a plain label was the job.",
+      "rewrite": "Memory and context files"
+    },
+    {
+      "quote": "At every level the start-up load is rules and indexes; full files open when the work needs them.",
+      "rule": "stance:shape 1",
+      "why": "Describes the document's own loading convention and repeats the later 'Each copy loads indexes at start' section.",
+      "rewrite": ""
+    },
+    {
+      "quote": "The lesson is about. It becomes",
+      "rule": "stance:shape 1",
+      "why": "Table header text explaining the table's own convention, not the subject; the column labels add nothing the rows do not.",
+      "rewrite": "Lesson type | Becomes"
+    },
+    {
+      "quote": "Always loaded at start. Opened on demand",
+      "rule": "stance:shape 1",
+      "why": "Column header restates the table's structure, which the heading before it ('Each copy loads indexes at start and opens files later') already says.",
+      "rewrite": "At start | On demand"
+    }
+  ],
+  "dropped_unquoted": []
+}

@@ -1,0 +1,50 @@
+{
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261129-long-run-pivot-plan.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261129-long-run-pivot-plan.html",
+  "model": "sonnet",
+  "scope": "all",
+  "seconds": 6.0,
+  "sentences_checked": 270,
+  "carried_forward": 0,
+  "acknowledged": false,
+  "checked": "2026-11-29T01:33:13",
+  "findings": [
+    {
+      "quote": "The pivot keeps the verification checks of lr5, the long-run harness in use today (frozen tests,\nheld-out cells, the independent checker and release walk, the guard and sandbox, launch, the meter, the usage hold\nand STOP) and removes the node tree.",
+      "rule": "humanizer:forced triads",
+      "why": "A long parenthetical list of eight items stacked into one sentence; it enumerates the kept modules, which the Kept modules table repeats right below.",
+      "rewrite": "The pivot keeps lr5's verification checks, the long-run harness in use today, and removes the node tree."
+    },
+    {
+      "quote": "lr5 keeps its checks, drops the node tree, rebuilds the loop",
+      "rule": "humanizer:forced triads",
+      "why": "Heading built as a three-beat parallel list for rhythm rather than as a plain label.",
+      "rewrite": "What changes in lr5"
+    },
+    {
+      "quote": "One Opus architect decides every step; a checker certifies",
+      "rule": "stance:shape 3",
+      "why": "Heading written as a balanced slogan where a plain label would do.",
+      "rewrite": "The architect and the checker"
+    },
+    {
+      "quote": "The checker certifies. It runs the milestone's frozen tests and held-out cells in a clean\ncontext.",
+      "rule": "humanizer:one-line closers and dramatic fragments",
+      "why": "Short staged opener restating what the next sentence says.",
+      "rewrite": "The checker runs the milestone's frozen tests and held-out cells in a clean context."
+    },
+    {
+      "quote": "Replay against Jaime's calls",
+      "rule": "stance:shape 3",
+      "why": "Heading is redundant with the section content; fine, but low value. (Low confidence)",
+      "rewrite": "Replay and proof steps"
+    },
+    {
+      "quote": "Does the rebuild replace lr5 in place or ship beside it? Proposed: build it as long-run v0.6 in the same skill,\nkeep lr5's one-builder profile runnable until step 6 passes, then archive lr5.",
+      "rule": "humanizer:not x but y",
+      "why": "Fake alternative question is acceptable as an open decision; low confidence, no change.",
+      "rewrite": ""
+    }
+  ],
+  "dropped_unquoted": []
+}

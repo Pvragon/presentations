@@ -1,0 +1,20 @@
+{
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261130-data-migration-niche.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261130-data-migration-niche.html",
+  "model": "opus",
+  "scope": "all",
+  "seconds": 18.5,
+  "sentences_checked": 279,
+  "carried_forward": 0,
+  "acknowledged": false,
+  "checked": "2026-11-30T16:47:01",
+  "findings": [
+    {
+      "quote": "The channels research ranked the Upwork catalog first and white-label third. I put white-label first because the agency job post and the 2,315 listings point at agencies as buyers, and the Upwork job read found few direct clients.",
+      "rule": "stance:shape 2",
+      "why": "Recounts how an earlier research step ranked the channels and how the writer overrode it, when the reader only needs the reason white-label comes first.",
+      "rewrite": "White-label comes first because the agency job post and the 2,315 listings point at agencies as buyers, and few direct clients turned up on Upwork."
+    }
+  ],
+  "dropped_unquoted": []
+}
