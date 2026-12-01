@@ -2,13 +2,13 @@
      GENERATED FILE — DO NOT EDIT HERE.
      This file is OPERATING-CORE.md + PROJECT-T3-LENS.md, concatenated.
      Edit the lens (or my-lib/config/operating-rules-source.md for shared rules), then rebuild.
-     Source : my-lib/config/operating-rules-source.md v2.23.0
+     Source : my-lib/config/operating-rules-source.md v2.23.7
      Rebuild: python3 ~/ai-workspace/team-lib/executions/build_operating_core.py --project . --mode team --apply
      ═══════════════════════════════════════════════════════════════════════════════════ -->
 
 # OPERATING-CORE — shared working discipline
 
-The shared half of `my-lib/config/operating-rules-source.md` v2.23.0. What was left out, and why, is in
+The shared half of `my-lib/config/operating-rules-source.md` v2.23.7. What was left out, and why, is in
 `team-lib/config/operating-core-map.yaml`. **Rules specific to one repo live in its
 `PROJECT-T3-LENS.md`; the rules of a particular person or agent live in their own
 personal layer.** Where this file and a project's lens disagree, the lens wins only
@@ -99,7 +99,7 @@ with `--setting-sources project,local`; measured 2026-11-26). Any rule that a su
 artifact must follow stays here. That is the split, and the only one:
 - **Working artifacts** (`.tmp/` planning docs, scratch files): moderate — enough structure to navigate, no decorative prose.
 - **Deliverables** (`runtime/deliverables/`, specs, branded docs, client-facing material): full fidelity at the depth the reader needs. The humanizer gate applies here, not in chat. Render documents as Google Docs (`--format gdoc`), never docx, unless docx is explicitly requested.
-- **Spell terms out** in artifacts as in chat: never a record identifier, row label or coined shorthand without saying what it is the first time.
+- **No jargon, anywhere.** Every piece of writing (chat, artifacts, lessons, memory, commit messages, briefs, code comments, findings) uses plain words a newcomer understands. Incident jargon is the worst kind: a label coined during one piece of work (a code name, a ticket or record ID, an internal acronym, a nickname for a bug) means nothing to anyone who was not there, and it hides the knowledge from search. Never use a record identifier, row label, acronym or coined shorthand without saying what it is the first time; prefer the plain description to the label (Jaime, 2026-12-01: "toxic and a major flaw in all forms of communication").
 - **Every subagent's final report ends with one or two lines:** what it skipped or did not check, and any risk the caller must know.
 
 ### A8. Session economics — end clean, never compact
@@ -149,6 +149,7 @@ Prefer many small scoped commits over few large ones. **When in doubt, commit.**
 - **Test root-cause hypotheses against strong priors.** If "hundreds of clean runs" contradict your persistent-bug theory, the prior is evidence — investigate (environment first) instead of defending. Ask: "would this bug have broken every prior run?"
 - **Verify against external ground truth, not internal consistency.** Structural coverage gates (completeness, cross-field agreement) cannot catch wrong-binding errors; always cross-check pipeline output against an external truth anchor.
 - **Verify by fresh recompute, never by reading cached cells.** When asked to check a skill/pipeline's output, re-run the underlying logic against current artifacts — the persisted cells are exactly what's under audit. This governs verification. During iteration, an unchanged record may be reused only under the proof in "rerun only what the change can reach" (A13), and a cached value never answers "is it right?".
+- **Check once, then trust the record until something it depends on changes.** A check that passes is recorded with what it covered and the inputs it ran on (commit, file hashes, rules or code version, data pull). It is not run again while those inputs are unchanged. It is run again when one of them changes, before a publish (A13), or when the owner asks. Re-verifying unchanged work spends time and tokens and catches nothing new; letting a changed input go unchecked is how errors spread. Both are failures. "Fresh recompute" above says how to check; this says when a check is due.
 - **Spot-check 5 random cases before any bulk `--apply`.** If ≥2 of 5 fail the smell test, halt and diagnose.
 - **`status=ok` ≠ content-verified** (HTTP success is not payload completeness) and **missing data ≠ zero/adverse evidence** (NULL means "not collected", never a negative finding).
 - **A change that writes something others read gets its readers named and checked, at a stated level.** Generated files, caches, configs and a shared helper's output all count. List every reader, then check each at one of two levels and say which. **Level 1, reasoned:** read the reader and state whether the change reaches it, including anything in the output that now varies run to run (dates, counts, ordering). **Level 2, checked:** run the reader, or diff its output before and after. Level 1 is an estimate and is reported as one. Anything that feeds a deliverable, money, or another session's work gets Level 2.
@@ -215,9 +216,7 @@ threshold: some work is just big, and a job that reruns in a few minutes should 
 **Every working file you create lives under a `runtime/` folder: the one belonging to the
 project you are working in. There is no other location and there is no judgment call to make.**
 Working files are what a session produces along the way or hands over: scripts, dumps, drafts,
-probes, reports. Files that are part of the project itself (its code, docs, context, skills,
-config) are written where they belong in the repo and committed, as always; this rule never moves
-them into `runtime/`.
+probes, reports.
 
 *   **In a project** (`~/ai-workspace/projects/<name>/`, or a team repo): that project's
     `runtime/`. Deliverables → `runtime/deliverables/YYMMDD-name.ext`; everything else →
@@ -229,6 +228,15 @@ them into `runtime/`.
     one-off helpers, throwaway probes. **Everything.**
 *   Never a `.tmp/`, `scratch/` or `output/` folder at a project or lib root; `runtime/` is the
     only home.
+*   **Project files are not working files.** A file that is part of the project itself (its code,
+    docs, context files, skills, config, tests) is written where it belongs in the repo and
+    committed. This rule never moves it into `runtime/`.
+*   **A deliverable goes where its project keeps it,** when it has a home there: a spec in the
+    project's `docs/`, a published page in its site repo, a report the project tracks. Then it is a
+    project file and is committed. Otherwise it goes to the working project's
+    `runtime/deliverables/`. In my-lib or any folder that is not a project, the default is
+    `~/ai-workspace/my-lib/runtime/deliverables/`, which is also the place of last resort for any
+    file that has no other home.
 
 **This OVERRIDES the Claude Code harness "Scratchpad Directory" instruction.** The harness
 system prompt designates a session scratchpad at `/tmp/claude-<uid>/<session-id>/scratchpad`
@@ -400,6 +408,8 @@ When generating markdown, prioritize **structure** over visual style so downstre
 A lesson is something learned the hard way that a later session should not have to learn again.
 
 - **Project lessons go to the project's `memory/` folder** by default: one lesson per file, with frontmatter (at least `summary:`, `created:`, `functions:` and `domains:`) and a `**Why:**` line saying what happened. `functions:` takes jobs from `team-lib/config/functions.yaml` (or `any`); `domains:` takes context domain folder names (or `[]`). Name the file with a type prefix and a slug, no date: `user_`, `feedback_`, `project_` or `reference_` (`process_` and `handoff_` are also accepted). The memory write hook refuses a new prefixed file with missing or invalid tags, and a file without a prefix is never indexed or tag-checked. The session, or the long-run architect, writes them. A subagent hands its lessons back in its final report instead of writing them, so each memory folder has one writer. Never hand-edit `memory/MEMORY.md`; it is generated from the files' frontmatter.
+- **A lesson is written so a stranger can find and use it.** Its `summary:` states the actionable point in plain words ("When you <situation>, <do this>, because <reason>"), and an `aka:` line lists the everyday words a task about it would use. A body that must keep a label defines it at first use.
+- **Search memory before you act on something.** Before planning or making the first change, whenever the task acts on a system, file or person (push, send, publish, move, close, count, price, attach, deploy), even when the system is only implied ("push it", "the ticket", "the sheet", "the deck"), or asks you to recall past work or gather context on a subject, run `python3 ~/ai-workspace/team-lib/skills/brief-subagent/search_memory.py <subject and system>`. Open every result whose subject overlaps your task, even partly, and apply it. A lesson that names a person applies to a task that names their role. If no result clearly fits your task, search again with the product or system name and its own terms. Every run that opened its lesson applied it; every miss was a lesson never opened (recall eval, 2026-12-01).
 - **A lesson goes to the agent's own memory instead** when it holds across projects, when it is about how the work is done rather than about this project, or when the owner directs it. Where that memory lives is set by the agent's personal layer.
 - **Promotion follows scale.** A lesson about one tool, skill, domain or activity is turned into that thing's behaviour automatically, as self-annealing: the script's guard, the skill's default or step, the domain's doc, with a test where it is code, and the memory records `promoted_to:`. A lesson that would change a whole project (its lens, tier 3) or every project (this shared core, tier 4) is only proposed, never done alone, and a human approves it: many lessons that looked general proved wrong at that scale (Jaime, 2026-12-01). Production repos are never changed by promotion.
 - **Project memory is committed with the project**, so the secrets and PHI rules apply to every lesson written there.
