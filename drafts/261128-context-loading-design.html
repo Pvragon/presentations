@@ -98,6 +98,9 @@
   .table-scroll{overflow-x:auto;margin:0 0 22px;border-radius:10px;border:1px solid var(--line);}
   .table-scroll table{margin:0;min-width:560px;border:0;}
   .table-scroll.narrow table{min-width:0;}
+  .table-scroll.narrow tbody td:first-child{white-space:normal;}
+  .table-scroll.narrow thead th,.table-scroll.narrow tbody td{padding-left:10px;padding-right:10px;}
+  .table-scroll.narrow code{overflow-wrap:anywhere;}
   thead th{background:var(--accent-primary);color:var(--text-main);text-align:left;padding:11px 14px;font-weight:700;}
   tbody td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--text-muted);}
   tbody td:first-child{color:var(--text-main);white-space:nowrap;font-weight:600;}
