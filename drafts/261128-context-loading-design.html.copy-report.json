@@ -3,17 +3,17 @@
   "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261128-context-loading-design.html",
   "model": "opus",
   "scope": "all",
-  "seconds": 12.7,
-  "sentences_checked": 622,
+  "seconds": 17.8,
+  "sentences_checked": 641,
   "carried_forward": 0,
   "acknowledged": false,
-  "checked": "2026-12-01T00:21:37",
+  "checked": "2026-12-01T00:37:25",
   "findings": [
     {
-      "quote": "The assembler writes two blocks, with these names everywhere on this page:",
-      "rule": "stance:shape 1",
-      "why": "Explains the page's own naming convention instead of describing the assembler's output.",
-      "rewrite": "The assembler writes two blocks:"
+      "quote": "It is under review, with no change decided.",
+      "rule": "stance:shape 2",
+      "why": "It reports the status of our own work on the defect rather than how the system behaves, and the reader can do nothing with it.",
+      "rewrite": ""
     }
   ],
   "dropped_unquoted": []
