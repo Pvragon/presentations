@@ -308,6 +308,38 @@ to <code>fallbacks.log</code>. The subagent and Agent hooks exit 0 with no outpu
 <code>~/.local/state/rowan-context/assembler-off</code>. <code>wire_context_hooks.py</code> wrote the three hooks into settings after a
 dated backup and printed the restore command.</p>
 <h2>Context lives in four folders and arrives by declaration</h2>
+<p>A context root is the <code>context/</code> folder at the top of a lib or a project. It holds curated knowledge for one
+audience. There are three kinds:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Root</th>
+<th>Lives at</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>my-lib</td>
+<td><code>~/ai-workspace/my-lib/context/</code></td>
+<td>Jaime&rsquo;s private knowledge</td>
+</tr>
+<tr>
+<td>team-lib</td>
+<td><code>~/ai-workspace/team-lib/context/</code></td>
+<td>Knowledge teammates share</td>
+</tr>
+<tr>
+<td>Each project</td>
+<td><code>~/ai-workspace/projects/&lt;project&gt;/context/</code></td>
+<td>Knowledge about that project</td>
+</tr>
+</tbody>
+</table></div>
+<p>The my-lib root also holds knowledge that several of Jaime&rsquo;s own projects use, such as the mtg and mahjong domains.
+Team-lib&rsquo;s root also holds the shared core that every session loads. A project&rsquo;s root covers that project alone. A
+team repo such as ridecare-main keeps the layout it already had. The one addition is its new <code>echo1</code> domain. Long-run
+workspaces have no context root until the long-run rebuild.</p>
 <p>Every context root has the same four folders, created when their first file arrives:</p>
 <div class="table-scroll"><table>
 <thead>
