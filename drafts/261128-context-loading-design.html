@@ -441,52 +441,79 @@ built in layers.</p>
 it. Recall succeeds or fails on whether the search runs and the right file is opened.</p>
 <h3>Recall results</h3>
 <p>A standing eval gives sonnet and haiku held-out tasks with real lessons, then a blind judge scores whether the
-lesson was applied. The runs start in real folders. &ldquo;Searched&rdquo; counts runs
-that searched memory, &ldquo;applied&rdquo; counts runs that applied the matching lesson.</p>
+lesson was applied. Each cell is 24 runs. The eval ran three times. The first run had hooks still loading
+memory rows at start. The second ran with hooks removed. The third adds three changes to the second:
+<code>--memory-dir</code> adds a project&rsquo;s folder to the agent&rsquo;s memory instead of replacing it, the current project&rsquo;s name
+is down-weighted in ranking, and the recall rule names short follow-ups such as &ldquo;push it&rdquo;.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Start</th>
 <th>Model</th>
-<th>Searched</th>
-<th>Applied</th>
+<th>Searched, hooks on</th>
+<th>Searched, hooks removed</th>
+<th>Searched, with fixes</th>
+<th>Applied, hooks on</th>
+<th>Applied, hooks removed</th>
+<th>Applied, with fixes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>My-lib thread</td>
 <td>sonnet</td>
-<td>11 of 24</td>
-<td>11 of 24</td>
+<td>12</td>
+<td>11</td>
+<td>13</td>
+<td>14</td>
+<td>11</td>
+<td>12</td>
 </tr>
 <tr>
 <td>My-lib thread</td>
 <td>haiku</td>
-<td>10 of 24</td>
-<td>11 of 24</td>
+<td>12</td>
+<td>10</td>
+<td>16</td>
+<td>10</td>
+<td>11</td>
+<td>17</td>
 </tr>
 <tr>
 <td>Project thread</td>
 <td>sonnet</td>
-<td>17 of 24</td>
-<td>12 of 24</td>
+<td>20</td>
+<td>17</td>
+<td>16</td>
+<td>18</td>
+<td>12</td>
+<td>13</td>
 </tr>
 <tr>
 <td>Project thread</td>
 <td>haiku</td>
-<td>19 of 24</td>
-<td>12 of 24</td>
+<td>17</td>
+<td>19</td>
+<td>18</td>
+<td>16</td>
+<td>12</td>
+<td>15</td>
 </tr>
 <tr>
-<td>All</td>
+<td>All, of 96</td>
 <td>both</td>
-<td>57 of 96</td>
-<td>46 of 96</td>
+<td>61</td>
+<td>57</td>
+<td>63</td>
+<td>58</td>
+<td>46</td>
+<td>57</td>
 </tr>
 </tbody>
 </table></div>
-<p>Briefed subagents applied the matching lesson in 16 of 16 runs. Thread openers apply it more often than short
-questions asked partway through a thread. The target is 100% for both, and neither reaches it yet. </p>
+<p>With the fixes, thread openers apply the lesson in 38 of 48 runs and short questions asked partway through a thread
+in 19 of 48. Of the 39 misses, 29 were runs where the search never ran. Briefed subagents applied the matching
+lesson in 16 of 16 runs. The target is 100% for every shape, and no shape reaches it yet.</p>
 <h2>Files behind it</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -557,7 +584,7 @@ scripts treat a missing agent folder as an empty memory: search covers only the 
 brief goes without the &ldquo;Who I am&rdquo; section, and workspace facts name the working folder&rsquo;s own <code>runtime/</code>.</p>
 <h2>Where this falls short</h2>
 <ul>
-<li><strong>Mid-thread recall.</strong> A short question asked partway through a thread triggers the search least often. A rule at the system level would help, and the choice of how to deliver one is open.</li>
+<li><strong>Mid-thread recall.</strong> A short question asked partway through a thread triggers the search least often, in 19 of 48 runs applied. A rule at the system level would help, and the choice of how to deliver one is open.</li>
 <li><strong>Search misses.</strong> The search can run and rank the right lesson below the top eight. Two causes recur: a query that carries the project&rsquo;s name, and a lesson written in incident jargon.</li>
 <li><strong>Built-in subagent types</strong> load no rules files.</li>
 <li><strong>A team repo&rsquo;s in-repo core</strong> is rebuilt on its own schedule and can lag the shared core. It then lacks the newest &ldquo;Before you act&rdquo; lines and the catalog import.</li>
