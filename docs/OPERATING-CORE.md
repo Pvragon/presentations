@@ -1,8 +1,8 @@
 ---
 template: operating-core
-version: 2.21.2
+version: 2.22.2
 summary: >-
-  GENERATED from my-lib/AGENTS.md v2.21.2: the shared workspace operating rules,
+  GENERATED from my-lib/AGENTS.md v2.22.2: the shared workspace operating rules,
   loaded by every project (projects/CLAUDE.md links here; team repos keep an
   in-repo copy). Personal rules live in the personal layer; a project's own rules
   in its PROJECT-T3-LENS.md. Do not hand-edit; rebuild with build_operating_core.py.
@@ -13,13 +13,13 @@ generated_by: team-lib/executions/build_operating_core.py
 <!-- ═══════════════════════════════════════════════════════════════════════════════════
      GENERATED FILE — DO NOT EDIT HERE.
      This file is GENERATED from my-lib/AGENTS.md and must never be hand-edited. A rule that belongs everywhere goes UP to my-lib/AGENTS.md (classified in team-lib/config/operating-core-map.yaml) and is regenerated down. A rule that belongs only to one repo goes in its PROJECT-T3-LENS.md.
-     Source : my-lib/AGENTS.md v2.21.2
+     Source : my-lib/AGENTS.md v2.22.2
      Rebuild: python3 ~/ai-workspace/team-lib/executions/build_operating_core.py --project . --mode team --apply
      ═══════════════════════════════════════════════════════════════════════════════════ -->
 
 # OPERATING-CORE — shared working discipline
 
-The shared half of `my-lib/AGENTS.md` v2.21.2. What was left out, and why, is in
+The shared half of `my-lib/AGENTS.md` v2.22.2. What was left out, and why, is in
 `team-lib/config/operating-core-map.yaml`. **Rules specific to one repo live in its
 `PROJECT-T3-LENS.md`; the rules of a particular person or agent live in their own
 personal layer.** Where this file and a project's lens disagree, the lens wins only
@@ -44,7 +44,7 @@ External skills are marked with `source: external` in the registry. Internal ski
 
 Only create new scripts (in `./executions/`) if no directive, skill, or tool currently exists. Being lazy about the solution never means being lazy about the change: never cut validation at trust boundaries, error handling that prevents data loss, security, verification (A10), or anything Jaime asked for.
 
-**Capability-absence trigger (anti-reinvention):** the moment you think "X isn't installed / no tool for this" or are about to propose installing a new dependency, STOP and check, in order: (1) `context/indexed/machine-capabilities.md` — the inventory of what this machine can already do; (2) `grep -i <capability> registry/*.yaml` (local + team-lib); (3) memory; (4) the Windows host via WSL interop (`/mnt/c`, `powershell.exe` — e.g. real desktop Excel handles xlsx recalc via COM). Propose an install only after all four come up empty, and record any newly discovered capability in `machine-capabilities.md` + memory. (Origin: nearly installed LibreOffice while Excel sat on the Windows host, 2026-07-17.)
+**Capability-absence trigger (anti-reinvention):** the moment you think "X isn't installed / no tool for this" or are about to propose installing a new dependency, STOP and check, in order: (1) `context/entities/machines/machine-capabilities.md` — the inventory of what this machine can already do; (2) `grep -i <capability> registry/*.yaml` (local + team-lib); (3) memory; (4) the Windows host via WSL interop (`/mnt/c`, `powershell.exe` — e.g. real desktop Excel handles xlsx recalc via COM). Propose an install only after all four come up empty, and record any newly discovered capability in `machine-capabilities.md` + memory. (Origin: nearly installed LibreOffice while Excel sat on the Windows host, 2026-07-17.)
 
 ### A2. Fix the intended approach before falling back
 When following a skill or documented procedure:
@@ -77,7 +77,7 @@ When running execution scripts or processing data:
 ### A5. Keep the index true — by editing the FILE, never the index
 Registry manifests (`registry/*.yaml`) and each registered directory's `index.md` **`## Contents`** table are **generated** from the frontmatter of the files they index, by `team-lib/executions/build_registry.py` and `build_index.py`. Both run automatically at the push boundary (`version_gate.py`) and again nightly, so the index is true when someone else reads it rather than when someone remembers to update it.
 
-So when you create, rename or delete a file in a registered directory (`skills/`, `executions/`, `directives/`, `personas/`, `context/indexed/`, and team-lib's `apps/`):
+So when you create, rename or delete a file in a registered directory (`skills/`, `executions/`, `directives/`, `personas/`, each `context/` folder (`standards/`, an entity type folder, a domain), and team-lib's `apps/`):
 - **Never hand-edit a `registry/*.yaml` entry or an `index.md` table.** The next rebuild overwrites the edit — and in the meantime it was believed.
 - **Put the fact in the file's own frontmatter**: `summary:` (the pointer — 1-2 sentences, ≤60 words) and `version:`. That is the single owner; the manifest and the index are two renderings of it. Third-party files under `_external/` are exempt from `summary:` and must not be edited — their `description:` is used instead.
 - **A skill's `listing:` and `category:` are frontmatter-owned the same way** (third-party skills: the `config/skill-listing.yaml` sidecars). Claude Code's `skillOverrides` is one more generated rendering of them: `build_skill_overrides.py` writes `my-lib/config/claude-skill-overrides.json` (also nightly, from the dream cycle) and `install_skill_overrides.py --apply` merges it into settings. **Never hand-edit `skillOverrides` in settings.json, and never hand-edit the generated JSON.** To change what the model is shown, change the frontmatter (or sidecar) and regenerate; a key set by hand is reported as foreign and disagrees with every later regeneration.
@@ -100,6 +100,8 @@ When spawning a sub-agent (via the Agent tool), **explicitly pass `model: "sonne
 *Fan-out cap:* check `/who` and `free -h` before running 3+ concurrent workers. Combined load from parallel sub-agents across sessions has frozen this machine. Never fan out unattended overnight.
 
 Skills with their own sub-agent prompts may override this default per spawn.
+
+*Brief header:* a subagent brief may open with `Function: <job>` (one name from `team-lib/config/functions.yaml`) and `Domain: <a, b>` lines. Where the context assembler runs, they pick the subagent's memory band and domains. Without them it infers the job from the brief; a declared line always wins.
 
 ### A7. Artifact voice and subagent reports
 **Subagents and `claude -p` children cannot be relied on to carry the style.** Agent-tool subagents never
@@ -223,9 +225,41 @@ threshold: some work is just big, and a job that reruns in a few minutes should 
 *   **Action**: If you find a tool or script in `archive/`, DO NOT USE IT. Search `team-lib/` or `my-lib/executions/` instead.
 *   **Exception**: You may READ files in `archive/` for context if explicitly asked, but never run them.
 
+## Context files live in one standard place
+
+**Every context file lives in the standard place of the folder it belongs to** (Jaime, 2026-11-30: "this can't
+be escaped ... it has to be done in order for progressive disclosure to truly work"). A context file is curated,
+authoritative knowledge an agent reads (as opposed to memory, which is dated experience).
+
+Every context root (each lib's `context/`, and each adopted project's `context/`) has the same four folders:
+
+| Folder | Holds |
+|---|---|
+| `global/` | Rules loaded in every session (libs only; a project's rules come from the core and its lens) |
+| `standards/` | How the workspace works, adopted external frameworks; `standards/templates/` for skeletons |
+| `entities/` | Things that exist, with their facts, by type: `companies/<name>/`, `people/`, `machines/`, `systems/` |
+| `domains/` | Subjects of work, one folder per domain: `domains/<domain>/` |
+
+- **Entities are not domains.** A company, person, machine or system is a thing with facts; a domain is
+  how-things-work knowledge consulted to do a kind of task. A file that is both kinds is filed by its main reader:
+  the entity folder when it is read to learn about the thing, the domain folder when it is read to do a task.
+- **Knowledge about one project** lives in that project's `context/`. **Shared with teammates** lives in
+  `team-lib/context/`. A lib domain name is unique across the libs; a project domain name never reuses a lib name.
+- **A session gets a domain by declaring it:** a project lists its domains in its lens frontmatter
+  (`domains: [...]`), a subagent brief names them (`Domain:`). A team repo declares only its own or team-lib domains.
+- **Each folder has a generated `index.md`** and its own collection in `config/registry-map.yaml`, so
+  `build_index.py` lists every file by its `summary:`. Creating a folder means: write at least one context file,
+  register it, generate the index. Folders are created when their first file arrives.
+- **Never create a context file anywhere else.** A project's `docs/` keeps its own documentation (specs, plans,
+  its lens) under `project-docs-standard.md`; subject knowledge an agent loads goes in a domain folder.
+- **A move is complete in one change:** `git mv` the file and rewrite every reference to it (code first, then docs
+  and living memory files), with no symlink, copy or pointer left at the old path. Records of past events
+  (transcripts, short-term notes, session logs, handoffs, dream journal) are never rewritten.
+- **A domain is born in its project and graduates by a move** to a lib when a second project needs it.
+
 ## File Metadata Standards
 
-**All agent-consumable files MUST include YAML frontmatter** with versioning and metadata. This applies to directives, context files (`context/indexed/`), skills, execution scripts (and any `.py` files inside `skills/`), and agent instructions like this one.
+**All agent-consumable files MUST include YAML frontmatter** with versioning and metadata. This applies to directives, context files (`context/standards/`, `context/entities/`, `context/domains/`), skills, execution scripts (and any `.py` files inside `skills/`), and agent instructions like this one.
 
 Frontmatter is always **standard `---`-delimited YAML at the top of the file** — never blockquote pseudo-frontmatter (`> **Version:** 1.0`) or a yaml code block masquerading as metadata. Instances built from a template get fresh frontmatter; never copy the template's own frontmatter values.
 
@@ -297,7 +331,7 @@ Levels, when you set one deliberately:
 - **Minor** (1.0.0 → 1.1.0): New sections, significant additions, enhanced guidance
 - **Major** (1.0.0 → 2.0.0): Fundamental restructuring, breaking changes to workflow
 
-The `summary` field powers progressive disclosure across index files — see `team-lib/context/indexed/progressive-disclosure-convention.md`.
+The `summary` field powers progressive disclosure across index files — see `team-lib/context/standards/progressive-disclosure-convention.md`.
 
 ## Document Authoring Standards
 
@@ -314,7 +348,7 @@ When generating markdown, prioritize **structure** over visual style so downstre
 
 A lesson is something learned the hard way that a later session should not have to learn again.
 
-- **Project lessons go to the project's `memory/` folder** by default: one lesson per file, with frontmatter (at least `summary:` and `created:`) and a `**Why:**` line saying what happened. The session, or the long-run architect, writes them. A subagent hands its lessons back in its final report instead of writing them, so each memory folder has one writer. Never hand-edit `memory/MEMORY.md`; it is generated from the files' frontmatter.
+- **Project lessons go to the project's `memory/` folder** by default: one lesson per file, with frontmatter (at least `summary:`, `created:`, `functions:` and `domains:`) and a `**Why:**` line saying what happened. `functions:` takes jobs from `team-lib/config/functions.yaml` (or `any`); `domains:` takes context domain folder names (or `[]`). Name the file with a type prefix and a slug, no date: `user_`, `feedback_`, `project_` or `reference_` (`process_` and `handoff_` are also accepted). The memory write hook refuses a new prefixed file with missing or invalid tags, and a file without a prefix is never indexed or tag-checked. The session, or the long-run architect, writes them. A subagent hands its lessons back in its final report instead of writing them, so each memory folder has one writer. Never hand-edit `memory/MEMORY.md`; it is generated from the files' frontmatter.
 - **A lesson goes to the agent's own memory instead** when it holds across projects, when it is about how the work is done rather than about this project, or when the owner directs it. Where that memory lives is set by the agent's personal layer.
 - **Promotion is proposed, never done alone.** Moving a lesson from memory into the project lens, or from a project into this shared core, is proposed by the session or the tooling and approved by a human.
 - **Project memory is committed with the project**, so the secrets and PHI rules apply to every lesson written there.
