@@ -18,7 +18,7 @@ which also carries the general parts of this design in its section 10b.
 
 ## Design summary
 
-A start loads what the agent needs to find knowledge, never the knowledge itself. Rules files carry the operating
+A start loads what the agent needs to find knowledge: the rules, the identity and the domain catalogs. Rules files carry the operating
 rules, one import carries identity, two small catalogs list the domains, and a rule at the top of the shared core
 sends the agent to search its memory before it works. No hook runs at session start. Everything arrives through
 files Claude Code loads on its own, so the same text arrives the same way in every permission mode.
@@ -109,7 +109,9 @@ says what to do when it comes.
 - **Commit often, and push verified work without waiting,** wherever the repo allows it. Production repos keep their pull-request review. In a repo where someone else works, push your own branch and let main follow that repo's review.
 - **Never print a secret value.**
 
-## Which rules a session reads
+## How a session starts
+
+### Which rules a session reads
 
 Where a session starts decides which copy of the rules it reads. In a project, `projects/CLAUDE.md` links to the
 shared core and the project adds its lens. In the agent's own folder and in team-lib and `personal/`, a `CLAUDE.md`
@@ -136,9 +138,9 @@ Four rules keep the loading from repeating itself.
 - **One exception to the exclusion ban.** Claude Code can exclude a rules file from loading. The workspace allows that in one case. People without the ai-workspace also work in a team repo, so the repo keeps its own copy of the core, or they would get no rules at all. On a machine that has the ai-workspace, the folder walk also reaches `projects/CLAUDE.md` and would load the core a second time. So that machine's settings for the repo exclude `projects/CLAUDE.md`, and the core loads once. An audit reports any other exclusion.
 - **Built-in subagent types load no rules files.** Explore, Plan and web-fetch start without any `CLAUDE.md`. When workspace rules matter, use a general-purpose subagent.
 
-## The seven starting contexts
+### The seven starting contexts
 
-Every agent starts in exactly one of these. A blind judge is the eighth case. It still receives the prompt from its caller (the rubric, the work to score and the answer format), and nothing else: no rules, identity or memory.
+Every agent starts in exactly one of these. A blind judge is the eighth case. It loads no rules, identity or memory.
 
 | Start | Launch folder | Rules | Identity | Domain catalogs |
 |---|---|---|---|---|
@@ -157,33 +159,33 @@ Every agent starts in exactly one of these. A blind judge is the eighth case. It
 
 ### Tokens per start
 
-Input tokens in the first request of each start, measured from the exact request Claude Code sent. The total is everything the model receives. Part of it is Claude Code's own system prompt and tool definitions: a bare start with no settings, rules files, skills or output style measures 27,633 tokens (19,409 for a subagent). The rest is what the workspace adds: rules, identity, the personal layer, domain catalogs, domain key lessons, the output style and the skill list. Each needed block arrives once, and no block comes from a hook.
+Input tokens in the first request of each start. "Worker, no user settings" is a script worker started with `--setting-sources project,local`. The total is everything the model receives. Part of it is Claude Code's own system prompt and tool definitions: a bare start with no settings, rules files, skills or output style measures 27,633 tokens (19,409 for a subagent). The rest is what the workspace adds: rules, identity, the personal layer, domain catalogs, domain key lessons, the output style and the skill list. Each needed block arrives once, and no block comes from a hook.
 
-| Start | Launch folder | Total | Workspace part |
-|---|---|---|---|
-| My-lib thread | my-lib | 45,717 | 18,084 |
-| Project thread | deckwright | 39,980 | 12,347 |
-| Team-lib thread | team-lib | 43,795 | 16,162 |
-| Personal-notes thread | personal | 43,996 | 16,363 |
-| Team-repo thread | ridecare-main | 58,002 | 30,369 |
-| Briefed subagent | my-lib parent | 37,394 | 17,985 |
-| Script worker | deckwright | 39,980 | 12,347 |
-| Script worker, project and local settings only | deckwright | 37,039 | 9,406 |
-| Always-on session | my-lib | 52,996 | 25,363 |
-| Nightly memory session | the agent's folder | 49,155 | 21,522 |
+| Start | Total | Workspace part |
+|---|---|---|
+| My-lib thread | 45,717 | 18,084 |
+| Project thread (deckwright) | 39,980 | 12,347 |
+| Team-lib thread | 43,795 | 16,162 |
+| Personal thread | 43,996 | 16,363 |
+| Team repo (ridecare-main) | 58,002 | 30,369 |
+| Briefed subagent | 37,394 | 17,985 |
+| Script worker (deckwright) | 39,980 | 12,347 |
+| Worker, no user settings | 37,039 | 9,406 |
+| Always-on session | 52,996 | 25,363 |
+| Nightly memory session | 49,155 | 21,522 |
 
 - Each domain a project declares adds that domain's key lessons, about 3,000 tokens for a full set of 30.
 - The team-repo thread is the largest for two reasons. Its in-repo core is still an older, longer copy until its rebuild is merged, and it declares three domains (billing, third-party data and echo1), so it imports three sets of key lessons.
 - The always-on and nightly rows include the text of the skill that starts each session.
 
-## Identity
+### Identity
 
 The agent's identity file holds its name, how it exists, message signatures and default accounts. It is about 2,500
 characters. One import line in `~/.claude/CLAUDE.md` loads it. The longer "Who I am" section lives in the output
 style, so threads have it. A subagent gets it only when its job is to judge, and then from its brief. A named team
 member subagent inherits the output style and never receives a second copy.
 
-## Domains
+### Domains
 
 Two generated catalog files list every domain by name, `index.md` path and one-line summary: one for team-lib and one
 for the user's library. The shared core imports the team-lib catalog, and the personal layer imports the library
@@ -245,14 +247,13 @@ it. Recall succeeds or fails on whether the search runs and the right file is op
 
 A standing eval gives sonnet and haiku held-out tasks with real lessons, then a blind judge scores whether the
 lesson was applied. Search ranks each lesson field (file name, summary, `aka:` line, tags, body) by how rare the
-task's words are in that field. With that ranking, 81 of 112 runs applied the matching lesson, up from 69 before it.
-Counts are runs applied.
+task's words are in that field. With that ranking, 81 of 112 runs applied the matching lesson.
 
 | Shape and model | Before | Now |
 |---|---|---|
 | Subagents, both | 16 of 16 | 16 of 16 |
-| Openers, sonnet | 17 of 24 | 22 of 24 |
-| Openers, haiku | 20 of 24 | 21 of 24 |
+| First message of a thread, sonnet | 17 of 24 | 22 of 24 |
+| First message of a thread, haiku | 20 of 24 | 21 of 24 |
 | Mid-task, sonnet | 11 of 24 | 14 of 24 |
 | Mid-task, haiku | 5 of 24 | 8 of 24 |
 | All, of 112 | 69 | 81 |
@@ -260,7 +261,7 @@ Counts are runs applied.
 Mid-task questions, the short asks partway through a thread, remain the weak shape. The target is 100% for every
 shape.
 
-#### What has been tried, and what is left
+### What has been tried, and what is left
 
 Tried so far:
 
@@ -277,24 +278,45 @@ Left to consider:
 - A recall step inside each work skill, already in 11 of them.
 - Turning more lessons into tool behaviour, so they no longer depend on being recalled.
 
-## Files behind it
+## How it is built and maintained
+
+### Files that implement it
+
+The shared parts live in team-lib, so every teammate's machine has them. The personal parts live in the user's own folders and are absent on a teammate's machine, where each import of one is skipped. The rules source itself is personal: one file in my-lib generates the shared core and every other rendering.
+
+Shared, in team-lib:
 
 | File | Holds |
 |---|---|
-| `team-lib/context/global/OPERATING-CORE.md` | The shared core |
-| `team-lib/context/global/domain-catalog.md` | The team-lib domain catalog |
-| `team-lib/skills/brief-subagent/` | The briefing skill, its script and template |
-| `team-lib/skills/brief-subagent/search_memory.py` | Memory search |
-| `team-lib/skills/recall-memory/SKILL.md` | The recall skill |
-| `team-lib/executions/build_domain_key_lessons.py` | Key lessons in domain indexes |
-| `team-lib/executions/build_operating_core.py` | The core, the personal layer and team repos' copies |
-| `team-lib/executions/audit_infra.py` | The nightly audit |
-| `team-lib/executions/guard_context_placement.py` | The context folder guard |
-| `team-lib/executions/allow_memory_writes.py` | The lesson write guard |
+| `context/global/OPERATING-CORE.md` | The shared core, generated |
+| `context/global/domain-catalog.md` | The team-lib domain catalog, generated |
+| `executions/build_operating_core.py` | Builds the core, my-lib's rules, the personal layer and team repos' copies |
+| `executions/build_domain_catalog.py` | Builds both domain catalogs |
+| `executions/build_domain_key_lessons.py` | Builds each domain's key lessons and each project's imports of them |
+| `skills/brief-subagent/` | The briefing skill: script, template, marker check |
+| `skills/brief-subagent/search_memory.py` | Memory search |
+| `skills/recall-memory/SKILL.md` | The recall skill |
+| `executions/recall_eval.py` | The standing recall eval |
+| `executions/audit_infra.py` | The nightly audit |
+| `executions/guard_context_placement.py` | The context folder guard |
+| `executions/allow_memory_writes.py` | The lesson write guard |
 
-## What still runs automatically
+Personal, on the user's machine:
 
-No hook adds context at session start or before a tool call. The hooks that remain are guards and housekeeping:
+| File | Holds |
+|---|---|
+| `my-lib/config/operating-rules-source.md` | The one rules source every rendering is generated from |
+| `my-lib/AGENTS.md` | My-lib's rules, generated |
+| `my-lib/config/personal-layer.md` | The personal layer, generated |
+| `my-lib/context/global/domain-catalog.md` | The library domain catalog, generated |
+| `~/.claude/CLAUDE.md` | Imports the personal layer and the identity |
+| `agents/<name>/identity.md` | The agent's identity |
+| `agents/<name>/memory/indexes/domain-<d>.md` | Each domain's key lessons, imported by a project's uncommitted `CLAUDE.local.md` |
+| `my-lib/evals/recall/` | The recall eval's tasks and lessons |
+
+### What still runs automatically
+
+No hook adds context at session start or before a tool call. The hooks are guards and housekeeping:
 
 - A guard checks each new lesson for its tags and an `aka:` line.
 - A guard refuses a new top-level folder in a `context/` root.
@@ -316,7 +338,7 @@ brief goes without the "Who I am" section, and workspace facts name the working 
 ## Where this falls short
 
 - **Mid-thread recall.** A short question asked partway through a thread is the weakest shape: the matching lesson was applied in 14 of 24 sonnet runs and 8 of 24 haiku runs. A rule at the system level would help, and the choice of how to deliver one is open.
-- **Search misses.** The search can run and rank the right lesson below the top eight. Two causes recur: a query that carries the project's name, and a lesson written in incident jargon.
+- **Search misses.** The search can run and rank the right lesson below the top eight. Two causes recur: a query that carries the project's name, and a lesson written in code names or labels coined during one piece of work instead of everyday words.
 - **Built-in subagent types** load no rules files.
 - **A team repo's in-repo core** is rebuilt on its own schedule and can lag the shared core. It then lacks the newest "Before you act" lines and the catalog import.
 - **A judge under the home folder** receives identity and the personal layer.

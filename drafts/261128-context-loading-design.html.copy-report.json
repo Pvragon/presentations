@@ -1,19 +1,19 @@
 {
-  "input": "/home/jkhereford/ai-workspace/my-lib/runtime/deliverables/261128-context-loading-design.md",
+  "input": "drafts/261128-context-loading-design.md",
   "output": "drafts/261128-context-loading-design.html",
-  "model": "sonnet",
-  "scope": "changed",
-  "seconds": 5.1,
-  "sentences_checked": 5,
-  "carried_forward": 454,
+  "model": "opus",
+  "scope": "all",
+  "seconds": 19.0,
+  "sentences_checked": 446,
+  "carried_forward": 0,
   "acknowledged": false,
-  "checked": "2026-12-01T15:36:22",
+  "checked": "2026-12-01T15:44:45",
   "findings": [
     {
-      "quote": "as the script-worker row above shows",
-      "rule": "stance:shape 1",
-      "why": "Points the reader to the document's own table instead of stating the subject; the claim stands without the cross-reference.",
-      "rewrite": "Started anywhere under the home folder, project,local still loads the identity and the personal layer."
+      "quote": "The hooks that remain are guards and housekeeping:",
+      "rule": "humanizer:writing about the previous version",
+      "why": "'remain' describes the system against an earlier version that had context-loading hooks instead of stating what it does now.",
+      "rewrite": "The hooks are guards and housekeeping:"
     }
   ],
   "dropped_unquoted": []
