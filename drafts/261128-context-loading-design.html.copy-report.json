@@ -3,35 +3,17 @@
   "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261128-context-loading-design.html",
   "model": "opus",
   "scope": "all",
-  "seconds": 16.5,
+  "seconds": 23.7,
   "sentences_checked": 1002,
   "carried_forward": 0,
   "acknowledged": false,
-  "checked": "2026-11-30T19:07:01",
+  "checked": "2026-11-30T22:56:23",
   "findings": [
     {
-      "quote": "and several parts changed on the evening of 11/30; this version shows the state after those changes.",
-      "rule": "stance:shape 2",
-      "why": "Describes the document's own revision instead of the subject; pattern 25 says to describe the current state only.",
-      "rewrite": ""
-    },
-    {
-      "quote": "Files were counted with wc -m and hook blocks were rebuilt by rerunning the assembler at 19:01 on 11/30 (my-lib/runtime/.tmp/261201-context-inventory/run_hooks_1900.sh).",
-      "rule": "stance:shape 2",
-      "why": "Narrates how the measurements were produced; the INVENTORY.md pointer that follows is the source credit the reader can act on.",
-      "rewrite": "Sizes were measured at 19:01 on 11/30."
-    },
-    {
-      "quote": "Every diagram below has the same 13 slots in the same order, top first, so the same block sits in the same place in each.",
+      "quote": "These stay here as the detailed companion: the twelve measured diagrams and the block matrix, the gaps, the hook internals and fallback, the verification results, the key files and the appendix.",
       "rule": "stance:shape 1",
-      "why": "Explains the page's own diagram layout, which the reader can see.",
+      "why": "Lists the document's own sections back to the reader, which describes the page rather than its subject.",
       "rewrite": ""
-    },
-    {
-      "quote": "The fixed order hides two placement facts.",
-      "rule": "stance:shape 1",
-      "why": "Refers to the diagram convention to introduce facts that can simply be stated.",
-      "rewrite": "Two placement facts differ from the slot order:"
     }
   ],
   "dropped_unquoted": []
