@@ -157,26 +157,24 @@ Every agent starts in exactly one of these. A blind judge is the eighth case. It
 
 ### Tokens per start
 
-Input tokens in the first request of each start. Each
-start receives each needed block once, and no block comes from a hook. The exception is the team-repo thread, whose
-in-repo core is an older copy without the "Before you act" block or the catalog import.
+Input tokens in the first request of each start, measured from the exact request Claude Code sent. The total is everything the model receives. Part of it is Claude Code's own system prompt and tool definitions: a bare start with no settings, rules files, skills or output style measures 27,633 tokens (19,409 for a subagent). The rest is what the workspace adds: rules, identity, the personal layer, domain catalogs, domain key lessons, the output style and the skill list. Each needed block arrives once, and no block comes from a hook.
 
-| Start | Launch folder | First-turn tokens |
-|---|---|---|
-| My-lib thread | my-lib | 45,550 |
-| Project thread | deckwright | 36,878 |
-| Team-lib thread | team-lib | 43,805 |
-| Personal-notes thread | personal | 43,792 |
-| Team-repo thread | ridecare-main | 55,385 |
-| Briefed subagent | my-lib parent | 37,033 |
-| Script worker | deckwright | 36,878 |
-| Script worker, project and local settings only | deckwright | 33,808 |
-| Always-on session | my-lib | 52,829 |
-| Nightly memory session | the agent's folder | 48,944 |
+| Start | Launch folder | Total | Workspace part |
+|---|---|---|---|
+| My-lib thread | my-lib | 45,717 | 18,084 |
+| Project thread | deckwright | 39,980 | 12,347 |
+| Team-lib thread | team-lib | 43,795 | 16,162 |
+| Personal-notes thread | personal | 43,996 | 16,363 |
+| Team-repo thread | ridecare-main | 58,002 | 30,369 |
+| Briefed subagent | my-lib parent | 37,394 | 17,985 |
+| Script worker | deckwright | 39,980 | 12,347 |
+| Script worker, project and local settings only | deckwright | 37,039 | 9,406 |
+| Always-on session | my-lib | 52,996 | 25,363 |
+| Nightly memory session | the agent's folder | 49,155 | 21,522 |
 
-The team-repo thread is the largest
-because its in-repo core is an older, longer copy and it imports the domain key lessons for billing and
-third-party data.
+- Each domain a project declares adds that domain's key lessons, about 3,000 tokens for a full set of 30.
+- The team-repo thread is the largest for two reasons. Its in-repo core is still an older, longer copy until its rebuild is merged, and it declares three domains (billing, third-party data and echo1), so it imports three sets of key lessons.
+- The always-on and nightly rows include the text of the skill that starts each session.
 
 ## Identity
 
@@ -195,17 +193,14 @@ A session loads the domains it declares. A project lists them in its lens (`doma
 in a `Domain:` line. The catalog tells the session where every other domain is. A domain name is looked up in the
 project's own `context/domains/`, then team-lib's, then the user library's.
 
-Each domain's index also carries a **Key lessons** section: up to 30 one-line plain summaries of the agent's most
-important lessons tagged with that domain, rebuilt nightly. A project that declares the domain receives them through an
-import in a local rules file, so they are in context at the start. Without that import, a session sees them when it
-opens the domain's index from the catalog.
+Each domain has one generated file of **key lessons**, `memory/indexes/domain-<d>.md` in the agent's folder: up to 30 one-line plain summaries of the agent's most important lessons tagged with that domain, rebuilt nightly. Every project that declares the domain imports that file through its uncommitted `CLAUDE.local.md`, so the lessons are in context at the start. A session that does not declare the domain finds the lessons by search.
 
 ## Briefing subagents
 
 The `brief-subagent` skill builds the whole brief for an Agent-tool launch from one script and one template. The
 brief holds, in order:
 
-1. A first-line marker, so an audit can tell which launches used the skill.
+1. A marker line at the very top: an HTML comment such as `<!-- brief-subagent v1 fn=build dom=billing team=0 sha=… -->`. It records the job, the domains, whether the subagent is a named team member, and a fingerprint of the rest of the brief. The nightly audit reads it from each launch: a launch without it skipped the briefing skill, and a fingerprint that does not match means someone edited the brief after it was built.
 2. The job and domain header.
 3. Workspace facts: where runtime files go and what kind of repo the work is in.
 4. The 15 lessons that best match the task, each as a path and a plain summary.

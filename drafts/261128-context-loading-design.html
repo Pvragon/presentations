@@ -338,73 +338,84 @@ rules load.</p>
 <li><strong>A blind judge</strong> still receives the prompt from its caller, the script that launches it, but never a brief from the briefing skill: that brief would add matched memories, workspace facts and the agent&rsquo;s own views, which a blind judge must not see. What keeps the rules files out is the launch, and two launches work. <code>--setting-sources local</code> (or an empty value) loads no rules file at all, from any folder. <code>--setting-sources project,local</code> started from an empty folder outside the home folder also loads none. Started anywhere under the home folder, <code>project,local</code> still loads the identity and the personal layer.</li>
 </ul>
 <h3>Tokens per start</h3>
-<p>Input tokens in the first request of each start. Each
-start receives each needed block once, and no block comes from a hook. The exception is the team-repo thread, whose
-in-repo core is an older copy without the &ldquo;Before you act&rdquo; block or the catalog import.</p>
+<p>Input tokens in the first request of each start, measured from the exact request Claude Code sent. The total is everything the model receives. Part of it is Claude Code&rsquo;s own system prompt and tool definitions: a bare start with no settings, rules files, skills or output style measures 27,633 tokens (19,409 for a subagent). The rest is what the workspace adds: rules, identity, the personal layer, domain catalogs, domain key lessons, the output style and the skill list. Each needed block arrives once, and no block comes from a hook.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Start</th>
 <th>Launch folder</th>
-<th>First-turn tokens</th>
+<th>Total</th>
+<th>Workspace part</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>My-lib thread</td>
 <td>my-lib</td>
-<td>45,550</td>
+<td>45,717</td>
+<td>18,084</td>
 </tr>
 <tr>
 <td>Project thread</td>
 <td>deckwright</td>
-<td>36,878</td>
+<td>39,980</td>
+<td>12,347</td>
 </tr>
 <tr>
 <td>Team-lib thread</td>
 <td>team-lib</td>
-<td>43,805</td>
+<td>43,795</td>
+<td>16,162</td>
 </tr>
 <tr>
 <td>Personal-notes thread</td>
 <td>personal</td>
-<td>43,792</td>
+<td>43,996</td>
+<td>16,363</td>
 </tr>
 <tr>
 <td>Team-repo thread</td>
 <td>ridecare-main</td>
-<td>55,385</td>
+<td>58,002</td>
+<td>30,369</td>
 </tr>
 <tr>
 <td>Briefed subagent</td>
 <td>my-lib parent</td>
-<td>37,033</td>
+<td>37,394</td>
+<td>17,985</td>
 </tr>
 <tr>
 <td>Script worker</td>
 <td>deckwright</td>
-<td>36,878</td>
+<td>39,980</td>
+<td>12,347</td>
 </tr>
 <tr>
 <td>Script worker, project and local settings only</td>
 <td>deckwright</td>
-<td>33,808</td>
+<td>37,039</td>
+<td>9,406</td>
 </tr>
 <tr>
 <td>Always-on session</td>
 <td>my-lib</td>
-<td>52,829</td>
+<td>52,996</td>
+<td>25,363</td>
 </tr>
 <tr>
 <td>Nightly memory session</td>
 <td>the agent&rsquo;s folder</td>
-<td>48,944</td>
+<td>49,155</td>
+<td>21,522</td>
 </tr>
 </tbody>
 </table></div>
-<p>The team-repo thread is the largest
-because its in-repo core is an older, longer copy and it imports the domain key lessons for billing and
-third-party data.</p>
+<ul>
+<li>Each domain a project declares adds that domain&rsquo;s key lessons, about 3,000 tokens for a full set of 30.</li>
+<li>The team-repo thread is the largest for two reasons. Its in-repo core is still an older, longer copy until its rebuild is merged, and it declares three domains (billing, third-party data and echo1), so it imports three sets of key lessons.</li>
+<li>The always-on and nightly rows include the text of the skill that starts each session.</li>
+</ul>
 <h2>Identity</h2>
 <p>The agent&rsquo;s identity file holds its name, how it exists, message signatures and default accounts. It is about 2,500
 characters. One import line in <code>~/.claude/CLAUDE.md</code> loads it. The longer &ldquo;Who I am&rdquo; section lives in the output
@@ -417,15 +428,12 @@ one. Each file changes only when a domain is added, removed or re-summarised.</p
 <p>A session loads the domains it declares. A project lists them in its lens (<code>domains: [mtg]</code>) and a brief names them
 in a <code>Domain:</code> line. The catalog tells the session where every other domain is. A domain name is looked up in the
 project&rsquo;s own <code>context/domains/</code>, then team-lib&rsquo;s, then the user library&rsquo;s.</p>
-<p>Each domain&rsquo;s index also carries a <strong>Key lessons</strong> section: up to 30 one-line plain summaries of the agent&rsquo;s most
-important lessons tagged with that domain, rebuilt nightly. A project that declares the domain receives them through an
-import in a local rules file, so they are in context at the start. Without that import, a session sees them when it
-opens the domain&rsquo;s index from the catalog.</p>
+<p>Each domain has one generated file of <strong>key lessons</strong>, <code>memory/indexes/domain-&lt;d&gt;.md</code> in the agent&rsquo;s folder: up to 30 one-line plain summaries of the agent&rsquo;s most important lessons tagged with that domain, rebuilt nightly. Every project that declares the domain imports that file through its uncommitted <code>CLAUDE.local.md</code>, so the lessons are in context at the start. A session that does not declare the domain finds the lessons by search.</p>
 <h2>Briefing subagents</h2>
 <p>The <code>brief-subagent</code> skill builds the whole brief for an Agent-tool launch from one script and one template. The
 brief holds, in order:</p>
 <ol>
-<li>A first-line marker, so an audit can tell which launches used the skill.</li>
+<li>A marker line at the very top: an HTML comment such as <code>&lt;!-- brief-subagent v1 fn=build dom=billing team=0 sha=… --&gt;</code>. It records the job, the domains, whether the subagent is a named team member, and a fingerprint of the rest of the brief. The nightly audit reads it from each launch: a launch without it skipped the briefing skill, and a fingerprint that does not match means someone edited the brief after it was built.</li>
 <li>The job and domain header.</li>
 <li>Workspace facts: where runtime files go and what kind of repo the work is in.</li>
 <li>The 15 lessons that best match the task, each as a path and a plain summary.</li>
