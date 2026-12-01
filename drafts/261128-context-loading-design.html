@@ -228,7 +228,16 @@ says what to do when it comes.</p>
 <li><strong>Deliverables go where their project keeps them.</strong> A deliverable with a home in the project (a spec in <code>docs/</code>, a page in its site repo) is committed there. Any other deliverable goes to the project&rsquo;s <code>runtime/deliverables/</code>.</li>
 <li><strong>Everything else is a working file, and goes in the project&rsquo;s <code>runtime/.tmp/</code>.</strong> Scripts, dumps, drafts, probes and reports land there, named <code>YYMMDD-name.ext</code>.</li>
 <li><strong>Outside a project,</strong> working files and homeless deliverables go to the user library&rsquo;s <code>runtime/</code> folder. No file goes to Claude Code&rsquo;s scratch folder under <code>/tmp</code>, which the system empties at every boot.</li>
-<li><strong>Reference files live in four subfolders</strong> of a <code>context/</code> root: <code>global/</code>, <code>standards/</code>, <code>entities/</code> and <code>domains/</code>. A guard refuses a new top-level folder there.</li>
+<li><strong>Reference files live in four subfolders</strong> of a <code>context/</code> root. A guard refuses a new top-level folder there.</li>
+<li><code>global/</code>: generated text every session loads whole, such as the shared core and the domain catalog. Nobody writes
+    a file here by hand.</li>
+<li><code>standards/</code>: how the workspace itself works, for every task, such as the standard for execution scripts.</li>
+<li><code>entities/</code>: facts about one thing that exists, filed by type: a company, a person, a machine or a software
+    system, such as a teammate&rsquo;s role and contact details.</li>
+<li><code>domains/</code>: how a kind of work is done, one folder per subject, such as the rules for deciding who pays for a
+    RideCare ride.</li>
+<li>A file that could fit two folders goes where its main reader looks: <code>entities/</code> when it is read to learn about the
+    thing, <code>domains/</code> when it is read to do a task. Examples and borderline cases are in <code>team-lib/context/index.md</code>.</li>
 </ul>
 <h3>Knowledge and memory</h3>
 <ul>
