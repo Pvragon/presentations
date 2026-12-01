@@ -507,99 +507,22 @@ Counts are runs applied.</p>
 </table></div>
 <p>Mid-task questions, the short asks partway through a thread, remain the weak shape. The target is 100% for every
 shape.</p>
-<h4>Earlier runs</h4>
-<p>An earlier version of the eval ran three times on thread starts, 24 runs per row. The first run had hooks still
-loading memory rows at start. The second ran with hooks removed. The third added three changes to the second:
-<code>--memory-dir</code> adds a project&rsquo;s folder to the agent&rsquo;s memory instead of replacing it, the current project&rsquo;s name
-is down-weighted in ranking, and the recall rule names short follow-ups such as &ldquo;push it&rdquo;.</p>
-<p>Searched, in runs of 24 per row:</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Start and model</th>
-<th>Hooks on</th>
-<th>Hooks removed</th>
-<th>With fixes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>My-lib, sonnet</td>
-<td>12</td>
-<td>11</td>
-<td>13</td>
-</tr>
-<tr>
-<td>My-lib, haiku</td>
-<td>12</td>
-<td>10</td>
-<td>16</td>
-</tr>
-<tr>
-<td>Project, sonnet</td>
-<td>20</td>
-<td>17</td>
-<td>16</td>
-</tr>
-<tr>
-<td>Project, haiku</td>
-<td>17</td>
-<td>19</td>
-<td>18</td>
-</tr>
-<tr>
-<td>All, of 96</td>
-<td>61</td>
-<td>57</td>
-<td>63</td>
-</tr>
-</tbody>
-</table></div>
-<p>Applied, in runs of 24 per row:</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Start and model</th>
-<th>Hooks on</th>
-<th>Hooks removed</th>
-<th>With fixes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>My-lib, sonnet</td>
-<td>14</td>
-<td>11</td>
-<td>12</td>
-</tr>
-<tr>
-<td>My-lib, haiku</td>
-<td>10</td>
-<td>11</td>
-<td>17</td>
-</tr>
-<tr>
-<td>Project, sonnet</td>
-<td>18</td>
-<td>12</td>
-<td>13</td>
-</tr>
-<tr>
-<td>Project, haiku</td>
-<td>16</td>
-<td>12</td>
-<td>15</td>
-</tr>
-<tr>
-<td>All, of 96</td>
-<td>58</td>
-<td>46</td>
-<td>57</td>
-</tr>
-</tbody>
-</table></div>
-<p>In the third run, thread openers applied the lesson in 38 of 48 runs and mid-task asks in 19 of 48. Of its 39 misses,
-29 were runs where the search never ran.</p>
+<h4>What has been tried, and what is left</h4>
+<p>Tried so far:</p>
+<ul>
+<li><strong>The rule as a moment, at the top of the rules.</strong> Moving the line to the top raised mid-task recall for haiku from 3 to 9 of 12, and naming the skill made it fire in 15 of 16 trials.</li>
+<li><strong>Other rules wording.</strong> Six more changes to my-lib&rsquo;s rules text, including a closing pointer back to the list, gave no reliable gain. Rules text appears to be at its limit.</li>
+<li><strong>Search fixes.</strong> Adding a project&rsquo;s folder instead of replacing the agent&rsquo;s memory, down-weighting the project&rsquo;s own name, and weighting words by rarity raised the applied count from 69 to 81 of 112.</li>
+<li><strong>Matched lessons in the brief.</strong> Briefed subagents apply the lesson 16 of 16 times.</li>
+<li><strong>The rule in the system prompt, through the output style.</strong> Mid-task recall reached 10 to 12 of 12. It is ruled out: the output style carries the chat voice only.</li>
+</ul>
+<p>Left to consider:</p>
+<ul>
+<li>Delivering the recall line at system level by a route other than the output style.</li>
+<li>Listing the recall skill&rsquo;s description, not only its name.</li>
+<li>A recall step inside each work skill, already in 11 of them.</li>
+<li>Turning more lessons into tool behaviour, so they no longer depend on being recalled.</li>
+</ul>
 <h2>Files behind it</h2>
 <div class="table-scroll"><table>
 <thead>

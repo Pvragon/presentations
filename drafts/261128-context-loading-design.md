@@ -260,35 +260,22 @@ Counts are runs applied.
 Mid-task questions, the short asks partway through a thread, remain the weak shape. The target is 100% for every
 shape.
 
-#### Earlier runs
+#### What has been tried, and what is left
 
-An earlier version of the eval ran three times on thread starts, 24 runs per row. The first run had hooks still
-loading memory rows at start. The second ran with hooks removed. The third added three changes to the second:
-`--memory-dir` adds a project's folder to the agent's memory instead of replacing it, the current project's name
-is down-weighted in ranking, and the recall rule names short follow-ups such as "push it".
+Tried so far:
 
-Searched, in runs of 24 per row:
+- **The rule as a moment, at the top of the rules.** Moving the line to the top raised mid-task recall for haiku from 3 to 9 of 12, and naming the skill made it fire in 15 of 16 trials.
+- **Other rules wording.** Six more changes to my-lib's rules text, including a closing pointer back to the list, gave no reliable gain. Rules text appears to be at its limit.
+- **Search fixes.** Adding a project's folder instead of replacing the agent's memory, down-weighting the project's own name, and weighting words by rarity raised the applied count from 69 to 81 of 112.
+- **Matched lessons in the brief.** Briefed subagents apply the lesson 16 of 16 times.
+- **The rule in the system prompt, through the output style.** Mid-task recall reached 10 to 12 of 12. It is ruled out: the output style carries the chat voice only.
 
-| Start and model | Hooks on | Hooks removed | With fixes |
-|---|---|---|---|
-| My-lib, sonnet | 12 | 11 | 13 |
-| My-lib, haiku | 12 | 10 | 16 |
-| Project, sonnet | 20 | 17 | 16 |
-| Project, haiku | 17 | 19 | 18 |
-| All, of 96 | 61 | 57 | 63 |
+Left to consider:
 
-Applied, in runs of 24 per row:
-
-| Start and model | Hooks on | Hooks removed | With fixes |
-|---|---|---|---|
-| My-lib, sonnet | 14 | 11 | 12 |
-| My-lib, haiku | 10 | 11 | 17 |
-| Project, sonnet | 18 | 12 | 13 |
-| Project, haiku | 16 | 12 | 15 |
-| All, of 96 | 58 | 46 | 57 |
-
-In the third run, thread openers applied the lesson in 38 of 48 runs and mid-task asks in 19 of 48. Of its 39 misses,
-29 were runs where the search never ran.
+- Delivering the recall line at system level by a route other than the output style.
+- Listing the recall skill's description, not only its name.
+- A recall step inside each work skill, already in 11 of them.
+- Turning more lessons into tool behaviour, so they no longer depend on being recalled.
 
 ## Files behind it
 
