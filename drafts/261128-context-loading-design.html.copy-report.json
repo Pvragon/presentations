@@ -3,23 +3,17 @@
   "output": "drafts/261128-context-loading-design.html",
   "model": "sonnet",
   "scope": "changed",
-  "seconds": 8.9,
-  "sentences_checked": 30,
-  "carried_forward": 389,
+  "seconds": 5.1,
+  "sentences_checked": 5,
+  "carried_forward": 454,
   "acknowledged": false,
-  "checked": "2026-12-01T06:26:12",
+  "checked": "2026-12-01T15:36:22",
   "findings": [
     {
-      "quote": "The table compares three runs of the eval.",
+      "quote": "as the script-worker row above shows",
       "rule": "stance:shape 1",
-      "why": "Describes the table's own structure instead of the subject; the column headers already show three runs.",
-      "rewrite": "The eval ran three times."
-    },
-    {
-      "quote": "\"Searched\" counts runs that searched memory, and \"applied\" counts runs that",
-      "rule": "stance:shape 1",
-      "why": "Explains the table's own column legend, which the headers already make plain.",
-      "rewrite": ""
+      "why": "Points the reader to the document's own table instead of stating the subject; the claim stands without the cross-reference.",
+      "rewrite": "Started anywhere under the home folder, project,local still loads the identity and the personal layer."
     }
   ],
   "dropped_unquoted": []

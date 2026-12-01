@@ -1,0 +1,341 @@
+---
+template: plan
+version: 1.0.0
+summary: "How an agent in the ai-workspace starts already knowing how to work there, with no start hooks: what each of the seven starts loads and from which files, how identity, domains and memory recall reach it, how a subagent is briefed, what each start costs in tokens, how recall performs, and what still falls short. Written for any reader of the team or public ai-workspace, as a companion to workspace-reference.md section 10b."
+created: 2026-11-28
+last_updated: 2026-12-01
+maintainer: rowan-anicca
+status: built
+---
+
+# How each session gets its context
+
+An agent in the ai-workspace starts already knowing how to work there. Before its first step, Claude Code has read the
+workspace's operating rules, the agent's identity and a map of where knowledge lives. That text is the starting
+context. The folder
+layout (`personal/`, `team-lib/`, `my-lib/`, `projects/`, `agents/`) is in `team-lib/context/standards/workspace-reference.md`,
+which also carries the general parts of this design in its section 10b.
+
+## Design summary
+
+A start loads what the agent needs to find knowledge, never the knowledge itself. Rules files carry the operating
+rules, one import carries identity, two small catalogs list the domains, and a rule at the top of the shared core
+sends the agent to search its memory before it works. No hook runs at session start. Everything arrives through
+files Claude Code loads on its own, so the same text arrives the same way in every permission mode.
+
+## Glossary
+
+- **Agent:** the persona Claude Code runs as, with an identity file and a memory folder under `~/ai-workspace/agents/<name>/`.
+- **Thread:** a session a person talks to. **Subagent:** a helper a session starts with Claude Code's Agent tool.
+  **Script worker:** a session a script starts with `claude -p`, with no one typing to it.
+- **Always-on session:** an agent session that stays open for quick requests. **Nightly memory session:** an
+  unattended session that consolidates the agent's memory. **Blind judge:** a script worker that scores work and
+  must carry none of the agent's views. It still receives the prompt from its caller: the rubric, the work to
+  score and the answer format.
+- **Rules file:** a `CLAUDE.md` file, or an `AGENTS.md` it imports. Claude Code reads every one in the launch folder
+  and in each folder above it.
+- **Import:** a line in a rules file that starts with `@` and names another file, which Claude Code then loads in
+  place. An import of a file that does not exist is skipped without a message.
+- **Shared core:** `team-lib/context/global/OPERATING-CORE.md`, the workspace's operating rules for every project,
+  generated from one rules source.
+- **Lens:** a project's own rules file, `docs/PROJECT-T3-LENS.md`. It adds to the shared core.
+- **Personal layer:** a user's own rules, imported by their `~/.claude/CLAUDE.md`.
+- **Output style:** a Claude Code setting that puts a text in the system prompt. Here it sets the agent's chat voice.
+- **Domain:** a subject of work, such as billing, kept as a folder of reference files with an `index.md`.
+- **Job:** what a subagent is asked to do: plan, build, review, decide, audit or generic.
+- **Team repo:** a repository other people also use. It keeps a copy of the shared core inside the repo, because
+  their machines have no link to the one in team-lib.
+- **Guard:** a check that runs when a tool is about to act, such as a write or a push. A guard can refuse the
+  action. It adds nothing to a start.
+
+## Operating rules by purpose
+
+The operating rules come from the shared core. Each rule is stated once. The detail behind a rule (examples,
+mechanics, reasons) lives in a reference file the rule points to.
+
+### Before you act
+
+The core opens with a block of rules written as moments that every task passes through. Each line names a moment and
+says what to do when it comes.
+
+- **Before planning or making the first tool call,** invoke the `recall-memory` skill.
+- **Before creating a file,** decide what it is. A project file goes where it belongs in the repo; only a working file goes in a `runtime/` folder, with a dated name.
+- **Before writing a script,** look for an existing directive, skill or script.
+- **Before a bulk change,** spot-check five cases.
+- **Before deleting or overwriting remotely,** confirm the target is the one you created.
+- **Before a push,** confirm the repo allows a direct push.
+- **Before merging,** confirm the work is yours or reviewed by its author.
+- **Before showing output,** keep secret values out of it.
+
+### How to work
+
+- **Use what exists.** Look for a directive, a skill or a script before writing a new one.
+- **Fix the documented approach first,** then record the lesson, so a workaround never becomes the method.
+- **Plan multi-step work, finish all of it,** and rerun only what a change can reach.
+- **Keep context small:** filter output in scripts, send subagents to the cheapest capable model, and end long sessions instead of compacting them.
+- **Coordinate with other sessions** that share the repo before a risky edit.
+
+### Checking work
+
+- **Verify against outside evidence,** freshly recomputed, so an error does not spread. Spot-check five cases before any bulk change.
+- **Check once, then trust the record until an input changes.** A passing check is recorded with what it covered and the inputs it ran on. It runs again only when one of those inputs changes, before a publish, or when the owner asks.
+- **End every subagent report with what it skipped** and any risk the caller must know.
+
+### Files
+
+- **Project files go where they belong in the repo.** Code, docs, context files, skills, config and tests are committed in place.
+- **Deliverables go where their project keeps them.** A deliverable with a home in the project (a spec in `docs/`, a page in its site repo) is committed there. Any other deliverable goes to the project's `runtime/deliverables/`.
+- **Everything else is a working file, and goes in the project's `runtime/.tmp/`.** Scripts, dumps, drafts, probes and reports land there, named `YYMMDD-name.ext`.
+- **Outside a project,** working files and homeless deliverables go to the user library's `runtime/` folder. No file goes to Claude Code's scratch folder under `/tmp`, which the system empties at every boot.
+- **Reference files live in four subfolders** of a `context/` root. A guard refuses a new top-level folder there.
+    - `global/`: generated text every session loads whole, such as the shared core and the domain catalog. Nobody writes
+      a file here by hand.
+    - `standards/`: how the workspace itself works, for every task, such as the standard for execution scripts.
+    - `entities/`: facts about one thing that exists, filed by type: a company, a person, a machine or a software
+      system, such as a teammate's role and contact details.
+    - `domains/`: how a kind of work is done, one folder per subject, such as the rules for deciding who pays for a
+      RideCare ride.
+    - A file that could fit two folders goes where its main reader looks: `entities/` when it is read to learn about the
+      thing, `domains/` when it is read to do a task. Examples and borderline cases are in `team-lib/context/index.md`.
+
+### Knowledge and memory
+
+- **Write each lesson to memory,** one per file, tagged with the jobs and domains it serves and an `aka:` line of everyday words.
+- **Change a fact in its own file's frontmatter,** never in a generated index.
+- **Search memory before acting** on a system, file or person.
+
+### Git and safety
+
+- **Commit often, and push verified work without waiting,** wherever the repo allows it. Production repos keep their pull-request review. In a repo where someone else works, push your own branch and let main follow that repo's review.
+- **Never print a secret value.**
+
+## Which rules a session reads
+
+Where a session starts decides which copy of the rules it reads. In a project, `projects/CLAUDE.md` links to the
+shared core and the project adds its lens. In the agent's own folder and in team-lib and `personal/`, a `CLAUDE.md`
+links to the same core. In my-lib, the session reads `my-lib/AGENTS.md`, a generated rendering of the same rules plus
+my-lib's own. A team repo carries its own copy of the core with its lens. Outside the workspace, no workspace
+rules load.
+
+<!-- diagram: Which-rules-a-session-reads -->
+```mermaid
+flowchart TD
+  %%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 32}}}%%
+  S[Session<br/>starts] --> W{Launch<br/>folder}
+  W -->|project| C[Shared core<br/>+ project lens]
+  W -->|my-lib| A[my-lib/AGENTS.md]
+  W -->|team-lib, personal,<br/>agents| K[Shared core]
+  W ---->|team repo| T[In-repo copy<br/>of the core<br/>+ lens]
+  W ---->|outside the<br/>workspace| N[No workspace<br/>rules]
+```
+
+Four rules keep the loading from repeating itself.
+
+- **One home per rule.** The shared core, the personal layer and my-lib's rules are generated renderings of one source. They never overlap, and the builder refuses a rendering that would repeat another.
+- **Static files.** A rules file and its imports change only when a rule changes. Content that changes daily never flows through them.
+- **One exception to the exclusion ban.** Claude Code can exclude a rules file from loading. The workspace allows that in one case. People without the ai-workspace also work in a team repo, so the repo keeps its own copy of the core, or they would get no rules at all. On a machine that has the ai-workspace, the folder walk also reaches `projects/CLAUDE.md` and would load the core a second time. So that machine's settings for the repo exclude `projects/CLAUDE.md`, and the core loads once. An audit reports any other exclusion.
+- **Built-in subagent types load no rules files.** Explore, Plan and web-fetch start without any `CLAUDE.md`. When workspace rules matter, use a general-purpose subagent.
+
+## The seven starting contexts
+
+Every agent starts in exactly one of these. A blind judge is the eighth case. It still receives the prompt from its caller (the rubric, the work to score and the answer format), and nothing else: no rules, identity or memory.
+
+| Start | Launch folder | Rules | Identity | Domain catalogs |
+|---|---|---|---|---|
+| My-lib thread | my-lib | my-lib rules | Yes | Both |
+| Project thread | the project | Core + lens | Yes | Both |
+| Team-repo thread | the repo | In-repo core + lens | Yes | Team-lib only |
+| Briefed subagent | its session's folder | As that folder | Yes | As that folder |
+| Script worker | any | As that folder | Yes | As that folder |
+| Always-on session | my-lib | my-lib rules | Yes | Both |
+| Nightly memory session | the agent's folder | Core | Yes | Both |
+
+- **Identity** arrives through one import in the user's `~/.claude/CLAUDE.md`, so any session started under the home folder receives it once, including subagents and script workers. The chat voice arrives through the output style, which threads load.
+- **A script worker started with `--setting-sources project,local`** skips the user's settings, so it gets no output style and no user skills. It still loads the home folder's `CLAUDE.md`, so it keeps the identity, the rules and the personal layer.
+- **The always-on and nightly sessions** each start through a skill that carries that session's own steps. Nothing else is special about them.
+- **A blind judge** still receives the prompt from its caller, the script that launches it, but never a brief from the briefing skill: that brief would add matched memories, workspace facts and the agent's own views, which a blind judge must not see. What keeps the rules files out is the launch, and two launches work. `--setting-sources local` (or an empty value) loads no rules file at all, from any folder. `--setting-sources project,local` started from an empty folder outside the home folder also loads none. Started anywhere under the home folder, `project,local` still loads the identity and the personal layer.
+
+### Tokens per start
+
+Input tokens in the first request of each start. Each
+start receives each needed block once, and no block comes from a hook. The exception is the team-repo thread, whose
+in-repo core is an older copy without the "Before you act" block or the catalog import.
+
+| Start | Launch folder | First-turn tokens |
+|---|---|---|
+| My-lib thread | my-lib | 45,550 |
+| Project thread | deckwright | 36,878 |
+| Team-lib thread | team-lib | 43,805 |
+| Personal-notes thread | personal | 43,792 |
+| Team-repo thread | ridecare-main | 55,385 |
+| Briefed subagent | my-lib parent | 37,033 |
+| Script worker | deckwright | 36,878 |
+| Script worker, project and local settings only | deckwright | 33,808 |
+| Always-on session | my-lib | 52,829 |
+| Nightly memory session | the agent's folder | 48,944 |
+
+The team-repo thread is the largest
+because its in-repo core is an older, longer copy and it imports the domain key lessons for billing and
+third-party data.
+
+## Identity
+
+The agent's identity file holds its name, how it exists, message signatures and default accounts. It is about 2,500
+characters. One import line in `~/.claude/CLAUDE.md` loads it. The longer "Who I am" section lives in the output
+style, so threads have it. A subagent gets it only when its job is to judge, and then from its brief. A named team
+member subagent inherits the output style and never receives a second copy.
+
+## Domains
+
+Two generated catalog files list every domain by name, `index.md` path and one-line summary: one for team-lib and one
+for the user's library. The shared core imports the team-lib catalog, and the personal layer imports the library
+one. Each file changes only when a domain is added, removed or re-summarised.
+
+A session loads the domains it declares. A project lists them in its lens (`domains: [mtg]`) and a brief names them
+in a `Domain:` line. The catalog tells the session where every other domain is. A domain name is looked up in the
+project's own `context/domains/`, then team-lib's, then the user library's.
+
+Each domain's index also carries a **Key lessons** section: up to 30 one-line plain summaries of the agent's most
+important lessons tagged with that domain, rebuilt nightly. A project that declares the domain receives them through an
+import in a local rules file, so they are in context at the start. Without that import, a session sees them when it
+opens the domain's index from the catalog.
+
+## Briefing subagents
+
+The `brief-subagent` skill builds the whole brief for an Agent-tool launch from one script and one template. The
+brief holds, in order:
+
+1. A first-line marker, so an audit can tell which launches used the skill.
+2. The job and domain header.
+3. Workspace facts: where runtime files go and what kind of repo the work is in.
+4. The 15 lessons that best match the task, each as a path and a plain summary.
+5. The declared domains and their index paths.
+6. The task.
+7. Report rules, ending with what the subagent skipped.
+
+The calling agent passes the brief to the Agent tool unchanged. This works in auto mode, where Claude Code refuses a
+brief that a hook rewrote. Planning subagents run on the strongest model at high effort. Identity and the domain
+catalogs are not in the brief, because a general-purpose subagent loads them from the rules files itself.
+
+<!-- diagram: How-a-subagent-gets-its-context -->
+```mermaid
+flowchart TD
+  %%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 32}}}%%
+  P[Parent agent<br/>has a task] --> B[brief-subagent<br/>skill]
+  B --> M[search_memory.py<br/>best 15 lessons]
+  B --> D[Declared<br/>domains]
+  M --> R[One brief,<br/>marker first]
+  D --> R
+  R --> A[Agent tool,<br/>unchanged]
+  A --> S[Subagent<br/>+ rules files<br/>+ identity]
+```
+
+## Memory recall
+
+An agent's memory can hold over a thousand lessons, one file each. That is far too many to load, so recall is
+built in layers.
+
+1. **A rule at the top of the core.** "Before planning or making the first tool call on any task, invoke the `recall-memory` skill with the Skill tool. Do this for every task, including plan-only requests and short follow-ups such as "push it" or "send it". Run it now, before you write the plan; a plan that lists it as a later step has skipped it." A rule worded as a moment fired in 15 of 16 trials. A rule that asked the agent to judge whether a task touches a system fired about once in 24 on short asks.
+2. **The `recall-memory` skill.** It tells the agent how to write a query (the system's own product name and terms), run the search and open every result whose subject overlaps the task, even partly.
+3. **Search.** `search_memory.py` ranks lessons against free text by the task's distinctive words, weighing the file name, summary and `aka:` line most, then tags, then body. `--memory-dir <project>/memory` adds a project's own lessons. Results print as one-line summaries.
+4. **Key lessons in domain indexes,** and a project's own memory index by import.
+5. **Promotion into tools.** A lesson about one tool, skill or activity becomes that thing's behaviour (a guard, a default, a step) and the lesson records where. A lesson that would change a project lens or the shared core is only proposed, and a person approves it.
+6. **Plain lessons.** Each lesson's summary states the actionable point as "When you do X, do Y, because Z". Its `aka:` line lists everyday words a task would use. A write guard refuses a new lesson without an `aka:` line.
+7. **Checks during the nightly memory session:** promote lessons, sample finished work against them, and file what it cannot settle.
+
+An agent that opens a lesson applies it: 28 of 28 agents that opened the matching lesson in the recall tests applied
+it. Recall succeeds or fails on whether the search runs and the right file is opened.
+
+### Recall results
+
+A standing eval gives sonnet and haiku held-out tasks with real lessons, then a blind judge scores whether the
+lesson was applied. Search ranks each lesson field (file name, summary, `aka:` line, tags, body) by how rare the
+task's words are in that field. With that ranking, 81 of 112 runs applied the matching lesson, up from 69 before it.
+Counts are runs applied.
+
+| Shape and model | Before | Now |
+|---|---|---|
+| Subagents, both | 16 of 16 | 16 of 16 |
+| Openers, sonnet | 17 of 24 | 22 of 24 |
+| Openers, haiku | 20 of 24 | 21 of 24 |
+| Mid-task, sonnet | 11 of 24 | 14 of 24 |
+| Mid-task, haiku | 5 of 24 | 8 of 24 |
+| All, of 112 | 69 | 81 |
+
+Mid-task questions, the short asks partway through a thread, remain the weak shape. The target is 100% for every
+shape.
+
+#### Earlier runs
+
+An earlier version of the eval ran three times on thread starts, 24 runs per row. The first run had hooks still
+loading memory rows at start. The second ran with hooks removed. The third added three changes to the second:
+`--memory-dir` adds a project's folder to the agent's memory instead of replacing it, the current project's name
+is down-weighted in ranking, and the recall rule names short follow-ups such as "push it".
+
+Searched, in runs of 24 per row:
+
+| Start and model | Hooks on | Hooks removed | With fixes |
+|---|---|---|---|
+| My-lib, sonnet | 12 | 11 | 13 |
+| My-lib, haiku | 12 | 10 | 16 |
+| Project, sonnet | 20 | 17 | 16 |
+| Project, haiku | 17 | 19 | 18 |
+| All, of 96 | 61 | 57 | 63 |
+
+Applied, in runs of 24 per row:
+
+| Start and model | Hooks on | Hooks removed | With fixes |
+|---|---|---|---|
+| My-lib, sonnet | 14 | 11 | 12 |
+| My-lib, haiku | 10 | 11 | 17 |
+| Project, sonnet | 18 | 12 | 13 |
+| Project, haiku | 16 | 12 | 15 |
+| All, of 96 | 58 | 46 | 57 |
+
+In the third run, thread openers applied the lesson in 38 of 48 runs and mid-task asks in 19 of 48. Of its 39 misses,
+29 were runs where the search never ran.
+
+## Files behind it
+
+| File | Holds |
+|---|---|
+| `team-lib/context/global/OPERATING-CORE.md` | The shared core |
+| `team-lib/context/global/domain-catalog.md` | The team-lib domain catalog |
+| `team-lib/skills/brief-subagent/` | The briefing skill, its script and template |
+| `team-lib/skills/brief-subagent/search_memory.py` | Memory search |
+| `team-lib/skills/recall-memory/SKILL.md` | The recall skill |
+| `team-lib/executions/build_domain_key_lessons.py` | Key lessons in domain indexes |
+| `team-lib/executions/build_operating_core.py` | The core, the personal layer and team repos' copies |
+| `team-lib/executions/audit_infra.py` | The nightly audit |
+| `team-lib/executions/guard_context_placement.py` | The context folder guard |
+| `team-lib/executions/allow_memory_writes.py` | The lesson write guard |
+
+## What still runs automatically
+
+No hook adds context at session start or before a tool call. The hooks that remain are guards and housekeeping:
+
+- A guard checks each new lesson for its tags and an `aka:` line.
+- A guard refuses a new top-level folder in a `context/` root.
+- A version check runs at every push. It bumps the versions of changed files, rebuilds the shared core and the domain catalogs, and refreshes each team repo's copy of the core where that repo allows it.
+- Session housekeeping runs without printing anything into context.
+
+A nightly audit checks files outside the four context subfolders, duplicate or shadowed domain names, stale domain
+indexes, untagged lessons, a rules-file exclusion outside a team repo. A check script reads the marker in each subagent brief, so a launch that skipped the briefing skill
+is visible. A findings resolver repairs what is mechanical and lists the rest for a person.
+
+## On a teammate's machine
+
+A teammate has team-lib, the team repos and their own `~/.claude/`. They receive the shared core, the lens, the
+team-lib catalog, the briefing and recall skills, the search script and the team-lib domains. They lack the personal
+layer, the library catalog and any agent folder. Each missing file is an import Claude Code skips. The shared
+scripts treat a missing agent folder as an empty memory: search covers only the project folders it is given, a
+brief goes without the "Who I am" section, and workspace facts name the working folder's own `runtime/`.
+
+## Where this falls short
+
+- **Mid-thread recall.** A short question asked partway through a thread is the weakest shape: the matching lesson was applied in 14 of 24 sonnet runs and 8 of 24 haiku runs. A rule at the system level would help, and the choice of how to deliver one is open.
+- **Search misses.** The search can run and rank the right lesson below the top eight. Two causes recur: a query that carries the project's name, and a lesson written in incident jargon.
+- **Built-in subagent types** load no rules files.
+- **A team repo's in-repo core** is rebuilt on its own schedule and can lag the shared core. It then lacks the newest "Before you act" lines and the catalog import.
+- **A judge under the home folder** receives identity and the personal layer.
+- **The listing budget.** The skills list has a fixed character budget. At the 200,000-token window the briefing skill fits with a few hundred characters to spare.
