@@ -157,16 +157,16 @@
   </div>
   <h1>Salesforce to HubSpot migration: quote, tooling and product</h1>
   
-  <div class="meta"><span>Version 0.2.1</span><span>Updated 2026-11-30</span></div>
+  <div class="meta"><span>Version 0.2.2</span><span>Updated 2026-11-30</span></div>
 </header>
 
 <article>
 <h2>Quote Wilshire Quinn $1,500 fixed, with activity history</h2>
 <p>Wilshire Quinn Capital asked on 11/30 for HubSpot set up and their Salesforce export imported, this week, for about $1,000. A competing consultant quoted $1,700, scope unknown. Jaime ruled that Task history is in scope.</p>
 <ul>
-<li><strong>Price:</strong> $1,500 fixed, $200 under the competing quote, for up to 6 million activity rows. Above that, $250 per extra million. Activity rows are the Task, Event, EmailMessage and FeedPost rows in the export before deduplication, as counted by the profiling report. If they push on price, the floor is $1,250 with Chatter posts moved to the archive file as well.</li>
+<li><strong>Price:</strong> $1,500 fixed, $200 under the competing quote, for up to 6 million activity rows. Above that, $250 per extra million. Activity rows are the Task, Event, EmailMessage and FeedPost rows in the export before deduplication, as counted by the profiling report. If they push on price, the floor is $1,250 with Chatter posts and field-change history delivered as CSV files instead of notes.</li>
 <li><strong>Included:</strong> Accounts, Contacts, Leads, Opportunities, Salesforce users matched to HubSpot owners, and the links between them. History covers Tasks, Events and EmailMessages as dated HubSpot activities, plus Chatter posts (FeedPost) as notes. HubSpot setup covers the properties, deal pipeline, lifecycle stages and owners the data needs.</li>
-<li><strong>Archive only:</strong> field-change history (EntityHistory, FeedTrackedChange) goes to CSV files the client keeps.</li>
+<li><strong>Field-change history:</strong> EntityHistory and FeedTrackedChange become one note per record, holding a dated table of every field change.</li>
 <li><strong>Excluded:</strong> attachments and files, workflows, sequences, reports and forms. These are quoted hourly on request.</li>
 <li><strong>Timeline:</strong> the full job cannot finish this week. Records can be live 4 business days after the agreement is signed, the files arrive and the client approves the field list. History follows 2 business days later. Files on Tuesday 12/1 would mean records on Monday 12/7 and history on Wednesday 12/9.</li>
 <li><strong>List price:</strong> if profiling finds more than 2 million activity rows, this job is in the $2,500 Full History tier below, and $1,500 is a first-client price in exchange for a case study.</li>
@@ -278,6 +278,7 @@
 <li><strong>Classifies Tasks.</strong> Calls and emails come from <code>TaskSubtype</code>, with <code>Type</code> and the &ldquo;Email:&rdquo; subject prefix as fallbacks for older rows. Completed generic tasks become notes, so they do not fill reps&rsquo; task queues. Open tasks follow the client&rsquo;s choice (see the questions below).</li>
 <li><strong>Fills required fields.</strong> Emails default to logged outgoing when the direction is unknown. Tasks with no due date take their created date. Every defaulted row is counted in the report.</li>
 <li><strong>Converts dates in the client&rsquo;s time zone.</strong> Salesforce date-only fields such as <code>ActivityDate</code> would otherwise land a day early in Pacific.</li>
+<li><strong>Builds field-history notes.</strong> EntityHistory and FeedTrackedChange rows are grouped by record into one dated table per record, sent through the same note loader.</li>
 <li><strong>Removes duplicate emails.</strong> Enhanced Email stores each email both as an EmailMessage and as a Task (<code>EmailMessage.ActivityId</code>). The Task&rsquo;s person and record links (<code>WhoId</code>, <code>WhatId</code>) move onto the email, together with <code>EmailMessageRelation</code>, before the duplicate Task is dropped. Unmatched pairs are reported.</li>
 </ul>
 <h3><span class="num">3</span>Configure HubSpot</h3>
@@ -388,7 +389,7 @@
 <tr>
 <td>EntityHistory</td>
 <td>unknown</td>
-<td>Archive file</td>
+<td>One note per record</td>
 </tr>
 </tbody>
 </table></div>
@@ -396,7 +397,7 @@
 <li><strong>Leads become contacts at lifecycle stage &ldquo;lead&rdquo;.</strong> HubSpot&rsquo;s own Lead object is a sales-prospecting record meant for reps with paid seats, and each one needs a contact anyway. The Salesforce lead status is kept in a property.</li>
 <li><strong>The HTML Notes field becomes a note on each contact.</strong> Note bodies render formatting on the timeline. Bodies over 60,000 characters are split across notes.</li>
 <li><strong>The Task row count is unmeasured.</strong> 8 GB could be 1 million rows with full email bodies or 8 million short ones. The fixed price holds to 6 million activity rows, and the profiling run measures the real figure before loading starts.</li>
-<li><strong>Field history goes to an archive.</strong> FeedTrackedChange and EntityHistory record every field edit. They would bury the useful timeline in HubSpot.</li>
+<li><strong>Field history becomes one note per record.</strong> HubSpot property history is read-only, so past values cannot be imported into it. FeedTrackedChange and EntityHistory record every field edit, and one note per change would bury the calls and emails. Each record instead gets a single note with a dated table: field, old value, new value, who and when.</li>
 </ol>
 <p>The data is borrower and investor personal information held by a licensed California lender. Nothing is requested or opened until an NDA and data agreement are signed. The files stay on one encrypted machine and are deleted after sign-off. Saifullah works from the schema and a redacted sample, not the raw files.</p>
 <h2>Upwork demand</h2>
@@ -479,7 +480,7 @@
 <p>Self-serve tools stop at about 25,000 records on their posted tiers and include no HubSpot setup. Wilshire Quinn&rsquo;s Leads alone are 15 times that. Agency prices published on agency blogs start around $5,000.
 - <strong>Essentials, $750:</strong> up to 50,000 records, standard objects, owners and links, no activity history.
 - <strong>Standard, $1,500:</strong> up to 500,000 records and 2 million activities, HubSpot setup for the migrated data, and a verification report.
-- <strong>Full History, $2,500:</strong> up to 10 million activities, Chatter posts as notes, field history as an archive. Above 10 million, $250 per extra million.
+- <strong>Full History, $2,500:</strong> up to 10 million activities, Chatter posts and field history as notes. Above 10 million, $250 per extra million.
 - <strong>Add-ons:</strong> custom objects at $300 each; attachments, workflows and reports at $100 an hour.</p>
 <p>The likely sales channels, best first: HubSpot agencies (as a subcontract service), the HubSpot Solutions Directory, and referrals like this one.</p>
 <h2>Questions for Sudaba before a firm quote</h2>
@@ -490,7 +491,6 @@
 <li>How many HubSpot seats are there, and which Salesforce users should own records?</li>
 <li>Do the files hold Social Security numbers, bank or loan account numbers, or birth dates? HubSpot&rsquo;s terms allow them only on Enterprise, so they stay out.</li>
 <li>Should open Salesforce tasks become open HubSpot tasks, or history only?</li>
-<li>Is field-change history needed in HubSpot, or is an archive file enough?</li>
 <li>Do they have an NDA and data agreement template, or should we send ours?</li>
 </ol>
 <h2>Sources</h2>
