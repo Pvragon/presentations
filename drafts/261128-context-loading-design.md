@@ -314,7 +314,7 @@ Personal, on the user's machine:
 | `agents/<name>/memory/indexes/domain-<d>.md` | Each domain's key lessons, imported by a project's uncommitted `CLAUDE.local.md` |
 | `my-lib/evals/recall/` | The recall eval's tasks and lessons |
 
-### What still runs automatically
+### What runs automatically
 
 No hook adds context at session start or before a tool call. The hooks are guards and housekeeping:
 
@@ -338,7 +338,7 @@ brief goes without the "Who I am" section, and workspace facts name the working 
 ## Where this falls short
 
 - **Mid-thread recall.** A short question asked partway through a thread is the weakest shape: the matching lesson was applied in 14 of 24 sonnet runs and 8 of 24 haiku runs. A rule at the system level would help, and the choice of how to deliver one is open.
-- **Search misses.** In the latest eval, 4 of 31 misses were a search that ran without listing the lesson, and 6 were a lesson listed but not opened. The search lists 15 results. The project's own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.
-- **Built-in subagent types** load no rules files. In practice this is not a problem: a standing rule sends any work where the rules matter to a general-purpose subagent, which loads them, and the built-in types are used only for read-only lookups and page fetches that need no rules.
+- **Search misses.** In the latest eval, 4 of 31 misses were a search that ran without listing the lesson, and 6 were a lesson listed but not opened. The search lists 15 results, enough to reach the 10th to 17th places where missed lessons ranked in testing. The project's own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.
+- **Built-in subagent types** load no rules files. A standing rule sends work that needs the rules to a general-purpose subagent, which loads them. The built-in types are used only for read-only lookups and page fetches.
 - **A team repo's in-repo core** is rebuilt on its own schedule and can lag the shared core. It then lacks the newest "Before you act" lines and the catalog import.
 - **The listing budget.** The skills list has a fixed character budget. At the 200,000-token window the briefing skill fits with a few hundred characters to spare.
