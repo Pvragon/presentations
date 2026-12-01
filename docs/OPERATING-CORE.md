@@ -64,7 +64,7 @@ Exceptions:
 - Fix the script and test it again (unless it uses paid tokens/credits/etc—in which case you check w user first)
 - Update the directive with what you learned (API limits, timing, edge cases)
 - Example: you hit an API rate limit → look into API → find a batch endpoint that would fix → rewrite script to accommodate → test → update directive.
-- If the fix represents a reusable pattern (not just a one-off bug), propose promoting it to a skill (`skills/`) or execution (`executions/`).
+- When a lesson is about a tool, skill or activity, ask "could that thing enforce it?" and, if so, make the change there now (see "Promotion follows scale" under Where lessons go). A memory is for what no tool can enforce.
 
 ### A4. Be context-efficient
 When running execution scripts or processing data:
@@ -412,7 +412,7 @@ A lesson is something learned the hard way that a later session should not have 
 
 - **Project lessons go to the project's `memory/` folder** by default: one lesson per file, with frontmatter (at least `summary:`, `created:`, `functions:` and `domains:`) and a `**Why:**` line saying what happened. `functions:` takes jobs from `team-lib/config/functions.yaml` (or `any`); `domains:` takes context domain folder names (or `[]`). Name the file with a type prefix and a slug, no date: `user_`, `feedback_`, `project_` or `reference_` (`process_` and `handoff_` are also accepted). The memory write hook refuses a new prefixed file with missing or invalid tags, and a file without a prefix is never indexed or tag-checked. The session, or the long-run architect, writes them. A subagent hands its lessons back in its final report instead of writing them, so each memory folder has one writer. Never hand-edit `memory/MEMORY.md`; it is generated from the files' frontmatter.
 - **A lesson goes to the agent's own memory instead** when it holds across projects, when it is about how the work is done rather than about this project, or when the owner directs it. Where that memory lives is set by the agent's personal layer.
-- **Promotion is proposed, never done alone.** Moving a lesson from memory into the project lens, or from a project into this shared core, is proposed by the session or the tooling and approved by a human.
+- **Promotion follows scale.** A lesson about one tool, skill, domain or activity is turned into that thing's behaviour automatically, as self-annealing: the script's guard, the skill's default or step, the domain's doc, with a test where it is code, and the memory records `promoted_to:`. A lesson that would change a whole project (its lens, tier 3) or every project (this shared core, tier 4) is only proposed, never done alone, and a human approves it: many lessons that looked general proved wrong at that scale (Jaime, 2026-12-01). Production repos are never changed by promotion.
 - **Project memory is committed with the project**, so the secrets and PHI rules apply to every lesson written there.
 
 ## Session Debrief Reminder
