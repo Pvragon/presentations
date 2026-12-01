@@ -1,18 +1,60 @@
 {
   "input": "/home/jkhereford/ai-workspace/my-lib/runtime/deliverables/261128-context-loading-design.md",
-  "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261128-context-loading-design.html",
+  "output": "drafts/261128-context-loading-design.html",
   "model": "opus",
   "scope": "all",
   "seconds": 17.8,
-  "sentences_checked": 641,
+  "sentences_checked": 389,
   "carried_forward": 0,
   "acknowledged": false,
-  "checked": "2026-12-01T00:37:25",
+  "checked": "2026-12-01T06:13:47",
   "findings": [
     {
-      "quote": "It is under review, with no change decided.",
+      "quote": "This page describes what goes into it for each kind of start, and where each part comes from.",
+      "rule": "stance:shape 1",
+      "why": "Describes the page's own scope and structure instead of the subject.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Design in one paragraph",
+      "rule": "stance:shape 3",
+      "why": "Heading describes the section's form instead of naming its content.",
+      "rewrite": "Design summary"
+    },
+    {
+      "quote": "A judge launched anywhere under the home folder now receives the identity and the personal layer.",
+      "rule": "humanizer:writing about the previous version",
+      "why": "'now' points at an earlier behaviour instead of stating the current one.",
+      "rewrite": "A judge launched anywhere under the home folder receives the identity and the personal layer."
+    },
+    {
+      "quote": "Input tokens in the first request Claude Code sent, captured by a pass-through proxy and counted by block.",
       "rule": "stance:shape 2",
-      "why": "It reports the status of our own work on the defect rather than how the system behaves, and the reader can do nothing with it.",
+      "why": "Narrates the measurement method instead of stating what the numbers are.",
+      "rewrite": "Input tokens in the first request of each start."
+    },
+    {
+      "quote": "Each needed block appeared exactly once, and no start received a block from a hook.",
+      "rule": "stance:shape 2",
+      "why": "Vouches for the verification result instead of stating how the system behaves.",
+      "rewrite": "Each start receives each needed block once, and no block comes from a hook."
+    },
+    {
+      "quote": "A my-lib start measured 51,679 tokens when hooks still ran at session start.",
+      "rule": "humanizer:writing about the previous version",
+      "why": "Reports the size under a retired design; it is history, not current behaviour.",
+      "rewrite": ""
+    },
+    {
+      "quote": "These numbers come from real folders after the start hooks were removed:",
+      "rule": "stance:shape 2",
+      "why": "Narrates the test conditions and a past change instead of the result.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Section \"Where this falls short\" says why.",
+      "rule": "stance:shape 1",
+      "why": "Navigation sentence pointing at the document's own structure.",
       "rewrite": ""
     }
   ],
