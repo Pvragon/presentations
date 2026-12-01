@@ -3,17 +3,23 @@
   "output": "drafts/261128-context-loading-design.html",
   "model": "opus",
   "scope": "all",
-  "seconds": 19.0,
-  "sentences_checked": 446,
+  "seconds": 25.2,
+  "sentences_checked": 447,
   "carried_forward": 0,
   "acknowledged": false,
-  "checked": "2026-12-01T15:44:45",
+  "checked": "2026-12-01T15:49:15",
   "findings": [
     {
-      "quote": "The hooks that remain are guards and housekeeping:",
-      "rule": "humanizer:writing about the previous version",
-      "why": "'remain' describes the system against an earlier version that had context-loading hooks instead of stating what it does now.",
-      "rewrite": "The hooks are guards and housekeeping:"
+      "quote": "The search lists 15 results, a count set after missed lessons ranked 10th to 17th under the old list of 8.",
+      "rule": "stance:shape 2",
+      "why": "Tells how the number was chosen and describes the old list in a section about what still falls short; the reader needs only the current count.",
+      "rewrite": "The search lists 15 results."
+    },
+    {
+      "quote": "The project's own name is down-weighted, and every lesson now has a plain summary and an aka: line.",
+      "rule": "humanizer:Writing about the previous version",
+      "why": "'now' points back at an earlier state; these are fixes already made, listed among remaining shortfalls.",
+      "rewrite": ""
     }
   ],
   "dropped_unquoted": []
