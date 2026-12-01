@@ -445,66 +445,86 @@ lesson was applied. Each cell is 24 runs. The eval ran three times. The first ru
 memory rows at start. The second ran with hooks removed. The third adds three changes to the second:
 <code>--memory-dir</code> adds a project&rsquo;s folder to the agent&rsquo;s memory instead of replacing it, the current project&rsquo;s name
 is down-weighted in ranking, and the recall rule names short follow-ups such as &ldquo;push it&rdquo;.</p>
+<p>Searched, in runs of 24 per row:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Start</th>
-<th>Model</th>
-<th>Searched, hooks on</th>
-<th>Searched, hooks removed</th>
-<th>Searched, with fixes</th>
-<th>Applied, hooks on</th>
-<th>Applied, hooks removed</th>
-<th>Applied, with fixes</th>
+<th>Start and model</th>
+<th>Hooks on</th>
+<th>Hooks removed</th>
+<th>With fixes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>My-lib thread</td>
-<td>sonnet</td>
+<td>My-lib, sonnet</td>
 <td>12</td>
 <td>11</td>
 <td>13</td>
+</tr>
+<tr>
+<td>My-lib, haiku</td>
+<td>12</td>
+<td>10</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Project, sonnet</td>
+<td>20</td>
+<td>17</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Project, haiku</td>
+<td>17</td>
+<td>19</td>
+<td>18</td>
+</tr>
+<tr>
+<td>All, of 96</td>
+<td>61</td>
+<td>57</td>
+<td>63</td>
+</tr>
+</tbody>
+</table></div>
+<p>Applied, in runs of 24 per row:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Start and model</th>
+<th>Hooks on</th>
+<th>Hooks removed</th>
+<th>With fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>My-lib, sonnet</td>
 <td>14</td>
 <td>11</td>
 <td>12</td>
 </tr>
 <tr>
-<td>My-lib thread</td>
-<td>haiku</td>
-<td>12</td>
-<td>10</td>
-<td>16</td>
+<td>My-lib, haiku</td>
 <td>10</td>
 <td>11</td>
 <td>17</td>
 </tr>
 <tr>
-<td>Project thread</td>
-<td>sonnet</td>
-<td>20</td>
-<td>17</td>
-<td>16</td>
+<td>Project, sonnet</td>
 <td>18</td>
 <td>12</td>
 <td>13</td>
 </tr>
 <tr>
-<td>Project thread</td>
-<td>haiku</td>
-<td>17</td>
-<td>19</td>
-<td>18</td>
+<td>Project, haiku</td>
 <td>16</td>
 <td>12</td>
 <td>15</td>
 </tr>
 <tr>
 <td>All, of 96</td>
-<td>both</td>
-<td>61</td>
-<td>57</td>
-<td>63</td>
 <td>58</td>
 <td>46</td>
 <td>57</td>
