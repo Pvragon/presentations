@@ -200,7 +200,7 @@ mechanics, reasons) lives in a reference file the rule points to.</p>
 says what to do when it comes.</p>
 <ul>
 <li><strong>Before planning or making the first tool call,</strong> invoke the <code>recall-memory</code> skill.</li>
-<li><strong>Before creating a file,</strong> put it in the right <code>runtime/</code> folder with a dated name.</li>
+<li><strong>Before creating a file,</strong> decide what it is. A project file goes where it belongs in the repo; only a working file goes in a <code>runtime/</code> folder, with a dated name.</li>
 <li><strong>Before writing a script,</strong> look for an existing directive, skill or script.</li>
 <li><strong>Before a bulk change,</strong> spot-check five cases.</li>
 <li><strong>Before deleting or overwriting remotely,</strong> confirm the target is the one you created.</li>
@@ -224,10 +224,10 @@ says what to do when it comes.</p>
 </ul>
 <h3>Files</h3>
 <ul>
-<li><strong>Working files go in the project&rsquo;s <code>runtime/.tmp/</code>.</strong> Scripts, dumps, drafts, probes and reports land there, named <code>YYMMDD-name.ext</code>.</li>
+<li><strong>Project files go where they belong in the repo.</strong> Code, docs, context files, skills, config and tests are committed in place.</li>
 <li><strong>Deliverables go where their project keeps them.</strong> A deliverable with a home in the project (a spec in <code>docs/</code>, a page in its site repo) is committed there. Any other deliverable goes to the project&rsquo;s <code>runtime/deliverables/</code>.</li>
-<li><strong>Outside a project,</strong> files go to the user library&rsquo;s <code>runtime/</code> folder. No file goes to Claude Code&rsquo;s scratch folder under <code>/tmp</code>, which the system empties at every boot.</li>
-<li><strong>Project files go where they belong in the repo.</strong> Code, docs, context files, skills and tests are committed in place.</li>
+<li><strong>Everything else is a working file, and goes in the project&rsquo;s <code>runtime/.tmp/</code>.</strong> Scripts, dumps, drafts, probes and reports land there, named <code>YYMMDD-name.ext</code>.</li>
+<li><strong>Outside a project,</strong> working files and homeless deliverables go to the user library&rsquo;s <code>runtime/</code> folder. No file goes to Claude Code&rsquo;s scratch folder under <code>/tmp</code>, which the system empties at every boot.</li>
 <li><strong>Reference files live in four subfolders</strong> of a <code>context/</code> root: <code>global/</code>, <code>standards/</code>, <code>entities/</code> and <code>domains/</code>. A guard refuses a new top-level folder there.</li>
 </ul>
 <h3>Knowledge and memory</h3>
