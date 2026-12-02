@@ -1,9 +1,9 @@
 ---
 template: plan
-version: 1.0.5
-summary: "How an agent in the ai-workspace starts already knowing how to work there, with no hook adding context: what each of the seven starts loads and from which files, how identity, domains and memory recall reach it, how a subagent is briefed, what each start costs in tokens, how recall performs, and what still falls short. Written for any reader of the team or public ai-workspace, as a companion to workspace-reference.md section 10b."
+version: 1.1.0
+summary: "How an agent in the ai-workspace starts already knowing how to work there, with no hook adding context: what each of the seven starts loads and from which files, how identity, domains and memory recall reach it, how a subagent is briefed, what each start costs in tokens, how recall performs, how lessons are written, read, checked, counted and committed, and what still falls short. Written for any reader of the team or public ai-workspace, as a companion to workspace-reference.md section 10b."
 created: 2026-11-28
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 maintainer: rowan-anicca
 status: built
 ---
@@ -49,6 +49,10 @@ loads the agent's memory index at every start inside the workspace folders (see 
   their machines have no link to the one in team-lib.
 - **Guard:** a check that runs when a tool is about to act, such as a write or a push. A guard can refuse the
   action. It adds nothing to a start.
+- **Lesson:** one file in the agent's memory folder or a project's `memory/` folder, holding one thing learned. Its
+  header (the frontmatter) holds a summary, tags and dates; its body holds the detail and a `**Why:**` line.
+- **Session debrief:** the step that ends a session. It records what the session learned and commits the session's
+  memory files.
 
 ## Operating rules by purpose
 
@@ -76,6 +80,7 @@ says what to do when it comes.
 - **Fix the documented approach first,** then record the lesson, so a workaround never becomes the method.
 - **Plan multi-step work, finish all of it,** and rerun only what a change can reach.
 - **Keep context small:** filter output in scripts, send subagents to the cheapest capable model, and end long sessions instead of compacting them.
+- **Fan out as wide as the work allows, at any hour.** The load note shown before each subagent launch is the one cap. A batch of unattended `claude -p` jobs needs the owner's go first, because it is billed.
 - **Coordinate with other sessions** that share the repo before a risky edit.
 
 ### Checking work
@@ -103,7 +108,7 @@ says what to do when it comes.
 
 ### Knowledge and memory
 
-- **Write each lesson to memory,** one per file, tagged with the jobs and domains it serves and an `aka:` line of everyday words.
+- **Write each lesson to memory,** one per file, tagged with the jobs and domains it serves and an `aka:` line of everyday words. A program writes lessons only through the `ws` command (see "How memory stays correct").
 - **Change a fact in its own file's frontmatter,** never in a generated index.
 - **Run the recall step before planning.** The first line of the core's "Before you act" list sends the agent to the `recall-memory` skill before its first tool call (see "Memory recall").
 
@@ -248,7 +253,7 @@ built in layers.
 3. **Search.** `search_memory.py` ranks lessons against free text by the task's distinctive words, weighing the file name, summary and `aka:` line most, then tags, then body. `--memory-dir <project>/memory` adds a project's own lessons. Results print as one-line summaries.
 4. **Key lessons in domain indexes,** and a project's own memory index by import.
 5. **Promotion into tools.** A lesson about one tool, skill or activity becomes that thing's behaviour (a guard, a default, a step) and the lesson records where. A lesson that would change a project lens or the shared core is only proposed, and a person approves it.
-6. **Plain lessons.** Each lesson's summary states the actionable point as "When you do X, do Y, because Z". Its `aka:` line lists everyday words a task would use. A write guard refuses a new lesson without an `aka:` line.
+6. **Plain lessons.** Each lesson's summary states the actionable point as "When you do X, do Y, because Z". Its `aka:` line lists everyday words a task would use. A write guard refuses a new lesson without an `aka:` line. A superseded lesson is exempt, because search never reads it; every lesson without an `aka:` line is a superseded one.
 7. **Checks during the nightly memory session:** promote lessons, sample finished work against them, and file what it cannot settle.
 
 8. **The recall line at system level.** Every interactive launch the workspace controls appends the core's recall line to the system prompt with `--append-system-prompt`. The `go()` function in `~/.bashrc` does it, reading the line from the core at launch through `team-lib/executions/core_recall_line.py`. `team-lib/executions/claude_with_recall.sh` does the same for the other launchers: the `/handoff` skill (its launch script reads the same line), resume-sessions (`session_snapshots.py`), the always-on pane (`comms_wall.py` and `refresh_claude_pane.sh`) and `reopen_terminal_session.py`. A session started any other way, such as a bare `claude` or a headless `claude -p` job, does not get it. The line is read from the core each time, so it cannot drift from the rule.
@@ -336,6 +341,13 @@ Shared, in team-lib:
 | `executions/guard_context_placement.py` | The context folder guard |
 | `executions/allow_memory_writes.py` | The lesson write guard |
 | `executions/ws.py` | The workspace command; `ws memory` writes and validates lessons |
+| `executions/memory_validate.py` | The one lesson reader and the lesson rules |
+| `executions/memory_access.py` | The nightly read count |
+| `executions/memory_writer_gate.py` | Finds programs that write lessons outside `ws` |
+| `executions/memory_census.py` | Checks every lesson reader, value and writer in one run |
+| `executions/claude_session_hook.py` | Installs the commit hook that names the session |
+| `executions/machine_load.py` | The load note before a subagent launch |
+| `skills/session-debrief/` | The session debrief |
 
 Personal, on the user's machine:
 
@@ -355,20 +367,140 @@ Personal, on the user's machine:
 No hook adds context at session start. Four start hooks run (a tmux cleanup, a pool check, the session-activity registration and the memory-link script), and none prints into the context. Before a tool call, hooks are mostly guards and housekeeping. Three can add a short note to the context:
 
 - The session-activity hook adds peer advisories and messages from other sessions, before an edit and after a prompt.
-- The fan-out advisory adds a load note before a subagent launch.
+- The fan-out advisory adds a load note before a subagent launch. It reads free memory and load, and suggests at most 10 workers at once.
 - The staged-diff advisory adds a note before a shell command.
 
 The rest:
 
-- A guard checks every write to a lesson (a topic file in the agent's memory or a project's `memory/`): it applies the edit to the text on disk, validates the result (frontmatter, summary, jobs, domains, `aka:` line) and refuses only a problem the write adds. The `ws memory` command is the single writer that lessons are meant to go through. A nightly fold of session transcripts counts memory reads.
-- A nightly audit check (`flow.memory-writers`) fails if any program writes lessons outside `ws`.
+- A guard checks every write to a lesson, and a nightly fold of session transcripts counts lesson reads (see "How memory stays correct").
+- Two nightly audit checks cover lessons: `flow.memory-valid` runs the lesson rules over every lesson, and `flow.memory-writers` fails if any program writes lessons outside `ws`.
 - A guard refuses a new top-level folder in a `context/` root.
-- A version check runs at every push. It bumps the versions of changed files and rebuilds the shared core, the personal layer and the domain catalogs. It does not touch team repos: the nightly findings resolver rebuilds each team repo's copy of the core, so a copy lags by at most one night after a rules change.
+- A version check runs at every push. It bumps the versions of changed files and rebuilds the shared core, the personal layer and the domain catalogs. It reads each file it bumps from the last commit and commits only what it wrote, so another session's unfinished edits stay unfinished and out of the push. It skips rebuilding an index while any of that index's inputs has uncommitted changes. It does not touch team repos: the nightly findings resolver rebuilds each team repo's copy of the core, so a copy lags by at most one night after a rules change.
+- A git hook adds a `Claude-Session:` line to each commit made in a session (see "Which session made a commit").
 - Session housekeeping runs without printing anything into context.
 
 A nightly audit checks files outside the four context subfolders, duplicate or shadowed domain names, stale domain
 indexes, untagged lessons, a rules-file exclusion outside a team repo. A check script reads the marker in each subagent brief, so a launch that skipped the briefing skill
 is visible. A findings resolver repairs what is mechanical and lists the rest for a person.
+
+## How memory stays correct
+
+Lessons are plain files, and every start and every brief depends on reading them right. Anything that can write a
+file can damage one, so writes go through one door, every reader reads the same way, and the debrief commits only
+what its own session wrote.
+
+### One writer for programs
+
+Every program that writes a lesson goes through the `ws memory` command (`add`, `update`, `append`, `body`,
+`supersede`) or its library call `memory_rewrite`. Each write takes the memory folder's lock, reads the file as it is
+now, applies the change, checks the result against the lesson rules, replaces the file in one step and adds a line to
+the write log. Two `ws` writers on one lesson both keep their changes.
+
+The writer gate (`memory_writer_gate.py`, run nightly as `flow.memory-writers`) reads every program that names a
+memory folder, follows each file write to the file it lands on, and fails when a write could reach a lesson outside
+`ws`. A write line it cannot trace counts as a writer until someone marks it with a reason.
+
+### What an agent may write directly
+
+Agents still edit lessons with Claude Code's own tools. A guard (`allow_memory_writes.py`) runs before each of them:
+
+| Write | Guard |
+|---|---|
+| Edit on a lesson | Allowed, checked |
+| Write that creates a lesson | Allowed, checked |
+| Write over an existing lesson | Refused |
+| Shell command that writes a lesson | Refused |
+| Shell command that reads a lesson | Passes |
+
+Why the line falls there:
+
+- **Edit keeps other writes; Write does not.** Edit applies its change to the file as it is on disk, so a `ws` write
+  that landed a moment earlier survives. Write replaces the whole file with the text the agent read earlier and
+  silently drops anything written since. A refused Write is pointed to Edit, `ws memory update` or `ws memory body`.
+- **A shell write skips every check.** The Edit and Write check never sees it, and it takes no lock. In a race test,
+  40 appends through `ws` ran against a loop that read a lesson and wrote it back: 13 of the 40 appends were lost,
+  with no error from either side.
+- **Reads pass.** The guard reads each shell command line by line and follows `cd`, variables the command sets, loops,
+  `bash -c` and in-place editors such as `sed -i`. Replayed over 8,782 shell commands from past sessions that mention
+  memory, it refuses 255, and each refusal is a write to a live lesson.
+- **Test fixtures pass.** A lesson under `runtime/.tmp` or `/tmp` is not live, so tests can still plant one.
+
+The guard also lets writes in the agent's own memory and handoff folders, and in a personal project's `memory/`
+folder, skip the permission prompt. It never does that in a team repo. Some shell writes still pass it: a target
+held in a variable set outside the command, a script file, git operations, deletions and whole folders copied in.
+The nightly checks read the files themselves, so a bad lesson written that way is still found the next night.
+
+### One reader for every lesson
+
+Every program that reads a lesson's header calls one function in `memory_validate.py`. That includes the ranking that
+builds the memory index and feeds search, the status summary (`current-state.md`), the workstream sweep, search's tag
+reader, the nightly audit, lesson promotion, the recall eval, the domain key lessons, the memory self-check and `ws`
+itself. It reads the header as standard YAML and gives every value back as text, so no tool turns a date or a number
+into something another tool reads differently. A lesson whose header cannot be read stays in the ranking with no
+fields, and the reader prints one line naming it.
+
+Seven programs keep their own parser, each with a written reason: three in the paused long-run harness and four
+one-time repair tools.
+
+### What the lesson rules check
+
+`memory_validate.py` holds the rules. The guard, `ws`, `ws validate` and the nightly `flow.memory-valid` check all
+apply the same ones.
+
+- **Every lesson** has a summary written as text, jobs, domains and an `aka:` line (a superseded lesson is exempt).
+- **Dates** are real calendar dates; `2026-02-30` is refused.
+- **Workstream fields** (`status:`, `cs_section:`, `cs_headline:`, `close_signal:`) appear only on `project_`
+  lessons, because only a project lesson is a workstream. Its status must be one the workstream sweep knows, read
+  from the sweep's own list so the two cannot drift, or a form of `superseded`.
+- **Structure:** no key written twice, no nested block except `metadata:` holding `type`, list items as plain text,
+  no known field hidden inside another field's value, and no read counts in the file.
+- **Two rules apply to writes only.** A write may not remove the `**Why:**` line from a live lesson (superseding it
+  may). A write may not add a link, path or lesson name that points at no file; a dead link already in the lesson never
+  blocks an unrelated edit.
+
+Rowan's 1,355 lessons pass these rules, as do all 1,362 across Rowan's memory and every project's.
+
+### Counting reads
+
+The memory index ranks lessons by how often and how recently they are used. A nightly fold reads the session
+transcripts and records each lesson read and write in one read-history table.
+
+- **Shell reads count.** `cat`, `head`, `tail`, `less` and `sed -n` on a lesson count, and so does `grep` when it
+  names one lesson. Each lesson counts once per tool call.
+- **Maintenance does not count.** The fold leaves out the nightly memory session and its subagents, and any session
+  that touched more than 18 distinct lessons. Over 14 days of sessions, memory upkeep touched 20 lessons or more and
+  real work at most 16, so the limit sits in that gap.
+- **Renames are followed.** Reads under a lesson's old name move to its new name, through the git history.
+
+### The session debrief
+
+The `session-debrief` skill ends a session by recording what it learned and committing its memory files.
+
+- **It finds the session's own log by session id.** Only when the id is missing does it look through the logs changed
+  in the last four hours.
+- **Its own files go in its own commit.** That commit carries the `Co-Authored-By` and `Claude-Session` lines. Any
+  other changed memory file goes in a separate commit labelled "safety net", which lists each file.
+- **It leaves a live session's work alone.** A file that another session wrote since the file's last commit stays
+  uncommitted when that session is live. A session counts as live when its log, or a line it added to the `ws` write
+  log, changed in the last 24 hours. If the logs cannot be read, the safety net commits nothing. Files another session
+  staged stay staged.
+- **One debrief runs at a time.** A second one waits on a lock. When the first one's commit already holds the second
+  one's files, the second says so and names that commit.
+- **No step fails silently.** A failed step prints a ✗ line with its reason. A crash still prints the summary and the
+  step where it stopped. The pane stays open after any ✗ that could lose work.
+- **Commits reach the remote.** A rejected push is merged and pushed again, and a later debrief pushes any commits an
+  earlier one left behind.
+- **It works on a teammate's machine.** With no agent folder or user library, those steps are skipped with a line
+  each, and the project's own lessons are still committed. A lesson written in a worktree is committed in the
+  project's main checkout.
+
+### Which session made a commit
+
+A git hook (`prepare-commit-msg`, installed by `claude_session_hook.py`) adds a `Claude-Session:` line naming the
+session to every commit made in a Claude Code session. Every workspace repo carries the current version. New projects get it when they are created, and a nightly audit check reports a
+repo without it. An empty commit message still aborts, as it does without the hook. The ten echo1 worktrees run no git
+hooks, so their commits carry no such line. The line lets a later reader trace a change in the rules or the code back
+to the session that made it.
 
 ## On a teammate's machine
 
@@ -382,6 +514,19 @@ brief goes without the "Who I am" section, and workspace facts name the working 
 
 - **Recall below 100%.** On the finished system, thread openers are applied in 22 of 24 runs at each model, mid-task asks in 20 of 24 (sonnet) and 19 of 24 (haiku), and briefed subagents in 16 of 16. The weakest shape was mid-thread asks: 22 of 48 before the system-level recall line, 39 of 48 now. The line reaches only sessions started by the workspace's launch commands, not a bare `claude` or a headless `claude -p` job. The gap is carried in the backlog item `my-lib/backlog/261201-recall-targets-below-100.md`.
 - **Search misses.** In the latest eval, 4 of 13 misses were a search that ran without listing the lesson, and 2 were a lesson listed but not opened. Per-field rarity weighting lowered the number of queries whose best lesson ranks first (14 against 21 of 57 replayed queries) and raised the number that rank in the top 8. Over 236 replayed queries it trades 9 first places for 16 top-8 places. Agents open the lesson at about the same rate anywhere in the top 8, so the weighting stays. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project's own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.
+- **Six items from the memory system's launch review stay open.**
+  Small upkeep sessions under the 18-lesson limit still count as reads, because separating them needs a marker a session
+  sets for itself. A session that crosses that limit on its second night keeps its first night's reads. Three fields
+  in the debrief's opening report show a default value when their lookup fails. The commit hook has no uninstall
+  command. The version check's own commits carry no `Co-Authored-By` line. Some shell writes pass the guard (listed
+  above).
+- **The memory census reports 8 findings in the newest code.** The census (`memory_census.py`)
+  checks every lesson reader, value and writer. The writer gate flags a file write in the push-time version check, a
+  tool that rewrites version lines and is not known to write lessons. A new test file for the guard is not yet on the
+  census's list of reviewed readers. Six places in the debrief's peer search and in the guard skip a folder or file
+  they cannot read, with no message, and are not yet judged.
+- **Six live lessons have no `**Why:**` line.** The other 1,237 of the 1,243 live lessons have one, and a write may no
+  longer remove it.
 - **Built-in subagent types load no rules files,** and nothing depends on them. A standing rule sends work that needs the rules to a general-purpose subagent, which loads them, and the built-in types are used only for read-only lookups and page fetches.
 - **A team repo's copy of the core can lag** after a rules change until the nightly rebuild's branch is merged, and then lacks the newest rules. An agent working there is told: the memory search prints one line when the repo's copy is older than the current core, and the copy's own rules carry the same check for machines without the search.
 - **The listing budget.** The skills list has a fixed character budget. At the 200,000-token window the briefing skill fits with a few hundred characters to spare.

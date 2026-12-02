@@ -159,7 +159,7 @@
   </div>
   <h1>How Rowan starts in each kind <span class="accent">of session</span></h1>
   
-  <div class="meta"><span>Version 0.2.1</span><span>Updated 2026-12-01</span></div>
+  <div class="meta"><span>Version 0.3.0</span><span>Updated 2026-12-02</span></div>
 </header>
 
 <article>
@@ -254,9 +254,27 @@ one tool, skill or activity becomes that thing&rsquo;s own behaviour automatical
 </tr>
 </tbody>
 </table></div>
-<p>Every new lesson must carry the jobs and domains it serves and an <code>aka:</code> line of everyday words. Lessons are written
-with the <code>ws</code> command, and a write guard checks every lesson write, refusing one with a missing tag or an unknown
-domain.</p>
+<p>Every new lesson must carry the jobs and domains it serves and an <code>aka:</code> line of everyday words. A lesson that has
+been replaced by a newer one needs no <code>aka:</code> line, because search never reads it.</p>
+<h2>How lessons stay correct</h2>
+<ul>
+<li><strong>Programs write lessons only through the <code>ws</code> command.</strong> It takes a lock, checks the result and logs the write, so
+  two writers on one lesson both keep their changes. A nightly check fails if any program writes a lesson another way.</li>
+<li><strong>Rowan may still edit a lesson directly,</strong> and a guard checks each edit. It refuses a Write over an existing
+  lesson, because Write replaces the whole file and drops anything written since Rowan read it. It refuses a shell
+  command that writes a lesson, because such a command skips every check. Reading a lesson with the shell passes.</li>
+<li><strong>Every tool reads a lesson the same way.</strong> One shared reader serves the memory index, search, the status summary
+  and every other tool, so they agree on what a lesson says.</li>
+<li><strong>The same rules check every write:</strong> tags, real dates, work status only on project lessons, a <code>**Why:**</code> line that
+  no edit may remove, and no new link to a lesson that does not exist.</li>
+<li><strong>Reads are counted each night</strong> from the session transcripts, shell reads included. The nightly memory session and
+  any session that touched more than 18 lessons are left out, so upkeep does not look like use.</li>
+<li><strong>The session debrief commits only its own session&rsquo;s files,</strong> in its own commit. Leftover memory changes go in a
+  separate commit labelled &ldquo;safety net&rdquo;, and files another live session is still writing are left alone. Two debriefs
+  take turns, and a failed step always prints a line saying so.</li>
+<li><strong>Every commit names the session that made it,</strong> through a <code>Claude-Session:</code> line a git hook adds in every
+  workspace repo.</li>
+</ul>
 <h2>Each session loads maps at start and opens files later</h2>
 <div class="table-scroll narrow"><table>
 <thead>
@@ -295,7 +313,7 @@ when the task needs them.</p>
 
 <footer>
   <p>Design: prez pvragon/261128-context-loading-design. Source: projects/presentations/pvragon/261128-rowan-instantiation-explainer.md.</p>
-  <p class="mono">Internal &middot; Pvragon &middot; built 2026-12-01</p>
+  <p class="mono">Internal &middot; Pvragon &middot; built 2026-12-02</p>
 </footer>
 
 </div>

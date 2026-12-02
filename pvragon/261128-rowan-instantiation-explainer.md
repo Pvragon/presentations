@@ -1,9 +1,9 @@
 ---
 template: explainer
-version: 0.2.1
-summary: "Plain-language explainer of how Rowan starts in each kind of session (work threads, subagents, script workers, the always-on pane and the nightly memory session): what each loads at start through rules files and imports, what it opens on demand, plus memory versus context files and promotion. Companion to the context-loading design, rewritten 2026-12-01 for the build in which no hook adds context."
+version: 0.3.0
+summary: "Plain-language explainer of how Rowan starts in each kind of session (work threads, subagents, script workers, the always-on pane and the nightly memory session): what each loads at start through rules files and imports, what it opens on demand, plus memory versus context files, promotion and how lessons are written, read and committed. Companion to the context-loading design, rewritten 2026-12-01 for the build in which no hook adds context."
 created: 2026-11-28
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 maintainer: rowan-anicca
 status: built
 ---
@@ -122,9 +122,27 @@ one tool, skill or activity becomes that thing's own behaviour automatically. An
 | One project's rule | A line in that project's `PROJECT-T3-LENS.md` |
 | A rule for every project | Part of the shared core |
 
-Every new lesson must carry the jobs and domains it serves and an `aka:` line of everyday words. Lessons are written
-with the `ws` command, and a write guard checks every lesson write, refusing one with a missing tag or an unknown
-domain.
+Every new lesson must carry the jobs and domains it serves and an `aka:` line of everyday words. A lesson that has
+been replaced by a newer one needs no `aka:` line, because search never reads it.
+
+## How lessons stay correct
+
+- **Programs write lessons only through the `ws` command.** It takes a lock, checks the result and logs the write, so
+  two writers on one lesson both keep their changes. A nightly check fails if any program writes a lesson another way.
+- **Rowan may still edit a lesson directly,** and a guard checks each edit. It refuses a Write over an existing
+  lesson, because Write replaces the whole file and drops anything written since Rowan read it. It refuses a shell
+  command that writes a lesson, because such a command skips every check. Reading a lesson with the shell passes.
+- **Every tool reads a lesson the same way.** One shared reader serves the memory index, search, the status summary
+  and every other tool, so they agree on what a lesson says.
+- **The same rules check every write:** tags, real dates, work status only on project lessons, a `**Why:**` line that
+  no edit may remove, and no new link to a lesson that does not exist.
+- **Reads are counted each night** from the session transcripts, shell reads included. The nightly memory session and
+  any session that touched more than 18 lessons are left out, so upkeep does not look like use.
+- **The session debrief commits only its own session's files,** in its own commit. Leftover memory changes go in a
+  separate commit labelled "safety net", and files another live session is still writing are left alone. Two debriefs
+  take turns, and a failed step always prints a line saying so.
+- **Every commit names the session that made it,** through a `Claude-Session:` line a git hook adds in every
+  workspace repo.
 
 ## Each session loads maps at start and opens files later
 
