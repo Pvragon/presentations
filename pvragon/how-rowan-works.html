@@ -949,6 +949,10 @@
                     <i class="fa-solid fa-rotate-right"></i>
                     <div class="item-text"><strong>Re-read cold every time</strong> &mdash; nothing depends on the model "remembering" the rules.</div>
                 </div>
+                <div class="memory-item">
+                    <i class="fa-solid fa-folder-tree"></i>
+                    <div class="item-text"><strong>No hook adds context</strong> &mdash; the shared rules, the agent's identity and each project's own lens arrive through instruction files and imports that load as the session starts; a subagent gets a brief built by a skill.</div>
+                </div>
             </div>
         </div>
 
@@ -1016,15 +1020,15 @@
                 </div>
                 <div class="memory-item">
                     <i class="fa-solid fa-table-list"></i>
-                    <div class="item-text"><strong>MEMORY.md index</strong> &mdash; auto-loaded every cold start, but <strong>character-budgeted</strong>: a Hot band plus a Cold band, with the low-relevance tail rolled off to an archive index. Bounded no matter how large the corpus grows.</div>
+                    <div class="item-text"><strong>MEMORY.md index</strong> &mdash; auto-loaded at the start of a session in the workspace folders, but <strong>character-budgeted</strong>: a Hot band plus a Cold band, with the low-relevance tail rolled off to an archive index. Bounded no matter how large the corpus grows.</div>
                 </div>
                 <div class="memory-item">
                     <i class="fa-solid fa-broom"></i>
-                    <div class="item-text"><strong>Curated, not accumulated</strong> &mdash; wrong facts get corrected in place; everything is git-versioned.</div>
+                    <div class="item-text"><strong>Curated, not accumulated</strong> &mdash; wrong facts get corrected in place; everything is git-versioned. Lessons are written through one command, <code>ws</code>, and a guard refuses a write that breaks the shared rules.</div>
                 </div>
                 <div class="memory-item">
                     <i class="fa-solid fa-wave-square"></i>
-                    <div class="item-text"><strong>Ranked by a two-strength model</strong> &mdash; storage strength never decays, retrieval strength does, and the decay rate itself slows with <em>spaced</em> reuse. Nothing is ever deleted; only how expensive it is to reach.</div>
+                    <div class="item-text"><strong>Ranked by a two-strength model</strong> &mdash; storage strength never decays, retrieval strength does, and the decay rate itself slows with <em>spaced</em> reuse. The read counts live in one table that a nightly job rebuilds from the session transcripts, not in the lessons. Nothing is ever deleted; only how expensive it is to reach.</div>
                 </div>
             </div>
         </div>

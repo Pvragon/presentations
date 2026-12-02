@@ -1,4 +1,4 @@
-# How Rowan Works — Presentation Outline (v0.2, memory section updated 2026-07-30)
+# How Rowan Works — Presentation Outline (v0.3, memory section updated 2026-07-30; loading and writer notes updated 2026-12-01)
 
 One slide per concept. Each slide: the concept in one sentence, then how we implemented it. Ordered as a narrative arc: problem → constitution → architecture → context → memory → lifecycle → improvement loop.
 
@@ -16,7 +16,7 @@ One slide per concept. Each slide: the concept in one sentence, then how we impl
 
 **Concept:** One file that defines who the agent is and how it operates — loaded automatically at the start of *every* session, in *any* AI environment.
 
-**Implementation:** `AGENTS.md`, mirrored as `CLAUDE.md` and `GEMINI.md` so the identical operating manual loads whether the session is Claude Code, Gemini, or any other harness. It contains the critical protocols (data safety, file organization, operating principles). Nothing depends on the model "remembering" the rules — they're re-read cold every single time.
+**Implementation:** `AGENTS.md`, mirrored as `CLAUDE.md` and `GEMINI.md` so the identical operating manual loads whether the session is Claude Code, Gemini, or any other harness. It contains the critical protocols (data safety, file organization, operating principles). Nothing depends on the model "remembering" the rules — they're re-read cold every single time. No hook adds context: the shared rules, the agent's identity and each project's own lens arrive through instruction files and imports that load as the session starts, and a subagent gets a brief built by a skill.
 
 ---
 
@@ -51,10 +51,10 @@ The agent doesn't scrape a website by improvising — it reads `directives/scrap
 
 **Implementation:**
 - One fact = one file, with frontmatter (type: user / feedback / project / reference), stored canonically in the agent's own directory (`agents/rowan-anicca/memory/`).
-- `MEMORY.md` is the index — auto-loaded every cold start, but **character-budgeted**: a Hot band (auto-loaded) plus a Cold band, with the low-relevance tail rolled off to `MEMORY-archive.md`. Bounded regardless of corpus size. Progressive disclosure again: scan the table, open only relevant topics.
+- `MEMORY.md` is the index — auto-loaded at the start of a session in the workspace folders, but **character-budgeted**: a Hot band (auto-loaded) plus a Cold band, with the low-relevance tail rolled off to `MEMORY-archive.md`. Bounded regardless of corpus size. Progressive disclosure again: scan the table, open only relevant topics.
 - Memories cross-link (`[[wiki-style]]`), get updated or deleted when wrong, and are committed to git for backup.
-- Wrong facts get corrected in place — memory is *curated*, not accumulated.
-- **Retrieval is ranked by a two-strength model** (Bjork & Bjork 1992): storage strength never decays, retrieval strength does, and the decay *rate* slows with spaced reuse. A nightly "dream cycle" grooms the substrate and graduates episodic residue into semantic topics. Nothing is ever deleted — only the access cost shifts.
+- Wrong facts get corrected in place — memory is *curated*, not accumulated. Lessons are written through one command, `ws`, and a guard refuses a write that breaks the shared rules.
+- **Retrieval is ranked by a two-strength model** (Bjork & Bjork 1992): storage strength never decays, retrieval strength does, and the decay *rate* slows with spaced reuse. A nightly "dream cycle" grooms the substrate and graduates episodic residue into semantic topics. The read counts live in one table that a nightly job rebuilds from the session transcripts, not in the lessons. Nothing is ever deleted — only the access cost shifts.
 - Full architecture: see the *Agent Memory Architecture* page.
 
 ---

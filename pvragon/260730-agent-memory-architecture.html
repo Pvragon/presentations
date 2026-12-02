@@ -343,7 +343,7 @@ dl.gloss dt code{font-size:.82em}
   below. It found three places where our own roadmap disagreed with our own code, and
   those are reported rather than quietly fixed.</p>
 
-  <p class="note"><b>As built, 1 December 2026.</b> The lens injector described below (<code>inject_lens.py</code>) is retired, and no hook now injects lens text into a session. Rules, identity and each domain&rsquo;s key lessons load through <code>CLAUDE.md</code> files and imports, and subagents are briefed by a skill. The rest of this note is unchanged and describes the system as of 30 July 2026. Current context-loading design: https://prez.prgn.ai/drafts/261128-context-loading-design.</p>
+  <p class="note"><b>As built, 1 December 2026.</b> The lens injector described below (<code>inject_lens.py</code>) is retired, and no hook now injects lens text into a session. Rules, identity and each domain&rsquo;s key lessons load through <code>CLAUDE.md</code> files and imports, and subagents are briefed by a skill. No hook adds context to a session now (four housekeeping start hooks remain, and one write guard runs before memory edits). The numbers that a read hook used to keep in each lesson&rsquo;s frontmatter (<code>access_count</code>, <code>last_accessed</code>, <code>last_reinforced</code>, <code>stability</code>) now live in one table, <code>runtime/state/memory-access.json</code>, which a nightly job rebuilds from the session transcripts with the same spacing rules; lesson frontmatter is flat and carries none of them. Lesson files are written through one command, <code>ws</code> (<code>ws memory update</code>, <code>add</code>, <code>append</code>, <code>body</code>, <code>supersede</code>), and a guard before every direct edit refuses a write that adds a problem. The rest of this note is unchanged and describes the system as of 30 July 2026; passages that no longer hold carry a short &ldquo;as built&rdquo; line. Current context-loading design: https://prez.prgn.ai/drafts/261128-context-loading-design.</p>
 </header>
 
 <!-- 00 ============================================================ -->
@@ -514,8 +514,8 @@ dl.gloss dt code{font-size:.82em}
     <span class="tag">Primer</span>
     <p>Every memory lives in exactly one of five places. The places differ in one thing: <b>how the
     memory gets into the model's prompt.</b> Some files are read automatically before you speak; some
-    are opened when the agent decides to look; some are pushed in by a hook when a particular kind of
-    action happens.</p>
+    are opened when the agent decides to look; some used to be pushed in by a hook when a particular kind of
+    action happened (retired 1 December 2026; rules now load through instruction files).</p>
     <p>"Promotion" means moving a fact to a place that is more automatic &mdash; and therefore more
     expensive, since automatic means paid every time.</p>
   </div>
@@ -527,7 +527,7 @@ dl.gloss dt code{font-size:.82em}
         <tr><td><b>T0</b> Working</td><td>Phonological loop</td><td>the live conversation</td><td>it is already there</td><td>every interaction</td></tr>
         <tr><td><b>T1</b> Episodic</td><td>Hippocampus</td><td><code>memory/short-term/YYMMDD-*.md</code></td><td>auto-loaded if dated within 7 days</td><td>session debrief (&sect;06)</td></tr>
         <tr><td><b>T2</b> Semantic</td><td>Cortex</td><td><code>memory/&lt;type&gt;_&lt;topic&gt;.md</code></td><td>the agent opens it, prompted by its index row</td><td>debrief, consolidation, direct teaching</td></tr>
-        <tr><td><b>T3</b> Situational lens</td><td>Domain schema</td><td><code>lenses/*.md</code></td><td>a hook prints it when a matching tool call happens</td><td class="hum">humans only</td></tr>
+        <tr><td><b>T3</b> Situational lens</td><td>Domain schema</td><td><code>lenses/*.md</code></td><td>a hook printed it when a matching tool call happened (retired 1 Dec 2026; the lens files are kept for reference and the rules now load through instruction files)</td><td class="hum">humans only</td></tr>
         <tr><td><b>T4</b> Always-on</td><td>Worldview</td><td><code>AGENTS.md</code>, <code>identity.md</code></td><td>auto-loaded, before any user input</td><td class="hum">humans only</td></tr>
       </tbody>
     </table>
@@ -1001,7 +1001,7 @@ summary: Never report a figure without re-running what produced it.   <span clas
 description: Longer prose about the rule.                             <span class="cmt"># fallback when summary: is absent</span>
 created: 2026-07-16
 last_updated: 2026-07-28
-<span class="cmt"># --- the four policy fields; maintained by a hook, not by hand ---</span>
+<span class="cmt"># --- the four policy fields (as built 1 Dec 2026: these now live in runtime/state/memory-access.json, not in the lesson) ---</span>
 access_count: 3                           <span class="cmt"># SPACED reinforcements, not raw reads</span>
 last_accessed: 2026-07-30T06:12:00Z       <span class="cmt"># refreshed on every touch</span>
 last_reinforced: 2026-07-29T22:40:00Z     <span class="cmt"># last touch that passed the spacing gate</span>
@@ -1049,8 +1049,8 @@ stops being retrievable.
   <p>This is the detail that makes the model honest, and the one most likely to be dropped by someone
   reimplementing. A naive version increments <code>access_count</code> on every read &mdash; so a
   session that greps a file five times in ten minutes inflates its storage strength fivefold. Cramming
-  rewarded as rehearsal, and the adaptive constant becomes noise. So the hook splits the two
-  updates:</p>
+  rewarded as rehearsal, and the adaptive constant becomes noise. So the update splits the two
+  (the rule is unchanged; since 1 December 2026 a nightly job applies it from the session transcripts instead of a hook on each read):</p>
   <ul class="bullet-list">
     <li><b>Recency always refreshes.</b> <code>last_accessed = now</code>, on every touch.</li>
     <li><b>Reinforcement is gated.</b> <code>access_count++</code> and
@@ -1175,8 +1175,8 @@ write("MEMORY-archive.md", archive)          <span class="cmt"># atomically, und
     silently vanished.</p>
     <p class="fix">Fixed with the <b>New band</b>: files born within 14 days get reserved slots
     regardless of score, so a memory is visible from birth and has a window in which it can be
-    read. It keys on <code>created:</code> and never on file mtime — the reinforcement hook rewrites
-    frontmatter on every touch, so mtime is last-touch, not birth. It claimed 113 files were under a
+    read. It keys on <code>created:</code> and never on file mtime — the reinforcement update rewrote
+    frontmatter on every touch (as built: it no longer does), so mtime is last-touch, not birth. It claimed 113 files were under a
     week old where git said 40. A file with no <code>created:</code> is treated as <em>not</em> new:
     missing a real newborn costs one grace window, but a false one evicts a real memory.</p>
   </div>
@@ -1242,8 +1242,7 @@ write("MEMORY-archive.md", archive)          <span class="cmt"># atomically, und
   <h2><span class="num">09</span> Hooks, files, cron</h2>
   <div class="primer">
     <span class="tag">Primer</span>
-    <p>The wiring. Three small programs run before certain tool calls to update the numbers and push
-    lens text into context; one nightly timer does the deterministic tidying and decides whether a
+    <p>The wiring (as built 1 Dec 2026: the two programs that updated the numbers and pushed lens text into context are retired; the section below describes the July design). One program, a write guard, still runs before memory edits; one nightly timer does the deterministic tidying and decides whether a
     reflective wake is warranted; everything lives in one version-controlled directory tree.</p>
     <p>If "hook" and "tool call" aren't familiar, &sect;00 has them.</p>
   </div>
@@ -1281,9 +1280,9 @@ write("MEMORY-archive.md", archive)          <span class="cmt"># atomically, und
     <table>
       <thead><tr><th>Hook</th><th>Fires on</th><th>Job</th></tr></thead>
       <tbody>
-        <tr><td><code>update_memory_access.py</code></td><td><code>Read\|Edit\|Write\|MultiEdit</code></td><td>the two-strength update and the spacing gate (~35&#8202;ms)</td></tr>
+        <tr><td><code>update_memory_access.py</code></td><td><code>Read\|Edit\|Write\|MultiEdit</code></td><td>retired 1 Dec 2026 (now a no-op stub); the two-strength update and spacing gate moved to <code>memory_access.py</code>, a nightly fold over the session transcripts</td></tr>
         <tr><td><code>inject_lens.py</code></td><td><code>Edit\|Write\|Bash\|Agent\|&hellip;</code></td><td>retired 1 Dec 2026; it printed matching lens text to stderr, once per session per lens</td></tr>
-        <tr><td><code>allow_memory_writes.py</code></td><td><code>Edit\|Write\|MultiEdit</code></td><td>approves writes under a <code>memory/</code> path so capture never stops to ask</td></tr>
+        <tr><td><code>allow_memory_writes.py</code></td><td><code>Edit\|Write\|MultiEdit</code></td><td>approves writes under a <code>memory/</code> path so capture never stops to ask, and (as built) refuses a write that adds a validation problem to a lesson, such as a nested field</td></tr>
       </tbody>
     </table>
   </div>
@@ -1347,7 +1346,7 @@ body_token_cap: 380                <span class="cmt"># body is truncated to fit<
 │   ├── &lt;type&gt;_&lt;topic&gt;.md              <span class="cmt"># T2 — 634 of these</span>
 │   ├── short-term/YYMMDD-*.md         <span class="cmt"># T1 — facts + session residue, 7-day window</span>
 │   └── dream-journal/YYMMDD-*.md      <span class="cmt"># reflection residue</span>
-├── lenses/*.md                        <span class="cmt"># T3 — hook-injected until 1 Dec 2026</span>
+├── lenses/_retired/*.md               <span class="cmt"># T3 — hook-injected until 1 Dec 2026; kept for reference</span>
 ├── meditations/*.md                   <span class="cmt"># contemplation objects</span>
 └── runtime/state/                     <span class="cmt"># scheduler cue file</span>
 </code></pre>
@@ -1694,7 +1693,7 @@ body_token_cap: 380                <span class="cmt"># body is truncated to fit<
     page. The same one-command install below works there. As of 2026-08-01 that is verified rather
     than asserted &mdash; the public repo is cloned onto a blank container and installed end to end by
     <code>harnesses/public_workspace_container_test.sh</code>, which finishes with a named agent whose
-    memory index exists and whose reinforcement hook fires.</p>
+    memory index exists and whose nightly fold keeps the access table current (as built; in July it was a hook on each read).</p>
     <p>One command, after your agent has a name and a home (Getting Started Phase 7):</p>
     <pre><code>bash ~/ai-workspace/team-lib/_admin/install_memory.sh
 
@@ -1794,7 +1793,7 @@ body_token_cap: 380                <span class="cmt"># body is truncated to fit<
       <thead><tr><th>Script</th><th>Role</th></tr></thead>
       <tbody>
         <tr><td><code>agent_paths.py</code></td><td>resolves the agent's home and every memory subdirectory; the reason nothing is hardcoded to one agent</td></tr>
-        <tr><td><code>update_memory_access.py</code></td><td><b>hook</b> &mdash; the two-strength update and spacing gate</td></tr>
+        <tr><td><code>update_memory_access.py</code></td><td><b>hook, retired 1 Dec 2026</b> &mdash; a no-op stub; the update now runs in <code>memory_access.py</code>, a nightly fold</td></tr>
         <tr><td><code>inject_lens.py</code></td><td><b>hook, retired 1 Dec 2026</b> &mdash; lens trigger matching and injection</td></tr>
         <tr><td><code>allow_memory_writes.py</code></td><td><b>hook</b> &mdash; pre-approves memory writes</td></tr>
         <tr><td><code>rerank_memory_index.py</code></td><td>single writer of the index; scores, bands, rolls off</td></tr>
@@ -1808,8 +1807,8 @@ body_token_cap: 380                <span class="cmt"># body is truncated to fit<
         <tr><td><code>normalize_workstream_status.py</code></td><td>puts every workstream on one status vocabulary</td></tr>
         <tr><td><code>findings.py</code></td><td>the pull-only findings inbox and its statusline segment</td></tr>
         <tr><td><code>bootstrap_memory.py</code></td><td><b>install</b> &mdash; directories, frontmatter backfill, starter library, first index</td></tr>
-        <tr><td><code>install_memory_hooks.py</code></td><td><b>install</b> &mdash; registers the hooks and the two timers</td></tr>
-        <tr><td><code>verify_memory_install.py</code></td><td><b>install</b> &mdash; proves the policy is actually wired, not merely that files exist</td></tr>
+        <tr><td><code>install_memory_hooks.py</code></td><td><b>install</b> &mdash; registers the write guard and the two timers</td></tr>
+        <tr><td><code>verify_memory_install.py</code></td><td><b>install</b> &mdash; proves the policy is actually wired, not merely that files exist (as built: it also checks the access table and that the nightly fold is under 48 hours old)</td></tr>
         <tr><td><code>test_memory_ranking.py</code></td><td><b>tests</b> &mdash; the 26-test regression suite, run against a synthetic fixture corpus in a temp dir, never the live one</td></tr>
         <tr><td><code>backfill_memory_created.py</code></td><td><b>migration</b> &mdash; gives every existing file a trustworthy <code>created:</code> from its git birth commit, which the New band keys on. Needed on any corpus that predates the band</td></tr>
         <tr><td><code>migrate_summary_into_file.py</code></td><td><b>migration</b> &mdash; moves the curated summary out of the index into each file's <code>summary:</code>. Refuses to run if any file would lose text</td></tr>
