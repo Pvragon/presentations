@@ -159,7 +159,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace, built in three efforts</h1>
   
-  <div class="meta"><span>Draft v0.7.8 · Updated 2026-12-02</span></div>
+  <div class="meta"><span>Draft v0.7.9 · Updated 2026-12-02</span></div>
 </header>
 
 <article>
@@ -504,7 +504,9 @@ the rules and skills own that.</p>
    packages, hold them back from routine upgrades, and run them as a service. Write the memory schema in LinkML, with
    T1 and T2 as separate kinds, a template for each memory kind, and a file form for each new kind of data. Rewrite
    every lesson once to its template, and give the 110 lessons that record a replacement in a nonstandard <code>status:</code>
-   the one encoding the database loads. This builds on the file-memory thread&rsquo;s repairs, which have landed.</li>
+   the one encoding the database loads. This builds on the file-memory thread&rsquo;s repairs, which have landed. Before the
+   renderer and validator are built, the file-kind inventory (step 8&rsquo;s planning pass) settles every kind they must
+   serve.</li>
 <li><strong>Finish <code>ws</code> in files mode.</strong> Add commands for recent events and current-state. Move every writer of recent
    events and current-state onto them, including the skills and scripts that still write short-term files directly.
    The current-state renderer then only reads, and generates the whole file.</li>
@@ -526,9 +528,11 @@ the rules and skills own that.</p>
    then changed on a given date, and why. The design for building memory from transcripts starts here.</li>
 <li><strong>Write install guides for other people.</strong> <code>ws setup</code> and guides for Windows, macOS and Linux in both modes,
    tested on a fresh Windows machine and a fresh Mac.</li>
-<li><strong>Give every other file kind a template.</strong> Once step 1&rsquo;s renderer and validator exist, a planning pass
-   inventories the 138 <code>template:</code> names, merges them into a small set of kinds, and writes a template for each. Each
-   kind&rsquo;s writer then moves onto the renderer. This step runs beside steps 2 to 7 and does not hold up the cutover.</li>
+<li><strong>Give every other file kind a template.</strong> Its planning pass inventories the 138 <code>template:</code> names and merges them
+   into a small set of kinds; it is read-only and finishes before step 1 builds the renderer and validator, so they fit
+   every kind. Then each kind gets a template and its writers move onto the renderer. Rules files, skills and context
+   files are templated before step 6 starts, because central context over time splits them by section. The other
+   kinds are templated beside steps 2 to 7, and none of this holds up the cutover.</li>
 </ol>
 <h3>Each step&rsquo;s gate, and how it is undone</h3>
 <p>Every gate includes a planted fault that the check must catch. A step is done only when its gate&rsquo;s output is saved
@@ -1259,8 +1263,9 @@ frontmatter fields, their order and formats, which fields are required, and the 
 <li><strong>Step 1 builds the mechanism and covers memory.</strong> It defines the templates for lessons (one per type:
   feedback, project, reference, user and process), recent-event day files and current-state sections, and builds
   one renderer and one validator that work from any template.</li>
-<li><strong>Step 8 covers every other kind, inside Effort 2</strong> (Jaime, 12/02), after its own planning pass: inventory the 138
-  names, merge them into a small set, write a template for each, and move each kind&rsquo;s writer onto the renderer. Briefs already come from one
+<li><strong>Step 8 covers every other kind, inside Effort 2</strong> (Jaime, 12/02). Its inventory of the 138 names comes before
+  step 1&rsquo;s renderer and validator; central-context kinds are templated before step 6; the rest move onto the renderer
+  beside steps 2 to 7. Briefs already come from one
   template (<code>brief-subagent</code>), which joins the same registry.</li>
 <li><strong><code>ws validate</code> checks a file against the template its kind names,</strong> so a file of another kind is never held to the
   lesson rules.</li>
@@ -1670,10 +1675,17 @@ the last backup before <code>ws migrate</code> applies it.</p>
 - <strong>Step 7, template and install guides.</strong> <code>ws setup</code>, the empty schema, and guides for Windows (Docker Desktop, or the
   native installer with pgvector), macOS (Postgres.app, Homebrew or Docker Desktop) and Linux (distribution packages).
   Gate: a fresh Windows machine and a fresh Mac each install both modes and write a first memory from the guides alone.
-- <strong>Step 8, templates for every other file kind.</strong> Starts after step 1 and begins with a planning pass over the 138
-  <code>template:</code> names in team-lib and my-lib: which names are one kind, what each kind&rsquo;s fields, order, required fields
-  and body sections are, and which programs and skills write each kind. Then each kind gets its template in the
-  registry, and its writers move onto the shared renderer, one commit per kind. Gate: every <code>template:</code> name in
+- <strong>Step 8, templates for every other file kind.</strong> Three parts, each tied to the step that needs it.
+  - <strong>Inventory, before step 1&rsquo;s renderer and validator.</strong> A read-only planning pass over the 138 <code>template:</code> names in
+    team-lib and my-lib settles which names are one kind, each kind&rsquo;s fields, order, required fields and body
+    sections, where its frontmatter sits (a <code>---</code> block, a Python <code># ---</code> comment block, LinkML <code>annotations:</code>), and
+    which programs and skills write it. It also settles boundaries the validator draws today, such as <code>handoff_</code>
+    counting as a lesson prefix. Step 1 builds the renderer and validator to serve every kind it names.
+  - <strong>Central-context kinds, before step 6.</strong> Rules files, skills and context files get their templates first, so
+    their sections keep stable names when step 6 starts versioning central context by section.
+  - <strong>Every other kind, beside steps 2 to 7.</strong> Each kind gets its template in the registry, and its writers move onto
+    the shared renderer, one commit per kind. Every reader of the changed frontmatter (the registry and index
+    builders, the version gate, find-skill) is checked by running it. Gate: every <code>template:</code> name in
   team-lib and my-lib maps to a defined template; <code>ws validate</code> checks each file against its own kind&rsquo;s template; a
   planted file checked against another kind&rsquo;s template fails, and so does a planted writer that skips the renderer.</p>
 <h3>Graphiti&rsquo;s capabilities, rebuilt in Postgres</h3>
