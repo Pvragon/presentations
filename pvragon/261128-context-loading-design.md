@@ -258,21 +258,37 @@ it. Recall succeeds or fails on whether the search runs and the right file is op
 
 ### Recall results
 
-Results measured before the system-level line existed come from a standing eval. It gives sonnet and haiku held-out tasks with real lessons, then a blind judge scores whether the
+The standing eval gives sonnet and haiku held-out tasks with real lessons, then a blind judge scores whether the
 lesson was applied. Search ranks each lesson field (file name, summary, `aka:` line, tags, body) by how rare the
-task's words are in that field.
+task's words are in that field. The eval has 16 distinct tasks (6 thread openers, 6 mid-task asks, 4 briefed-subagent tasks), run at sonnet and haiku with 2 repetitions each, 112 runs. Repetitions of one task move together, so the real sample is 16. A rerun of an unchanged arm moved by up to 9 of 48 runs, so a difference smaller than that is not a finding.
 
-| Shape and model | Before | Now |
-|---|---|---|
-| Subagents, both | 16 of 16 | 16 of 16 |
-| First message of a thread, sonnet | 17 of 24 | 22 of 24 |
-| First message of a thread, haiku | 20 of 24 | 21 of 24 |
-| Mid-task, sonnet | 11 of 24 | 14 of 24 |
-| Mid-task, haiku | 5 of 24 | 8 of 24 |
-| All, of 112 | 69 | 81 |
+Current measurement, 2026-12-01 (evening), on the finished system. The start arms launch as the workspace's launch commands do, with the recall line at system level. Briefed subagents are tested as briefed.
 
-Mid-task questions, the short asks partway through a thread, were the weak shape in that eval. The target is 100% for every
-shape.
+| Shape and model | Applied |
+|---|---|
+| Subagents, both | 16 of 16 |
+| First message of a thread, sonnet | 22 of 24 |
+| First message of a thread, haiku | 22 of 24 |
+| Mid-task, sonnet | 20 of 24 |
+| Mid-task, haiku | 19 of 24 |
+| All, of 112 | 99 |
+
+Earlier measurements:
+
+| Measure | 2026-12-01 07:00, before the line | 2026-12-01 16:39, line at system level | 2026-12-01 evening, finished system |
+|---|---|---|---|
+| All, of 112 | 81 | not run | 99 |
+| First message of a thread, of 48 | 43 | 44 | 44 |
+| Mid-task, of 48 | 22 | 34 | 39 |
+| Runs that searched memory, of 96 | 76 | 96 | 96 |
+| Runs that opened the lessons they found, of 96 | 47 | 63 | 85 |
+| Runs that applied a lesson without opening it | 27 | 18 | 5 |
+
+The 07:00 baseline ran three arms (briefed subagents, and starts without the line in two folders); the two later columns run the start arms with the line. The 16:39 study and the evening run use the same start arms: 78 of 96 then, 83 of 96 now. That difference is inside the noise floor, so the finished system holds and probably improved, but the gain is not shown. One signal clears the floor: agents now open the lessons they find in 85 of 96 runs, against 63 of 96.
+
+Four of the 13 misses are searches that ran without finding the lesson, 7 are lessons opened but not applied and 2 are lessons found but not opened. Eight of the 13 are one mid-task task, which scores 0 of 8 because two of Jaime's lessons conflict. One says to count mana-making lands as ramp, a later one says never to. The runs that cite the later ruling are scored as misses. It needs a ruling from Jaime, and it is a content question, not a recall miss. Without that task the start arms score 83 of 88.
+
+The target is 100% for every shape. Recall below 100% is a known gap, carried in the backlog as `my-lib/backlog/261201-recall-targets-below-100.md`.
 
 Effect of delivering the recall line at system level:
 
@@ -281,7 +297,7 @@ Effect of delivering the recall line at system level:
 | Mid-task runs that applied the lesson | 17 of 48 | 34 of 48 |
 | Runs that searched memory | 58 of 96 | 96 of 96 |
 
-The difference in searching is significant (Fisher exact test, p = 0.0005). The `go` launcher and the other launchers listed above deliver the line. No standing eval has yet been rerun with the line in place.
+The difference in searching is significant (Fisher exact test, p = 0.0005). The `go` launcher and the other launchers listed above deliver the line. The recall results above include the line.
 
 ### What has been tried, and what is left
 
@@ -348,6 +364,7 @@ No hook adds context at session start. Four start hooks run (a tmux cleanup, a p
 The rest:
 
 - A guard checks every write to a lesson (a topic file in the agent's memory or a project's `memory/`): it applies the edit to the text on disk, validates the result (frontmatter, summary, jobs, domains, `aka:` line) and refuses only a problem the write adds. The `ws memory` command is the single writer that lessons are meant to go through. A nightly fold of session transcripts counts memory reads.
+- A nightly audit check (`flow.memory-writers`) fails if any program writes lessons outside `ws`.
 - A guard refuses a new top-level folder in a `context/` root.
 - A version check runs at every push. It bumps the versions of changed files and rebuilds the shared core, the personal layer and the domain catalogs. It does not touch team repos: the nightly findings resolver rebuilds each team repo's copy of the core, so a copy lags by at most one night after a rules change.
 - Session housekeeping runs without printing anything into context.
@@ -366,8 +383,8 @@ brief goes without the "Who I am" section, and workspace facts name the working 
 
 ## Where this falls short
 
-- **Mid-thread recall.** A short question asked partway through a thread was the weakest shape in the earlier eval: the matching lesson was applied in 14 of 24 sonnet runs and 8 of 24 haiku runs. The system-level recall line raised mid-task application from 17 to 34 of 48 runs. It reaches only sessions started by the workspace's launch commands, not a bare `claude` or a headless `claude -p` job, and the standing eval has not been rerun with it.
-- **Search misses.** In the latest eval, 4 of 31 misses were a search that ran without listing the lesson, and 6 were a lesson listed but not opened. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project's own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.
+- **Recall below 100%.** On the finished system, thread openers are applied in 22 of 24 runs at each model, mid-task asks in 20 of 24 (sonnet) and 19 of 24 (haiku), and briefed subagents in 16 of 16. The weakest shape was mid-thread asks: 22 of 48 before the system-level recall line, 39 of 48 now. The line reaches only sessions started by the workspace's launch commands, not a bare `claude` or a headless `claude -p` job. The gap is carried in the backlog item `my-lib/backlog/261201-recall-targets-below-100.md`.
+- **Search misses.** In the latest eval, 4 of 13 misses were a search that ran without listing the lesson, and 2 were a lesson listed but not opened. Per-field rarity weighting lowered the number of queries whose best lesson ranks first (14 against 21 of 57 replayed queries) and raised the number that rank in the top 8. Over 236 replayed queries it trades 9 first places for 16 top-8 places. Agents open the lesson at about the same rate anywhere in the top 8, so the weighting stays. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project's own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.
 - **Built-in subagent types load no rules files,** and nothing depends on them. A standing rule sends work that needs the rules to a general-purpose subagent, which loads them, and the built-in types are used only for read-only lookups and page fetches.
 - **A team repo's copy of the core can lag** after a rules change until the nightly rebuild's branch is merged, and then lacks the newest rules. An agent working there is told: the memory search prints one line when the repo's copy is older than the current core, and the copy's own rules carry the same check for machines without the search.
 - **The listing budget.** The skills list has a fixed character budget. At the 200,000-token window the briefing skill fits with a few hundred characters to spare.
