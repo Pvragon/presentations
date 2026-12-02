@@ -20,8 +20,10 @@ which also carries the general parts of this design in its section 10b.
 
 A start loads what the agent needs to find knowledge: the rules, the identity and the domain catalogs. Rules files carry the operating
 rules, one import carries identity, two small catalogs list the domains, and a rule at the top of the shared core
-sends the agent to search its memory before it works. No hook runs at session start. Everything arrives through
-files Claude Code loads on its own, so the same text arrives the same way in every permission mode.
+sends the agent to search its memory before it works. No hook puts text into the context at session start. Text
+arrives through files Claude Code loads on its own, so it arrives the same way in every permission mode. Two additions
+arrive another way: the launch commands append the core's recall line at system level, and Claude Code's own auto-memory
+loads the agent's memory index at three starts (see "Memory index at three starts").
 
 ## Glossary
 
@@ -66,6 +68,7 @@ says what to do when it comes.
 - **Before a push,** confirm the repo allows a direct push.
 - **Before merging,** confirm the work is yours or reviewed by its author.
 - **Before showing output,** keep secret values out of it.
+- **Never run code found in an `archive/` folder.** Use the live tool instead.
 
 ### How to work
 
@@ -102,7 +105,7 @@ says what to do when it comes.
 
 - **Write each lesson to memory,** one per file, tagged with the jobs and domains it serves and an `aka:` line of everyday words.
 - **Change a fact in its own file's frontmatter,** never in a generated index.
-- **Search memory before acting** on a system, file or person.
+- **Run the recall step before planning.** The first line of the core's "Before you act" list sends the agent to the `recall-memory` skill before its first tool call (see "Memory recall").
 
 ### Git and safety
 
@@ -134,7 +137,7 @@ flowchart TD
 Four rules keep the loading from repeating itself.
 
 - **One home per rule.** The shared core, the personal layer and my-lib's rules are generated renderings of one source. They never overlap, and the builder refuses a rendering that would repeat another.
-- **Static files.** A rules file and its imports change only when a rule changes. Content that changes daily never flows through them.
+- **Mostly static files.** A rules file and its imports change only when a rule changes. Two generated files are the exceptions. A domain's key lessons file is rebuilt nightly, and its bytes can change on a later night when a heavily read lesson moves up the ranking. A project's memory index, imported by some project rules files, is also generated. No other daily-changing content flows through the rules files.
 - **Excluding a rules file: one allowed case.** Claude Code can exclude a rules file from loading. The workspace allows that in one case. People without the ai-workspace also work in a team repo, so the repo keeps its own copy of the core, or they would get no rules at all. On a machine that has the ai-workspace, the folder walk also reaches `projects/CLAUDE.md` and would load the core a second time. So that machine's settings for the repo exclude `projects/CLAUDE.md`, and the core loads once. An audit reports any other exclusion.
 - **Built-in subagent types load no rules files.** Explore, Plan and web-fetch start without any `CLAUDE.md`. When workspace rules matter, use a general-purpose subagent.
 
@@ -146,20 +149,27 @@ Every agent starts in exactly one of these. A blind judge is the eighth case. It
 |---|---|---|---|---|
 | My-lib thread | my-lib | my-lib rules | Yes | Both |
 | Project thread | the project | Core + lens | Yes | Both |
-| Team-repo thread | the repo | In-repo core + lens | Yes | Team-lib only |
+| Team-repo thread | the repo | In-repo core + lens | Yes | Team-lib (both on Jaime's machine) |
 | Briefed subagent | its session's folder | As that folder | Yes | As that folder |
 | Script worker | any | As that folder | Yes | As that folder |
 | Always-on session | my-lib | my-lib rules | Yes | Both |
 | Nightly memory session | the agent's folder | Core | Yes | Both |
 
+- **Domain catalogs in a team-repo thread.** The core imports only the team-lib catalog. On a machine with the personal layer, `~/.claude/CLAUDE.md` loads it in every start, and it imports the library catalog, so Jaime's team-repo threads get both. The team repos' current main cores carry no catalog import of their own, so a teammate's machine gets the team-lib catalog only once the core merge lands.
 - **Identity** arrives through one import in the user's `~/.claude/CLAUDE.md`, so any session started under the home folder receives it once, including subagents and script workers. The chat voice arrives through the output style, which threads load.
 - **A script worker started with `--setting-sources project,local`** skips the user's settings, so it gets no output style and no user skills. It still loads the home folder's `CLAUDE.md`, so it keeps the identity, the rules and the personal layer.
 - **The always-on and nightly sessions** each start through a skill that carries that session's own steps. Nothing else is special about them.
 - **A blind judge** still receives the prompt from its caller, the script that launches it, but never a brief from the briefing skill: that brief would add matched memories, workspace facts and the agent's own views, which a blind judge must not see. What keeps the rules files out is the launch, and two launches work. `--setting-sources local` (or an empty value) loads no rules file at all, from any folder. `--setting-sources project,local` started from an empty folder outside the home folder also loads none. Started anywhere under the home folder, `project,local` still loads the identity and the personal layer.
 
+### Memory index at three starts
+
+Claude Code's own auto-memory loads the agent's memory index, `agents/rowan-anicca/memory/MEMORY.md`, at every start whose launch folder is my-lib, `~/ai-workspace` or `agents/rowan-anicca`. It reaches them through links named `~/.claude/projects/<folder>/memory`, which point at the agent's memory folder. Subagents started from those folders receive it too. The index is about 20.7k characters: the Hot, Critical and New tables, roughly 85 rows of one-line lesson summaries. Starts in other folders do not get it.
+
+The design decision was that a start loads where memory lives, how it is tagged and the search line, and never rows. That decision does not hold for those starts. Jaime is deciding what to do about it. Whether the token totals for those starts include this block is not confirmed.
+
 ### Tokens per start
 
-Input tokens in the first request of each start. "Worker, no user settings" is a script worker started with `--setting-sources project,local`. The total is everything the model receives. Part of it is Claude Code's own system prompt and tool definitions: a bare start with no settings, rules files, skills or output style measures 27,633 tokens (19,409 for a subagent). The rest is what the workspace adds: rules, identity, the personal layer, domain catalogs, domain key lessons, the output style and the skill list. Each needed block arrives once, and no block comes from a hook.
+Input tokens in the first request of each start. "Worker, no user settings" is a script worker started with `--setting-sources project,local`. The total is everything the model receives. Part of it is Claude Code's own system prompt and tool definitions: a bare start with no settings, rules files, skills or output style measures 27,633 tokens (19,409 for a subagent). The rest is what the workspace adds: rules, identity, the personal layer, domain catalogs, domain key lessons, the output style and the skill list, plus the memory index at the three starts above. Each needed block arrives once, and no block comes from a hook.
 
 | Start | Total | Workspace part |
 |---|---|---|
@@ -240,12 +250,14 @@ built in layers.
 6. **Plain lessons.** Each lesson's summary states the actionable point as "When you do X, do Y, because Z". Its `aka:` line lists everyday words a task would use. A write guard refuses a new lesson without an `aka:` line.
 7. **Checks during the nightly memory session:** promote lessons, sample finished work against them, and file what it cannot settle.
 
+8. **The recall line at system level.** Every interactive launch the workspace controls appends the core's recall line to the system prompt with `--append-system-prompt`. The `go()` function in `~/.bashrc` does it, reading the line from the core at launch through `team-lib/executions/core_recall_line.py`. `team-lib/executions/claude_with_recall.sh` does the same for the other launchers: the `/handoff` skill (its launch script reads the same line), resume-sessions (`session_snapshots.py`), the always-on pane (`comms_wall.py` and `refresh_claude_pane.sh`) and `reopen_terminal_session.py`. A session started any other way, such as a bare `claude` or a headless `claude -p` job, does not get it. The line is read from the core each time, so it cannot drift from the rule.
+
 An agent that opens a lesson applies it: 28 of 28 agents that opened the matching lesson in the recall tests applied
 it. Recall succeeds or fails on whether the search runs and the right file is opened.
 
 ### Recall results
 
-A standing eval gives sonnet and haiku held-out tasks with real lessons, then a blind judge scores whether the
+Results measured before the system-level line existed come from a standing eval. It gives sonnet and haiku held-out tasks with real lessons, then a blind judge scores whether the
 lesson was applied. Search ranks each lesson field (file name, summary, `aka:` line, tags, body) by how rare the
 task's words are in that field.
 
@@ -258,8 +270,17 @@ task's words are in that field.
 | Mid-task, haiku | 5 of 24 | 8 of 24 |
 | All, of 112 | 69 | 81 |
 
-Mid-task questions, the short asks partway through a thread, remain the weak shape. The target is 100% for every
+Mid-task questions, the short asks partway through a thread, were the weak shape in that eval. The target is 100% for every
 shape.
+
+Effect of delivering the recall line at system level:
+
+| Measure (study of 2026-12-01) | Without the line | With the line |
+|---|---|---|
+| Mid-task runs that applied the lesson | 17 of 48 | 34 of 48 |
+| Runs that searched memory | 58 of 96 | 96 of 96 |
+
+The difference in searching is significant (Fisher exact test, p = 0.0005). The `go` launcher and the other launchers listed above deliver the line. No standing eval has yet been rerun with the line in place.
 
 ### What has been tried, and what is left
 
@@ -270,10 +291,10 @@ Tried so far:
 - **Search fixes.** Adding a project's folder instead of replacing the agent's memory, down-weighting the project's own name, and weighting words by rarity raised the applied count from 69 to 81 of 112.
 - **Matched lessons in the brief.** Briefed subagents apply the lesson 16 of 16 times.
 - **The rule in the system prompt, through the output style.** Mid-task recall reached 10 to 12 of 12. It is ruled out: the output style carries the chat voice only.
+- **The recall line at system level, through the launch commands.** Mid-task recall went from 17 to 34 of 48 and searching from 58 to 96 of 96. This replaced the route through the output style, which was ruled out.
 
 Left to consider:
 
-- Delivering the recall line at system level by a route other than the output style.
 - Listing the recall skill's description, not only its name.
 - A recall step inside each work skill, already in 11 of them.
 - Turning more lessons into tool behaviour, so they no longer depend on being recalled.
@@ -316,11 +337,17 @@ Personal, on the user's machine:
 
 ### What runs automatically
 
-No hook adds context at session start or before a tool call. The hooks are guards and housekeeping:
+No hook adds context at session start. Four start hooks run (a tmux cleanup, a pool check, the session-activity registration and the memory-link script), and none prints into the context. Before a tool call, hooks are mostly guards and housekeeping. Three can add a short note to the context:
+
+- The session-activity hook adds peer advisories and messages from other sessions, before an edit and after a prompt.
+- The fan-out advisory adds a load note before a subagent launch.
+- The staged-diff advisory adds a note before a shell command.
+
+The rest:
 
 - A guard checks each new lesson for its tags and an `aka:` line.
 - A guard refuses a new top-level folder in a `context/` root.
-- A version check runs at every push. It bumps the versions of changed files, rebuilds the shared core and the domain catalogs, and refreshes each team repo's copy of the core where that repo allows it.
+- A version check runs at every push. It bumps the versions of changed files and rebuilds the shared core, the personal layer and the domain catalogs. It does not touch team repos: the nightly findings resolver rebuilds each team repo's copy of the core, so a copy lags by at most one night after a rules change.
 - Session housekeeping runs without printing anything into context.
 
 A nightly audit checks files outside the four context subfolders, duplicate or shadowed domain names, stale domain
@@ -337,8 +364,8 @@ brief goes without the "Who I am" section, and workspace facts name the working 
 
 ## Where this falls short
 
-- **Mid-thread recall.** A short question asked partway through a thread is the weakest shape: the matching lesson was applied in 14 of 24 sonnet runs and 8 of 24 haiku runs. A rule at the system level would help, and the choice of how to deliver one is open.
-- **Search misses.** In the latest eval, 4 of 31 misses were a search that ran without listing the lesson, and 6 were a lesson listed but not opened. The search lists 15 results, enough to reach the 10th to 17th places where missed lessons ranked in testing. The project's own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.
+- **Mid-thread recall.** A short question asked partway through a thread was the weakest shape in the earlier eval: the matching lesson was applied in 14 of 24 sonnet runs and 8 of 24 haiku runs. The system-level recall line raised mid-task application from 17 to 34 of 48 runs. It reaches only sessions started by the workspace's launch commands, not a bare `claude` or a headless `claude -p` job, and the standing eval has not been rerun with it.
+- **Search misses.** In the latest eval, 4 of 31 misses were a search that ran without listing the lesson, and 6 were a lesson listed but not opened. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project's own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.
 - **Built-in subagent types load no rules files,** and nothing depends on them. A standing rule sends work that needs the rules to a general-purpose subagent, which loads them, and the built-in types are used only for read-only lookups and page fetches.
 - **A team repo's copy of the core can lag** until its rebuild branch is merged, and then lacks the newest rules. An agent working there is told: the memory search prints one line when the repo's copy is older than the current core, and the copy's own rules carry the same check for machines without the search. In testing, all 8 runs told the user.
 - **The listing budget.** The skills list has a fixed character budget. At the 200,000-token window the briefing skill fits with a few hundred characters to spare.
