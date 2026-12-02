@@ -1,6 +1,6 @@
 ---
 template: explainer
-version: 0.2.0
+version: 0.2.1
 summary: "Plain-language explainer of how Rowan starts in each kind of session (work threads, subagents, script workers, the always-on pane and the nightly memory session): what each loads at start through rules files and imports, what it opens on demand, plus memory versus context files and promotion. Companion to the context-loading design, rewritten 2026-12-01 for the build with no start hooks."
 created: 2026-11-28
 last_updated: 2026-12-01
