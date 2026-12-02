@@ -159,7 +159,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace, built in three efforts</h1>
   
-  <div class="meta"><span>Draft</span><span>v0.7.5</span><span>Updated 2026-12-01</span></div>
+  <div class="meta"><span>Draft</span><span>v0.7.6</span><span>Updated 2026-12-02</span></div>
 </header>
 
 <article>
@@ -528,13 +528,12 @@ the rules and skills own that.</p>
 <h3>Each step&rsquo;s gate, and how it is undone</h3>
 <p>Every gate includes a planted fault that the check must catch. A step is done only when its gate&rsquo;s output is saved
 beside the plan.</p>
-<div class="table-scroll"><table>
+<div class="table-scroll narrow"><table>
 <thead>
 <tr>
 <th>Step</th>
 <th>Passes when</th>
 <th>Planted fault</th>
-<th>Undo</th>
 </tr>
 </thead>
 <tbody>
@@ -542,52 +541,47 @@ beside the plan.</p>
 <td>0</td>
 <td>Probes recorded</td>
 <td>Broken setup</td>
-<td>None needed</td>
 </tr>
 <tr>
 <td>1</td>
 <td>Readers unchanged</td>
 <td>Swallowed field</td>
-<td>Git commits</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Full render</td>
 <td>Dropped section</td>
-<td>Revert commits</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Export = files</td>
 <td>Dropped column</td>
-<td>Database off</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Parity, more found</td>
 <td>Changed ranking</td>
-<td>None live</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Lossless round trip</td>
 <td>Dropped link</td>
-<td><code>ws mode files</code></td>
 </tr>
 <tr>
 <td>6</td>
 <td>Dates answer right</td>
 <td>Contradiction</td>
-<td>Features off</td>
 </tr>
 <tr>
 <td>7</td>
 <td>Fresh installs</td>
 <td>Missing prerequisite</td>
-<td>Not published</td>
 </tr>
 </tbody>
 </table></div>
+<p>Each step is undone in one move. Steps 0 and 4 change nothing live. Steps 1 and 2 are git commits, reverted as such.
+Step 3 is undone by turning the database off, step 5 by <code>ws mode files</code>, step 6 by switching its features off, and
+step 7 by not publishing the guides.</p>
 <h3>Effort 2 is done when two weeks pass with nothing lost</h3>
 <ul>
 <li>Two weeks after the cutover pass with the lost-write check clean every night: every line in <code>ws</code>&rsquo;s write log has
@@ -1855,36 +1849,33 @@ answer.</p>
 <p>With those links, &ldquo;what do we know about Memorial&rsquo;s mileage&rdquo; returns the contract term, the rule, and every lesson
 that touched it, each with its date.</p>
 <h3>Every project gets its own memory and its own ontology</h3>
-<div class="table-scroll"><table>
+<div class="table-scroll narrow"><table>
 <thead>
 <tr>
 <th>Scope</th>
 <th>Memory (Postgres)</th>
 <th>Definitions (git)</th>
-<th>Files in</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Core</td>
-<td>Agent&rsquo;s lessons</td>
+<td>Agent&rsquo;s memories</td>
 <td>Workspace ontology</td>
-<td>agents, my-lib</td>
 </tr>
 <tr>
 <td>Team</td>
 <td>None</td>
 <td>Ontologies, central context</td>
-<td>team-lib</td>
 </tr>
 <tr>
 <td>Project</td>
-<td>Project lessons</td>
+<td>Project memories</td>
 <td>Project ontology</td>
-<td>the project repo</td>
 </tr>
 </tbody>
 </table></div>
+<p>Core files live in the agents repo and my-lib, team files in team-lib, and project files in the project&rsquo;s own repo.</p>
 <ul>
 <li><strong>Core</strong> is an agent&rsquo;s cross-project experience, plus the workspace&rsquo;s own ontology: functions, domains, memory kinds
   and the meta-schema itself.</li>

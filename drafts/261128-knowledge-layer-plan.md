@@ -254,16 +254,20 @@ The files are what every reader reads, so they must always match the record.
 Every gate includes a planted fault that the check must catch. A step is done only when its gate's output is saved
 beside the plan.
 
-| Step | Passes when | Planted fault | Undo |
-|---|---|---|---|
-| 0 | Probes recorded | Broken setup | None needed |
-| 1 | Readers unchanged | Swallowed field | Git commits |
-| 2 | Full render | Dropped section | Revert commits |
-| 3 | Export = files | Dropped column | Database off |
-| 4 | Parity, more found | Changed ranking | None live |
-| 5 | Lossless round trip | Dropped link | `ws mode files` |
-| 6 | Dates answer right | Contradiction | Features off |
-| 7 | Fresh installs | Missing prerequisite | Not published |
+| Step | Passes when | Planted fault |
+|---|---|---|
+| 0 | Probes recorded | Broken setup |
+| 1 | Readers unchanged | Swallowed field |
+| 2 | Full render | Dropped section |
+| 3 | Export = files | Dropped column |
+| 4 | Parity, more found | Changed ranking |
+| 5 | Lossless round trip | Dropped link |
+| 6 | Dates answer right | Contradiction |
+| 7 | Fresh installs | Missing prerequisite |
+
+Each step is undone in one move. Steps 0 and 4 change nothing live. Steps 1 and 2 are git commits, reverted as such.
+Step 3 is undone by turning the database off, step 5 by `ws mode files`, step 6 by switching its features off, and
+step 7 by not publishing the guides.
 
 ### Effort 2 is done when two weeks pass with nothing lost
 
@@ -980,11 +984,13 @@ that touched it, each with its date.
 
 ### Every project gets its own memory and its own ontology
 
-| Scope | Memory (Postgres) | Definitions (git) | Files in |
-|---|---|---|---|
-| Core | Agent's lessons | Workspace ontology | agents, my-lib |
-| Team | None | Ontologies, central context | team-lib |
-| Project | Project lessons | Project ontology | the project repo |
+| Scope | Memory (Postgres) | Definitions (git) |
+|---|---|---|
+| Core | Agent's memories | Workspace ontology |
+| Team | None | Ontologies, central context |
+| Project | Project memories | Project ontology |
+
+Core files live in the agents repo and my-lib, team files in team-lib, and project files in the project's own repo.
 
 - **Core** is an agent's cross-project experience, plus the workspace's own ontology: functions, domains, memory kinds
   and the meta-schema itself.
