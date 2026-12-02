@@ -159,173 +159,165 @@
   </div>
   <h1>How memory works in <span class="accent">the database</span></h1>
   
-  <div class="meta"><span>Draft v0.3 · Updated 2026-12-02</span></div>
+  <div class="meta"><span>Draft v0.4 · Updated 2026-12-02</span></div>
 </header>
 
 <article>
-<p>An agent in the ai-workspace learns from its work and keeps what it learns as memory: lessons, recent events, a
-session log, a dream journal and the sections of a current-state page. In this design those memories also live in a
-Postgres database, which answers questions about meaning, time and connections that files cannot, while the files
-stay what every reader reads. The order in which the parts are built, and the checks each step must pass, are in the
-<a href="https://prez.prgn.ai/drafts/261128-knowledge-layer-plan">knowledge-layer plan</a>. How an agent gets its starting
-context is in the <a href="https://prez.prgn.ai/pvragon/261128-context-loading-design">context-loading design</a>.</p>
-<p>Today memory runs in files mode, and <code>ws</code> has its five lesson operations and <code>validate</code>. The database, the other
-<code>ws</code> operations, the templates and the new search are designed and not yet built.</p>
+<p>An agent in the ai-workspace keeps what it learns as memory: lessons, recent events, a session log, a dream journal
+and the sections of a current-state page. In this design those memories also live in a Postgres database, which
+answers questions about meaning, time and connections that files cannot. The files stay what every reader reads. The
+build order and each step&rsquo;s checks are in the <a href="https://prez.prgn.ai/drafts/261128-knowledge-layer-plan">knowledge-layer plan</a>,
+and how an agent gets its starting context is in the
+<a href="https://prez.prgn.ai/pvragon/261128-context-loading-design">context-loading design</a>.</p>
+<p>Today memory runs in files mode, and <code>ws</code> has five lesson operations and <code>validate</code>. The database, the other <code>ws</code>
+operations, the templates and the new search are designed and not yet built.</p>
 <h2>Design summary</h2>
 <ul>
 <li><strong>A machine runs memory in one of three states.</strong> In files mode, the files are the record and no database exists.
   With a database beside the files, the files are still the record and a nightly import keeps a database copy for
   trials. In database mode, Postgres is the record and every memory is a row.</li>
-<li><strong><code>ws</code> is the one program that writes memory, in every state.</strong> <code>ws</code>, the workspace command, checks every write,
-  logs it, and in database mode writes the row and the file together. Until the cutover, agents may also edit lessons
-  directly, under a check. After it, only <code>ws</code> writes memory files.</li>
-<li><strong>The files stay what every reader reads.</strong> In database mode each file is written from its row, so it is always
-  current.</li>
-<li><strong>The new system adds what files alone cannot give:</strong> search by meaning, a history of every change, facts with the
-  dates they held, links followed several steps out, and a history of the workspace&rsquo;s own rules.</li>
-<li><strong>Files mode stays a permanent choice.</strong> It is the default for a new install and for teammates. Switching either
-  way is one command, and it loses nothing.</li>
+<li><strong><code>ws</code> is the one program that writes memory.</strong> It checks and logs every write, and in database mode writes the row
+  and the file together. Until the cutover, agents may also edit lessons directly, under a check.</li>
+<li><strong>Readers read the files in every state.</strong> In database mode each file is written from its row.</li>
+<li><strong>The new system adds</strong> search by meaning, a history of every change, facts with the dates they held, links
+  followed several steps out, and a history of the workspace&rsquo;s own rules.</li>
+<li><strong>Files mode stays a permanent choice,</strong> and the default for a new install and for teammates. Switching either way
+  is one command and loses nothing.</li>
 </ul>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Memory:</strong> a record kept in a memory folder. There are five kinds of memory: lessons, recent-event day files,
-  the session log, dream-journal entries and current-state sections.</li>
-<li><strong>Lesson:</strong> one kind of memory, a lasting topic file such as <code>feedback_prez-new-page-always-push.md</code>. Its file name
-  starts with a type prefix such as <code>feedback_</code>, <code>project_</code>, <code>reference_</code>, <code>user_</code> or <code>process_</code>.</li>
-<li><strong>Recent events:</strong> the dated memories of what happened: the day files in <code>short-term/</code>, the session log and the
-  dream journal. They are only added to and archived, never rewritten.</li>
-<li><strong>Session log:</strong> <code>session-log.md</code>, one line per finished session.</li>
-<li><strong>Dream journal:</strong> <code>dream-journal/</code>, one entry per dream wake, holding what that wake noticed.</li>
-<li><strong>current-state:</strong> <code>current-state.md</code>, the page listing what is in flight, handed off, blocked and decided. It is
-  generated from the lessons&rsquo; workstream fields and from its section files.</li>
-<li><strong>Workstream fields:</strong> the lesson fields that track a piece of ongoing work, such as <code>status</code>, <code>resolves_when</code> and
-  <code>resume_via</code>.</li>
+<li><strong>Memory:</strong> a record in a memory folder, of one of five record kinds: lessons, recent-event day files, the session log,
+  dream-journal entries and current-state sections.</li>
+<li><strong>Lesson:</strong> a lasting topic file such as <code>feedback_prez-new-page-always-push.md</code>, named with a type prefix such as
+  <code>feedback_</code>, <code>project_</code>, <code>reference_</code>, <code>user_</code> or <code>process_</code>.</li>
+<li><strong>Recent events:</strong> the dated memories of what happened: the day files in <code>short-term/</code>, the session log
+  (<code>session-log.md</code>, a line per finished session) and the dream journal (<code>dream-journal/</code>, an entry per dream wake).
+  They are only added to and archived.</li>
+<li><strong>current-state:</strong> <code>current-state.md</code>, the page of what is in flight, handed off, blocked and decided, generated
+  from the lessons&rsquo; workstream fields (such as <code>status</code>, <code>resolves_when</code>, <code>resume_via</code>) and its section files.</li>
 <li><strong>Debrief:</strong> the end-of-session routine that writes the session&rsquo;s lessons and recent events.</li>
-<li><strong>Dream wake:</strong> the nightly unattended session that consolidates memory: it turns recent events into lessons,
-  checks memory and writes the dream journal.</li>
-<li><strong>Central context:</strong> everything an agent loads that is not memory: the rules files, identity, skills, context
-  files and, later, ontologies (files that define a domain&rsquo;s terms and rules). Central context is definitions, and
-  its record is git.</li>
-<li><strong>Record kind:</strong> one kind of memory, with its own file form and its own table.</li>
-<li><strong>Template:</strong> the definition of one kind of file: its frontmatter fields, their order and formats, which fields
-  are required, and its body sections.</li>
-<li><strong>LinkML:</strong> a schema language kept as one YAML file. The memory schema is written in it.</li>
+<li><strong>Dream wake:</strong> the nightly unattended session that turns recent events into lessons, checks memory and writes the
+  dream journal.</li>
+<li><strong>Central context:</strong> everything an agent loads that is not memory: rules files, identity, skills, context files
+  and, later, ontologies (files that define a domain&rsquo;s terms and rules). Its record is git.</li>
+<li><strong>Template:</strong> the definition of one kind of file: its frontmatter fields, their order and formats, the required
+  fields and the body sections.</li>
+<li><strong>LinkML:</strong> a schema language kept as one YAML file, used for the memory schema.</li>
 <li><strong><code>ws</code>:</strong> the workspace command, the AI workspace&rsquo;s general command-line tool (<code>team-lib/executions/ws.py</code>).</li>
 <li><strong>Files mode, database mode:</strong> whether the files or Postgres hold the record on a machine.</li>
-<li><strong>Cutover:</strong> the switch of a machine from files mode to database mode, made with <code>ws mode postgres</code>.</li>
-<li><strong>Export:</strong> writing a memory&rsquo;s file from its database row. <strong>Import:</strong> loading files into the database.</li>
+<li><strong>Cutover:</strong> the switch from files mode to database mode, made with <code>ws mode postgres</code>.</li>
+<li><strong>Export, import:</strong> writing a file from its database row; loading files into the database.</li>
 <li><strong>Write guard:</strong> a check that runs before Claude Code&rsquo;s Edit and Write tools change a memory file, and can refuse
   the change.</li>
-<li><strong>Reconcile:</strong> the function that finds a memory file changed outside <code>ws</code>, records the change, and restores the
-  file from the database.</li>
-<li><strong>Holding queue:</strong> a local list of writes made while the database was unreachable, loaded when it returns.</li>
-<li><strong>Write log:</strong> <code>runtime/state/memory-writes.jsonl</code> in the agent&rsquo;s folder, one line for every <code>ws</code> write.</li>
-<li><strong>Read history:</strong> <code>runtime/state/memory-access.json</code>, the table of how often and how recently each lesson was read.
-  A nightly fold, a job that reads the session transcripts, updates it.</li>
-<li><strong>Embedding:</strong> a list of numbers that stands for the meaning of a text, made by a language model, so that texts
-  with similar meanings get similar numbers.</li>
-<li><strong>pgvector:</strong> the Postgres extension that stores embeddings and finds the nearest ones to a query.</li>
-<li><strong>Valid time:</strong> the dates during which a fact was true, kept separately from the date it was recorded.</li>
-<li><strong>History table:</strong> the table that keeps every earlier version of every changed row.</li>
-<li><strong>Finding:</strong> an item on the nightly findings list, which a nightly repair session fixes when the fix is mechanical and
-  otherwise leaves for a person.</li>
+<li><strong>Reconcile:</strong> the function that finds a memory file changed outside <code>ws</code>, records the change and restores the file
+  from the database.</li>
+<li><strong>Holding queue:</strong> a local list of writes made while the database was down, loaded when it returns.</li>
+<li><strong>Write log:</strong> <code>runtime/state/memory-writes.jsonl</code> in the agent&rsquo;s folder, a line per <code>ws</code> write.</li>
+<li><strong>Read history:</strong> <code>runtime/state/memory-access.json</code>, how often and how recently each lesson was read, updated by
+  a nightly fold of the session transcripts.</li>
+<li><strong>Embedding:</strong> a list of numbers a language model makes from a text, so that texts with similar meanings get
+  similar numbers. <strong>pgvector</strong> is the Postgres extension that stores embeddings and finds the nearest ones.</li>
+<li><strong>Valid time:</strong> the dates a fact was true, kept apart from the date it was recorded.</li>
+<li><strong>Finding:</strong> an item on the nightly findings list. A nightly repair session fixes the mechanical ones and leaves the
+  rest for a person.</li>
 </ul>
 <h2>What the new memory system adds</h2>
 <p>The new system answers what a memory means, what it said before, when a fact held, and how memories connect. Some of
-these need the database. Others come from the redesign of the files and <code>ws</code>, and work in files mode too.</p>
+this needs the database; the rest comes from the redesigned files and <code>ws</code>, and works in files mode too.</p>
 <h3>Search by meaning</h3>
-<p>An agent finds a lesson whose words differ from the task&rsquo;s words. Today&rsquo;s search ranks lessons by shared words, and
-each lesson&rsquo;s <code>aka:</code> list of everyday words widens the match. A task phrased in other words still misses the lesson.</p>
-<ul>
-<li><strong>Example:</strong> a task says &ldquo;the sticker sheet prints off-center&rdquo;. The lesson that answers it says the &ldquo;OL5400 label
-  stock drifts&rdquo;. The two share almost no distinctive word, but their meanings are close.</li>
-<li><strong>How:</strong> a local model embeds each lesson&rsquo;s summary, <code>aka:</code> list and body, and pgvector finds the lessons nearest
-  to the task. Those results merge with today&rsquo;s word ranking and with the lessons the best results link to (see
-  &ldquo;Search&rdquo;). This needs the database.</li>
-</ul>
+<p>An agent finds a lesson whose words differ from the task&rsquo;s. Today&rsquo;s search ranks by shared words, widened by each
+lesson&rsquo;s <code>aka:</code> list of everyday words, so a task phrased otherwise misses the lesson. A task that says &ldquo;the sticker
+sheet prints off-center&rdquo; shares almost no distinctive word with the lesson about &ldquo;OL5400 label stock drifts&rdquo;, though
+the meanings are close.</p>
+<p>A local model embeds each lesson&rsquo;s summary, <code>aka:</code> list and body, and pgvector finds the lessons nearest the task.
+These merge with the word ranking and with the lessons the best results link to (see &ldquo;Search&rdquo;). Needs the database.</p>
 <h3>A history of every change</h3>
-<p>An agent asks what a lesson said on a past date, or what changed in memory since then. Files show only their present
-text, and git history answers only for someone who knows which file to look in.</p>
-<ul>
-<li><strong>Example:</strong> &ldquo;What did the client-invoicing lesson say on 1 November, and what has changed in it since?&rdquo;</li>
-<li><strong>How:</strong> a database trigger copies every changed row into the history table. For dates before the database was
-  loaded, the answer comes from the file&rsquo;s git history. This needs the database.</li>
-</ul>
+<p>An agent asks what a lesson said on a past date, or what changed since: &ldquo;What did the client-invoicing lesson say on
+1 November, and what has changed in it since?&rdquo; Files show only their present text, and git answers only for someone
+who knows which file to look in. A database trigger copies every changed row into a history table; for dates before
+the first load, the answer comes from git. Needs the database.</p>
 <h3>Dated facts</h3>
-<p>An agent asks what was true on a given date. A structured fact, such as a contract&rsquo;s mileage rate, is stored with
-the dates it held. A new value closes the old one, so memory never holds two current answers.</p>
-<ul>
-<li><strong>Example:</strong> &ldquo;What mileage rate did the Acme contract carry in July?&rdquo; returns the value valid in July and its
-  source, even after a later contract changed it.</li>
-<li><strong>How:</strong> a <code>facts:</code> list in the lesson&rsquo;s file keeps every version with its dates, in both modes. The database adds
-  a table that refuses two versions of one fact whose dates overlap, and answers date questions across all memory at
-  once (see &ldquo;Time&rdquo;).</li>
-</ul>
+<p>An agent asks what was true on a date: &ldquo;What mileage rate did the Acme contract carry in July?&rdquo; returns the July
+value and its source, even after a later contract changed it. A structured fact is stored with the dates it held, and
+a new value closes the old one, so memory never holds two current answers. The lesson&rsquo;s <code>facts:</code> list keeps every
+version in both modes. The database adds a constraint that refuses overlapping versions and answers date questions
+across all memory at once (see &ldquo;Time&rdquo;).</p>
 <h3>Central context over time</h3>
-<p>An agent knows that a rule said one thing, changed on a given date, and why. Git holds every version of the rules,
-but nothing links a change to the session and the lesson that caused it.</p>
-<ul>
-<li><strong>Example:</strong> &ldquo;What did the push rule say on 1 November, when did it change, and which session changed it?&rdquo;</li>
-<li><strong>How:</strong> a read-only copy of central context&rsquo;s git history in the database, kept per section and linked to the
-  session that made each change (see &ldquo;Central context over time&rdquo;). This needs the database.</li>
-</ul>
+<p>An agent knows that a rule said one thing, changed on a date, and why: &ldquo;What did the push rule say on 1 November,
+when did it change, and which session changed it?&rdquo; Git holds every version but links no change to the session and
+lesson that caused it. The database keeps a read-only copy of that history, per section, linked to the session that
+made each change (see &ldquo;Central context over time&rdquo;). Needs the database.</p>
 <h3>Typed links</h3>
-<p>An agent follows how memories connect, several steps out. Today a lesson links to another only with an untyped
-<code>[[name]]</code> in its body.</p>
-<ul>
-<li><strong>Example:</strong> &ldquo;What replaced this lesson, and which sessions was its replacement built from?&rdquo; follows a
-  <code>supersedes</code> link and then <code>consolidated_from</code> links.</li>
-<li><strong>Link types:</strong> <code>supersedes</code> (a lesson replaced by another), <code>becomes</code> (a lesson that became a tool&rsquo;s behaviour or
-  a rule), <code>consolidated_from</code> (a lesson built from recent events), <code>same_as</code> (two memories about the same person or
-  company), and untyped for today&rsquo;s <code>[[links]]</code>. <code>about</code> and <code>evidenced_by</code> link memories to ontology terms when
-  ontologies arrive.</li>
-<li><strong>Targets:</strong> a link points at a memory by its file name, at a session block of a day file by date and session, and
-  later at an ontology term.</li>
-<li><strong>Where each is written:</strong> <code>same_as</code> and <code>consolidated_from</code> go in the lesson&rsquo;s <code>links:</code> list. <code>supersedes</code> and
-  <code>becomes</code> come from the <code>superseded_by:</code> and <code>promoted_to:</code> fields. Untyped links come from the body&rsquo;s <code>[[links]]</code>.
-  All of them are in the files, in both modes.</li>
-<li><strong>How:</strong> the database holds every link in one table and follows them several steps in one query.</li>
-</ul>
+<p>An agent follows how memories connect, several steps out. &ldquo;What replaced this lesson, and which sessions was its
+replacement built from?&rdquo; follows a <code>supersedes</code> link, then <code>consolidated_from</code> links. Today a lesson can only link to
+another with an untyped <code>[[name]]</code> in its body.</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Link type</th>
+<th>Means</th>
+<th>Written in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>supersedes</code></td>
+<td>Replaced by another</td>
+<td><code>superseded_by:</code></td>
+</tr>
+<tr>
+<td><code>becomes</code></td>
+<td>Became a tool or rule</td>
+<td><code>promoted_to:</code></td>
+</tr>
+<tr>
+<td><code>consolidated_from</code></td>
+<td>Built from recent events</td>
+<td><code>links:</code></td>
+</tr>
+<tr>
+<td><code>same_as</code></td>
+<td>Same person or company</td>
+<td><code>links:</code></td>
+</tr>
+<tr>
+<td>Untyped</td>
+<td>Today&rsquo;s <code>[[links]]</code></td>
+<td>Body</td>
+</tr>
+</tbody>
+</table></div>
+<p>A link points at a memory by file name, or at a day file&rsquo;s session block by date and session. <code>about</code> and
+<code>evidenced_by</code> will link memories to ontology terms once ontologies exist. All links live in the files in both modes;
+the database holds them in one table and follows them several steps in one query.</p>
 <h3>One identity per person or company</h3>
-<p>An agent recognises that several names mean one person or company. &ldquo;Sam&rdquo;, &ldquo;Sam Rivera&rdquo; and &ldquo;SR&rdquo; resolve to one
-identity, so a question about one name reaches memories filed under the others.</p>
-<ul>
-<li><strong>How:</strong> <code>same_as</code> links between the memories about one person or company, and a list of their names. The dream
-  wake proposes links where names and meanings nearly match. The links work in both modes, and the database follows
-  them in one query. Where the list of names lives is settled when this part is built.</li>
-</ul>
+<p>&ldquo;Sam&rdquo;, &ldquo;Sam Rivera&rdquo; and &ldquo;SR&rdquo; resolve to one identity, so a question about one name reaches memories filed under the
+others. The memories about one person or company carry <code>same_as</code> links and a list of their names, and the dream wake
+proposes links where names and meanings nearly match. The links work in both modes; the database follows them in one
+query. Where the list of names lives is settled when this part is built.</p>
 <h3>Replaced lessons recorded once</h3>
-<p>An agent never receives a replaced lesson as current. Today a replacement is written three different ways.</p>
-<ul>
-<li><strong>How:</strong> one encoding in the file (<code>status: superseded</code>, <code>superseded_by:</code>), in both modes. In the database it loads
-  as a <code>supersedes</code> link. A lesson that became a tool&rsquo;s behaviour carries <code>promoted_to:</code>, which loads as a <code>becomes</code>
-  link.</li>
-</ul>
+<p>An agent never receives a replaced lesson as current. A replacement, written three ways today, gets one encoding in
+both modes (<code>status: superseded</code>, <code>superseded_by:</code>), which the database loads as a <code>supersedes</code> link. A lesson that
+became a tool&rsquo;s behaviour carries <code>promoted_to:</code>, loaded as a <code>becomes</code> link.</p>
 <h3>Sessions as sources</h3>
-<p>An agent sees which session a memory came from and what else that session learned.</p>
-<ul>
-<li><strong>How:</strong> each write-log line names its session when it runs inside one. Jobs started by cron have none, so a lesson
-  the dream wake builds carries <code>consolidated_from</code> links to the session blocks it drew on. The database joins these
-  into one query.</li>
-</ul>
+<p>An agent sees which session a memory came from and what else that session learned. Each write-log line names its
+session when it runs inside one. Cron jobs have none, so a lesson the dream wake builds carries <code>consolidated_from</code>
+links to the session blocks it drew on. The database joins these in one query.</p>
 <h3>Cluster summaries</h3>
-<p>An agent reads one summary for a group of related lessons instead of opening each one.</p>
-<ul>
-<li><strong>How:</strong> the dream wake groups lessons that keep touching the same subject and writes a summary for each group,
-  linked to its members. The summary&rsquo;s record form is settled when this part is built.</li>
-</ul>
+<p>The dream wake groups lessons that keep touching one subject and writes a summary for each group, linked to its
+members, so an agent can read one summary instead of each lesson. The summary&rsquo;s record form is settled when this part
+is built.</p>
 <h3>Questions across all memory</h3>
-<p>An agent asks one question over the agent&rsquo;s own memories and every project&rsquo;s memories at once. Every row carries its
-scope (the agent, or one project), so a database query can span every scope or keep to one. This needs the
-database. Search keeps today&rsquo;s
-default scope: the agent&rsquo;s lessons plus the project folders it is given.</p>
+<p>Every row carries its scope (the agent, or one project), so one database query can span the agent&rsquo;s memories and
+every project&rsquo;s, or keep to one. Needs the database. Search keeps today&rsquo;s default scope: the agent&rsquo;s lessons plus the
+project folders it is given.</p>
 <h3>Write integrity</h3>
-<p>No write is lost, and every write can be traced. In every mode, <code>ws</code> checks each write and logs it, except on a
-teammate&rsquo;s machine, which has no agent folder for the log. In database mode
-each write also runs inside a transaction, leaves a history row, and waits in a queue if the database is down. A
-nightly lost-write check matches the write log against the history (see &ldquo;Keeping files and database in step&rdquo;).</p>
+<p>No write is lost, and every write can be traced. <code>ws</code> checks and logs each write in every mode; a teammate&rsquo;s machine,
+with no agent folder, skips the log. In database mode each write also runs in a transaction, leaves a history row,
+and waits in a queue if the database is down. A nightly lost-write check matches the log against the history (see
+&ldquo;Keeping files and database in step&rdquo;).</p>
 <h3>Graphiti&rsquo;s capabilities, rebuilt in Postgres</h3>
-<p>Graphiti is an open-source memory system for AI agents. Its capabilities are built here in Postgres beside the
+<p>Graphiti is an open-source memory system for AI agents. Its capabilities are built here in Postgres, beside the
 existing files.</p>
 <div class="table-scroll narrow"><table>
 <thead>
@@ -369,42 +361,36 @@ existing files.</p>
 <tr>
 <td>Memory from conversations</td>
 <td>Transcript proposals</td>
-<td>Not in this design</td>
+<td>Planned next</td>
 </tr>
 </tbody>
 </table></div>
-<p>Building memory straight from session transcripts is planned as the next piece of work after this design.</p>
 <h2>The parts at a glance</h2>
-<p>Agents and skills write memory only through <code>ws</code>. In database mode <code>ws</code> writes Postgres first and then the memory
-file. Every reader reads the files. Search also asks Postgres for what files cannot answer.</p>
+<p>Agents and skills write memory only through <code>ws</code>. In database mode <code>ws</code> writes Postgres, then the memory file. Every
+reader reads the files, and search also asks Postgres for what files cannot answer.</p>
 <figure class="dia" data-name="Memory-database-parts" data-title="Memory database parts"><figcaption><span class="nm">Memory database parts</span></figcaption><div class="canvas"><svg style="max-width:625px" id="mMemorydatabaseparts" xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 625.0625 461.4112548828125" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mMemorydatabaseparts{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}#mMemorydatabaseparts .error-icon{fill:#552222;}#mMemorydatabaseparts .error-text{fill:#552222;stroke:#552222;}#mMemorydatabaseparts .edge-thickness-normal{stroke-width:2px;}#mMemorydatabaseparts .edge-thickness-thick{stroke-width:3.5px;}#mMemorydatabaseparts .edge-pattern-solid{stroke-dasharray:0;}#mMemorydatabaseparts .edge-pattern-dashed{stroke-dasharray:3;}#mMemorydatabaseparts .edge-pattern-dotted{stroke-dasharray:2;}#mMemorydatabaseparts .marker{fill:#333333;stroke:#333333;}#mMemorydatabaseparts .marker.cross{stroke:#333333;}#mMemorydatabaseparts svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mMemorydatabaseparts .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mMemorydatabaseparts .cluster-label text{fill:#333;}#mMemorydatabaseparts .cluster-label span,#mMemorydatabaseparts p{color:#333;}#mMemorydatabaseparts .label text,#mMemorydatabaseparts span,#mMemorydatabaseparts p{fill:#333;color:#333;}#mMemorydatabaseparts .node rect,#mMemorydatabaseparts .node circle,#mMemorydatabaseparts .node ellipse,#mMemorydatabaseparts .node polygon,#mMemorydatabaseparts .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mMemorydatabaseparts .flowchart-label text{text-anchor:middle;}#mMemorydatabaseparts .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mMemorydatabaseparts .node .label{text-align:center;}#mMemorydatabaseparts .node.clickable{cursor:pointer;}#mMemorydatabaseparts .arrowheadPath{fill:#333333;}#mMemorydatabaseparts .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mMemorydatabaseparts .flowchart-link{stroke:#333333;fill:none;}#mMemorydatabaseparts .edgeLabel{background-color:#e8e8e8;text-align:center;}#mMemorydatabaseparts .edgeLabel rect{opacity:0.5;background-color:#e8e8e8;fill:#e8e8e8;}#mMemorydatabaseparts .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mMemorydatabaseparts .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mMemorydatabaseparts .cluster text{fill:#333;}#mMemorydatabaseparts .cluster span,#mMemorydatabaseparts p{color:#333;}#mMemorydatabaseparts div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mMemorydatabaseparts .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mMemorydatabaseparts :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mMemorydatabaseparts_flowchart-pointEnd" class="marker flowchart" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mMemorydatabaseparts_flowchart-pointStart" class="marker flowchart" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mMemorydatabaseparts_flowchart-circleEnd" class="marker flowchart" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mMemorydatabaseparts_flowchart-circleStart" class="marker flowchart" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mMemorydatabaseparts_flowchart-crossEnd" class="marker cross flowchart" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mMemorydatabaseparts_flowchart-crossStart" class="marker cross flowchart" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M420.023,51L420.023,53.667C420.023,56.333,420.023,61.667,420.023,66.117C420.023,70.567,420.023,74.133,420.023,75.917L420.023,77.7" id="L-A-W-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-A LE-W" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M420.023,116L420.023,118.667C420.023,121.333,420.023,126.667,420.023,131.117C420.023,135.567,420.023,139.133,420.023,140.917L420.023,142.7" id="L-W-P-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-W LE-P" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M402.742,101.799L364.909,106.833C327.076,111.866,251.409,121.933,213.576,131.154C175.742,140.375,175.742,148.75,175.742,152.937L175.742,157.125" id="L-W-F-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-W LE-F" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M437.305,105.117L451.09,109.597C464.875,114.078,492.445,123.039,506.23,131.707C520.016,140.375,520.016,148.75,520.016,152.937L520.016,157.125" id="L-W-L-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-W LE-L" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M141.915,195.425L131.519,200.496C121.123,205.566,100.331,215.708,89.935,222.562C79.539,229.416,79.539,232.983,79.539,234.766L79.539,236.55" id="L-F-R-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-F LE-R" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M176.456,195.425L176.676,200.496C176.895,205.566,177.334,215.708,186.274,227.411C195.214,239.114,212.654,252.377,221.374,259.009L230.094,265.641" id="L-F-S-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-F LE-S" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M380.953,190.829L361.796,196.665C342.638,202.502,304.323,214.176,284.107,226.308C263.892,238.441,261.776,251.032,260.717,257.327L259.659,263.623" id="L-P-S-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-P LE-S" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M228.586,192.998L249.145,198.474C269.703,203.949,310.82,214.899,331.379,230.291C351.938,245.683,351.938,265.516,351.938,285.35C351.938,305.183,351.938,325.016,351.938,341.013C351.938,357.01,351.938,369.17,351.938,375.25L351.938,381.33" id="L-F-G-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-F LE-G" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M420.023,209.85L420.023,212.516C420.023,215.183,420.023,220.516,420.023,227.966C420.023,235.416,420.023,244.983,420.023,249.766L420.023,254.55" id="L-P-N-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-P LE-N" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M420.023,310.85L420.023,316.516C420.023,322.183,420.023,333.516,412.301,345.793C404.579,358.07,389.135,371.29,381.413,377.9L373.69,384.51" id="L-N-G-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-N LE-G" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M459.094,193.13L474.092,198.583C489.091,204.037,519.089,214.943,534.087,226.68C549.086,238.416,549.086,250.983,549.086,257.266L549.086,263.55" id="L-P-K-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-P LE-K" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path><path d="M549.086,301.85L549.086,309.016C549.086,316.183,549.086,330.516,549.086,339.466C549.086,348.416,549.086,351.983,549.086,353.766L549.086,355.55" id="L-K-B-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-K LE-B" style="fill:none;" marker-end="url(#mMemorydatabaseparts_flowchart-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default default flowchart-label" id="flowchart-A-0" data-node="true" data-id="A" transform="translate(420.0234375, 25.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-79.984375" y="-25.5" width="159.96875" height="51"></rect><g class="label" style="" transform="translate(-72.484375, -18)"><rect></rect><foreignObject width="144.96875" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Agents, skills,<br/>debrief, dream wake</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-W-1" data-node="true" data-id="W" transform="translate(420.0234375, 99.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-17.28125" y="-16.5" width="34.5625" height="33"></rect><g class="label" style="" transform="translate(-9.78125, -9)"><rect></rect><foreignObject width="19.5625" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">ws</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-P-3" label-offset-y="9.616567956311053" data-node="true" data-id="P" transform="translate(420.0234375, 178.92485237121582)"><path style="" d="M 0,9.616567956311053 a 39.0703125,9.616567956311053 0,0,0 78.140625 0 a 39.0703125,9.616567956311053 0,0,0 -78.140625 0 l 0,42.61656795631105 a 39.0703125,9.616567956311053 0,0,0 78.140625 0 l 0,-42.61656795631105" transform="translate(-39.0703125,-30.92485193446658)"></path><g class="label" style="" transform="translate(-31.5703125, -9)"><rect></rect><foreignObject width="63.140625" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Postgres</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-F-5" data-node="true" data-id="F" transform="translate(175.7421875, 178.92485237121582)"><rect class="basic label-container" style="" rx="0" ry="0" x="-52.84375" y="-16.5" width="105.6875" height="33"></rect><g class="label" style="" transform="translate(-45.34375, -9)"><rect></rect><foreignObject width="90.6875" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Memory files</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-L-7" data-node="true" data-id="L" transform="translate(520.015625, 178.92485237121582)"><rect class="basic label-container" style="" rx="0" ry="0" x="-38.921875" y="-16.5" width="77.84375" height="33"></rect><g class="label" style="" transform="translate(-31.421875, -9)"><rect></rect><foreignObject width="62.84375" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Write log</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-R-9" data-node="true" data-id="R" transform="translate(79.5390625, 285.34970474243164)"><rect class="basic label-container" style="" rx="0" ry="0" x="-79.5390625" y="-43.5" width="159.078125" height="87"></rect><g class="label" style="" transform="translate(-72.0390625, -36)"><rect></rect><foreignObject width="144.078125" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Readers: index,<br/>current-state,<br/>key lessons,<br/>dream wake, agents</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-S-11" data-node="true" data-id="S" transform="translate(256.0078125, 285.34970474243164)"><rect class="basic label-container" style="" rx="0" ry="0" x="-74.9296875" y="-16.5" width="149.859375" height="33"></rect><g class="label" style="" transform="translate(-67.4296875, -9)"><rect></rect><foreignObject width="134.859375" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">search_memory.py</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-G-15" data-node="true" data-id="G" transform="translate(351.9375, 403.1304740905762)"><rect class="basic label-container" style="" rx="0" ry="0" x="-17.7265625" y="-16.5" width="35.453125" height="33"></rect><g class="label" style="" transform="translate(-10.2265625, -9)"><rect></rect><foreignObject width="20.453125" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Git</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-N-17" data-node="true" data-id="N" transform="translate(420.0234375, 285.34970474243164)"><rect class="basic label-container" style="" rx="0" ry="0" x="-47.0859375" y="-25.5" width="94.171875" height="51"></rect><g class="label" style="" transform="translate(-39.5859375, -18)"><rect></rect><foreignObject width="79.171875" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Nightly<br/>table dump</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-K-21" data-node="true" data-id="K" transform="translate(549.0859375, 285.34970474243164)"><rect class="basic label-container" style="" rx="0" ry="0" x="-59.9765625" y="-16.5" width="119.953125" height="33"></rect><g class="label" style="" transform="translate(-52.4765625, -9)"><rect></rect><foreignObject width="104.953125" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Nightly backup</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-B-23" label-offset-y="11.189752796575059" data-node="true" data-id="B" transform="translate(549.0859375, 403.1304740905762)"><path style="" d="M 0,11.189752796575059 a 50.640625,11.189752796575059 0,0,0 101.28125 0 a 50.640625,11.189752796575059 0,0,0 -101.28125 0 l 0,62.18975279657506 a 50.640625,11.189752796575059 0,0,0 101.28125 0 l 0,-62.18975279657506" transform="translate(-50.640625,-42.28462919486259)"></path><g class="label" style="" transform="translate(-43.140625, -18)"><rect></rect><foreignObject width="86.28125" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Local folder,<br/>not in git</span></div></foreignObject></g></g></g></g></g></svg></div></figure>
 <ul>
-<li><strong>Agents, skills, the debrief and the dream wake</strong> decide what to remember. They call <code>ws</code>. After the cutover the
-  write guard refuses their direct edits to memory files.</li>
-<li><strong><code>ws</code></strong> (<code>team-lib/executions/ws.py</code>) checks each write against its kind&rsquo;s rules, writes the row and the file
-  under one lock, and adds a line to the write log.</li>
-<li><strong>Postgres</strong> holds one table per record kind, plus the links, dated facts, history, read-history copy, embeddings
-  and central-context history tables (see &ldquo;What is stored, and where&rdquo;).</li>
-<li><strong>The memory files</strong> stay in today&rsquo;s folders with today&rsquo;s names: the agent&rsquo;s in <code>agents/&lt;name&gt;/memory/</code>, a
-  project&rsquo;s in its own <code>memory/</code>.</li>
-<li><strong>Readers</strong> read the files: the memory index (<code>MEMORY.md</code>), current-state, each domain&rsquo;s key-lesson file (the top
-  lessons for one subject, imported by projects that declare it), the dream wake, and agents opening a lesson with the
-  Read tool.</li>
-<li><strong><code>search_memory.py</code></strong> (<code>team-lib/skills/brief-subagent/search_memory.py</code>) is the one memory search. In database
-  mode it reads rows from Postgres and adds search by meaning and links.</li>
+<li><strong>Agents, skills, the debrief and the dream wake</strong> decide what to remember and call <code>ws</code>.</li>
+<li><strong><code>ws</code></strong> checks each write, writes the row and the file under one lock, and logs it.</li>
+<li><strong>Postgres</strong> holds a table per record kind, plus links, dated facts, history, a read-history copy, embeddings and
+  central-context history.</li>
+<li><strong>The memory files</strong> keep today&rsquo;s folders and names: <code>agents/&lt;name&gt;/memory/</code> for the agent, <code>memory/</code> in each
+  project.</li>
+<li><strong>Readers</strong> are the memory index (<code>MEMORY.md</code>), current-state, each domain&rsquo;s key-lesson file (the top lessons for
+  one subject, imported by projects that declare it), the dream wake, and agents opening a lesson.</li>
+<li><strong><code>search_memory.py</code></strong> (<code>team-lib/skills/brief-subagent/search_memory.py</code>) is the one memory search.</li>
 <li><strong>Nightly jobs</strong> back up the database to a local folder, dump the history, links and facts tables as sorted text to
-  a private git repo, and check that no write was lost. Once a week a restore drill proves the backup works.</li>
-<li><strong>Git</strong> keeps the memory files and the table dumps, so every change can be read as a diff. The debrief commits the
-  memory its session wrote, and the nightly jobs commit their own outputs.</li>
+  a private git repo, and check that no write was lost. A weekly restore drill proves the backup works.</li>
+<li><strong>Git</strong> keeps the memory files and the table dumps. The debrief commits the memory its session wrote; the nightly
+  jobs commit their own outputs.</li>
 </ul>
 <h2><code>ws</code>, the workspace command</h2>
-<p><code>ws</code> is the AI workspace&rsquo;s general command-line tool, and its subcommands name what they act on: <code>ws memory update</code>
+<p><code>ws</code> is the AI workspace&rsquo;s general command-line tool. Its subcommands name what they act on: <code>ws memory update</code>
 changes a lesson, <code>ws mode</code> switches modes. Memory is its first job.</p>
 <h3>Why <code>ws</code> exists</h3>
-<p><code>ws</code> exists so that memory has one writer. When eleven programs edited lesson files in place, each with its own
-idea of the file&rsquo;s format, fields were lost and files broke. One writer means every write is checked the same way,
-logged the same way and behaves the same in every mode. The database then sits behind <code>ws</code> without any other program
-noticing the change.</p>
+<p>Memory has one writer so that every write is checked, logged and handled the same way in every mode. When eleven
+programs edited lesson files in place, each with its own idea of the format, fields were lost and files broke. With
+one writer, the database sits behind <code>ws</code> and no other program notices.</p>
 <h3>What <code>ws</code> does</h3>
 <div class="table-scroll narrow"><table>
 <thead>
@@ -552,29 +538,26 @@ noticing the change.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Today <code>ws</code> has the five <code>ws memory</code> operations and <code>ws validate</code>, which checks lessons only. The other operations come
-with this design, and every write operation runs in both modes. Programs can also call the <code>memory_edit</code> library
-function, which combines several changes to one lesson in a single write.</p>
+<p>The five <code>ws memory</code> operations and <code>ws validate</code>, which checks lessons only, exist today. The rest come with this
+design, and every write operation runs in both modes. Programs can also call the <code>memory_edit</code> library function to
+make several changes to one lesson in one write.</p>
 <h3>How <code>ws</code> writes</h3>
-<p>Every write follows the same steps.</p>
 <ol>
 <li><strong>Lock.</strong> <code>ws</code> takes the memory folder&rsquo;s <code>.access-lock</code>, which the ranking and lesson promotion also take.</li>
-<li><strong>Re-read.</strong> It reads the current file inside the lock, so a write made a moment earlier is never undone.</li>
-<li><strong>Reconcile.</strong> In database mode, it first checks that the file still matches its last export. A file changed
-   outside <code>ws</code> is captured before it is touched (see &ldquo;Keeping files and database in step&rdquo;).</li>
-<li><strong>Change only what was named.</strong> A field update changes the named fields and keeps every other field and the body
-   byte for byte. Two writers changing different fields of one lesson never undo each other.</li>
-<li><strong>Validate.</strong> <code>memory_validate.py</code> checks the result against its kind&rsquo;s rules and refuses a problem the write
-   adds.</li>
-<li><strong>Write.</strong> In database mode, the row is written inside a transaction, then the file. In files mode, the file is
-   the record. The file is replaced in one step, so no reader sees half a file.</li>
-<li><strong>Log.</strong> One line goes to the write log: the time, the session, the file, the operation and the fields. Each line
-   also names the mode it was written in. On a teammate&rsquo;s machine, which has no agent folder, the log is skipped.</li>
+<li><strong>Re-read</strong> the file inside the lock, so a write made a moment earlier is never undone.</li>
+<li><strong>Reconcile.</strong> In database mode, check that the file still matches its last export, and capture any change made
+   outside <code>ws</code> before touching it.</li>
+<li><strong>Change only what was named.</strong> Every other field and the body stay byte for byte, so two writers changing
+   different fields of one lesson never undo each other.</li>
+<li><strong>Validate.</strong> <code>memory_validate.py</code> checks the result against its kind&rsquo;s rules and refuses a problem the write adds.</li>
+<li><strong>Write.</strong> In database mode the row is written in a transaction, then the file; in files mode the file is the
+   record. The file is replaced in one step, so no reader sees half a file.</li>
+<li><strong>Log</strong> a line with the time, session, file, operation, fields and mode.</li>
 </ol>
-<p><code>ws status</code> runs at the start of every <code>ws</code> command and in the nightly audit of the workspace. A problem it finds becomes a finding
-that the always-on assistant pane, a terminal kept open on the user&rsquo;s desktop, shows.</p>
+<p><code>ws status</code> runs at the start of every <code>ws</code> command and in the nightly workspace audit. A problem it finds becomes a
+finding, shown in the always-on assistant pane, a terminal kept open on the user&rsquo;s desktop.</p>
 <h2>What is stored, and where</h2>
-<p>Five record kinds are memory. Each has a file form and a table in the database.</p>
+<p>Each of the five record kinds has a file form and a table.</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
@@ -613,19 +596,16 @@ that the always-on assistant pane, a terminal kept open on the user&rsquo;s desk
 </table></div>
 <ul>
 <li><strong>Keys.</strong> Every record row is keyed by its scope (the agent, or one project) and its file name.</li>
-<li><strong>Lessons</strong> are stored as fields plus a body. Each frontmatter field is a column, the body is text, and rare
-  fields share one extra-fields column. Because the file is built from its fields, exporting a lesson gives back its
-  file exactly.</li>
-<li><strong>Day files, the session log, journal entries and state sections</strong> are stored as their exact text. Their parts are
-  derived rows, so they can be queried one by one: a day file&rsquo;s session blocks and the log&rsquo;s lines are keyed by date,
-  kind and session.</li>
-<li><strong>Archives belong to their record kind:</strong> <code>short-term/_archive/</code>, <code>session-log-archive.md</code>,
-  <code>dream-journal/_archive/</code> and <code>current-state-archive.md</code> are only appended to, through <code>ws</code> archive operations.</li>
-<li><strong>current-state sections</strong> (Blockers, Recent Decisions, Notes) each get a file in <code>memory/state/</code>, created with
-  this design and changed one entry at a time.</li>
-<li><strong>Links and dated facts</strong> live inside lessons in the files, as a <code>links:</code> list and a <code>facts:</code> list. Each also has
-  its own table.</li>
-<li><strong>Reconcile covers all five kinds,</strong> and nothing else.</li>
+<li><strong>Lessons</strong> store each frontmatter field as a column and the body as text; rare fields share one extra-fields
+  column. Since the file is built from its fields, exporting a lesson gives back its file exactly.</li>
+<li><strong>Exact-text kinds</strong> have derived rows, so their parts can be queried one by one: day-file session blocks and log
+  lines are keyed by date, kind and session.</li>
+<li><strong>Archives</strong> (<code>short-term/_archive/</code>, <code>session-log-archive.md</code>, <code>dream-journal/_archive/</code>,
+  <code>current-state-archive.md</code>) belong to their kind and are only appended to, through <code>ws</code> archive operations.</li>
+<li><strong>current-state sections</strong> (Blockers, Recent Decisions, Notes) each get a file in <code>memory/state/</code>, changed one entry
+  at a time.</li>
+<li><strong>Links and dated facts</strong> live in lessons as <code>links:</code> and <code>facts:</code> lists, and each has its own table.</li>
+<li><strong>Reconcile covers these five kinds</strong> and nothing else.</li>
 </ul>
 <h3>Tables beside the records</h3>
 <div class="table-scroll narrow"><table>
@@ -669,147 +649,127 @@ that the always-on assistant pane, a terminal kept open on the user&rsquo;s desk
 </tr>
 </tbody>
 </table></div>
-<p>The tables are written by hand, because they use Postgres features (pgvector, and a constraint that refuses
-overlapping dates) that LinkML cannot generate. A test checks them against the memory schema.</p>
+<p>The tables are written by hand, because LinkML cannot generate pgvector columns or a constraint that refuses
+overlapping dates. A test checks them against the memory schema.</p>
 <h3>Generated files in memory folders</h3>
-<p>A memory folder also holds files built from memories, which are not memories themselves: the memory index
-(<code>MEMORY.md</code> and <code>MEMORY-archive.md</code>), <code>current-state.md</code>, the domain key-lesson files in <code>indexes/</code>, <code>seeded.yaml</code>
-(written by the tool that sets up long automated jobs) and backups. Generators rebuild them, so they have no rows, <code>ws</code> never writes
-them and reconcile leaves them alone.</p>
+<p>A memory folder also holds files built from memories: the memory index (<code>MEMORY.md</code>, <code>MEMORY-archive.md</code>),
+<code>current-state.md</code>, the key-lesson files in <code>indexes/</code>, <code>seeded.yaml</code> (written by the tool that sets up long
+automated jobs) and backups. They have no rows, <code>ws</code> never writes them, and reconcile leaves them alone.</p>
 <h3>Central context stays in git</h3>
-<p>Rules, identity, skills and context files are definitions, reviewed in git with their own writers. Nothing that
-writes memory can write them. The database keeps only a read-only copy of their history, for questions about time.</p>
+<p>Rules, identity, skills and context files are definitions, reviewed in git and written by their own tools, never by
+anything that writes memory. The database keeps only a read-only copy of their history.</p>
 <h2>Templates</h2>
-<p>Lessons, day files and current-state sections each follow a template. A template fixes the frontmatter fields, their
-order, their formats, which are required, and the body sections. The session log and the dream journal keep today&rsquo;s
-forms.</p>
-<h3>The memory templates</h3>
+<p>Lessons, day files and current-state sections each follow a template. The session log and the dream journal keep
+today&rsquo;s forms.</p>
 <ul>
-<li><strong>Lessons</strong> have one template per type: feedback, project, reference, user and process. They share their fields
-  and differ in their required fields and body sections. <code>ws</code> writes every lesson file from its fields in template
-  order, so a file and its row cannot disagree.</li>
-<li><strong>Day files</strong> have a header and one block per session under a <code>## HH:MM — &lt;session&gt;</code> heading. <code>ws short-term add</code>
+<li><strong>Lessons</strong> have a template per type (feedback, project, reference, user, process), sharing fields and differing in
+  required fields and body sections. <code>ws</code> writes every lesson file from its fields in template order, so file and row
+  cannot disagree.</li>
+<li><strong>Day files</strong> have a header and a block per session under a <code>## HH:MM — &lt;session&gt;</code> heading. <code>ws short-term add</code>
   creates a missing day file from its template.</li>
-<li><strong>current-state sections</strong> hold one entry per line, in the order, caps and pins the renderer applies.</li>
-<li><strong>Exact-text kinds are stored as written.</strong> <code>ws</code> checks a day file, section file, log line or journal entry against
-  its form and stores the text it was given.</li>
+<li><strong>current-state sections</strong> hold an entry per line, in the order, caps and pins the renderer applies.</li>
+<li><strong>Exact-text kinds</strong> are checked against their form and stored as given.</li>
 </ul>
 <h3>The lesson template</h3>
-<p>A lesson file is its frontmatter fields in the template&rsquo;s fixed order, then its body.</p>
+<p>A lesson file is its frontmatter fields in the template&rsquo;s order, then its body.</p>
 <ul>
-<li><strong>Fields:</strong> lessons carry <code>name</code>, <code>summary</code> (in the form &ldquo;When you <situation>, <do this>, because <reason>&ldquo;),
-  <code>aka</code> (everyday words), <code>functions</code> and <code>domains</code> (the jobs and subjects it serves), <code>type</code>, <code>status</code>,
-  <code>superseded_by</code>, <code>promoted_to</code>, <code>retired_target</code>, <code>importance</code>, <code>pin</code>, <code>created</code>, <code>last_updated</code>, <code>last_touched</code>,
-  <code>maintainer</code>, <code>tags</code>, the workstream fields (<code>resolves_when</code>, <code>resume_via</code>, <code>close_signal</code>, <code>dormant_since</code>), the
-  current-state fields (<code>cs_section</code>, <code>cs_headline</code>), <code>originSessionId</code>, <code>links</code> and <code>facts</code>. The template fixes their
-  order. Fields it does not name follow the known fields in name order. The template review settles the fields left
-  over from older formats (<code>version</code>, <code>description</code>, <code>status_source</code>).</li>
-<li><strong>Formats:</strong> one quoting style. A date-only value stays a date (<code>2026-12-01</code>), and a date with a time takes the
-  form <code>2026-09-15T10:35:00Z</code>. <code>type</code> is the only field allowed under <code>metadata:</code>, because Claude Code&rsquo;s own memory
-  format reads it there. Today most lessons carry <code>type</code> at the top level, some also under <code>metadata:</code>, and the
-  template review sets the one form.</li>
-<li><strong>Body sections:</strong> the template names them, starting with a <code>**Why:**</code> line. <code>ws</code> refuses a write that removes or
-  breaks a section. A lesson written before the template is never failed for a section it never had.</li>
-<li><strong>Comments:</strong> YAML comments in frontmatter move into a named body section, since a file built from fields cannot
-  carry them.</li>
+<li><strong>Fields:</strong> <code>name</code>, <code>summary</code> (&ldquo;When you <situation>, <do this>, because <reason>&ldquo;), <code>aka</code> (everyday words),
+  <code>functions</code> and <code>domains</code> (the jobs and subjects it serves), <code>type</code>, <code>status</code>, <code>superseded_by</code>, <code>promoted_to</code>,
+  <code>retired_target</code>, <code>importance</code>, <code>pin</code>, <code>created</code>, <code>last_updated</code>, <code>last_touched</code>, <code>maintainer</code>, <code>tags</code>, the
+  workstream fields (<code>resolves_when</code>, <code>resume_via</code>, <code>close_signal</code>, <code>dormant_since</code>), the current-state fields
+  (<code>cs_section</code>, <code>cs_headline</code>), <code>originSessionId</code>, <code>links</code> and <code>facts</code>. Unnamed fields follow in name order. The
+  template review settles the fields left from older formats (<code>version</code>, <code>description</code>, <code>status_source</code>).</li>
+<li><strong>Formats:</strong> one quoting style. A date stays a date (<code>2026-12-01</code>); a date with a time takes the form
+  <code>2026-09-15T10:35:00Z</code>. <code>type</code> is the only field allowed under <code>metadata:</code>, where Claude Code&rsquo;s memory format reads
+  it. Most lessons carry <code>type</code> at the top level today, some also under <code>metadata:</code>; the template review sets one form.</li>
+<li><strong>Body sections</strong> are named by the template, starting with a <code>**Why:**</code> line. <code>ws</code> refuses a write that removes or
+  breaks one, but never fails an older lesson for a section it never had.</li>
+<li><strong>Comments</strong> in frontmatter move into a named body section, since a file built from fields cannot carry them.</li>
 </ul>
 <h3>How a template is enforced</h3>
-<p>The memory schema, written in LinkML, defines the record kinds, their fields, their templates and their file forms. A
-build step turns it into a committed rules file that <code>memory_validate.py</code> reads, so <code>ws</code>, the write guard and the
-nightly linter (<code>memory_self_check.py</code>) enforce one definition.</p>
-<ul>
-<li><strong><code>ws</code> renders</strong> every lesson from its fields in template order.</li>
-<li><strong><code>memory_validate.py</code> checks</strong> every write against the template its kind names, so a file of one kind is never
-  held to another kind&rsquo;s rules.</li>
-<li><strong>A nightly pass restores order.</strong> Before the cutover, agents may still edit lessons directly. Each night a pass
-  puts any such lesson back into template form through <code>ws</code>, keeping every value.</li>
-</ul>
-<p>Every other kind of file the workspace writes (briefs, handoffs, context files and more) also gets a template, using
-the same renderer and validator.</p>
+<p>The memory schema, in LinkML, defines the record kinds, fields, templates and file forms. A build step turns it into a
+committed rules file that <code>memory_validate.py</code> reads, so <code>ws</code>, the write guard and the nightly linter
+(<code>memory_self_check.py</code>) enforce one definition. <code>memory_validate.py</code> checks each write against the template its kind
+names, so no file is held to another kind&rsquo;s rules. Before the cutover, a nightly pass puts any directly edited lesson
+back into template form through <code>ws</code>, keeping every value.</p>
+<p>Every other kind of file the workspace writes (briefs, handoffs, context files and more) also gets a template, on the
+same renderer and validator.</p>
 <h2>Writing a memory</h2>
-<p>A write in database mode lands in Postgres first, inside a transaction, and the file is written right after under the
-same lock. If the database is down, the file is still written and the write waits in the holding queue.</p>
+<p>In database mode a write lands in Postgres first, in a transaction, and the file follows under the same lock. If the
+database is down, the file is still written and the write waits in the holding queue.</p>
 <figure class="dia" data-name="One-write-in-database-mode" data-title="One write in database mode"><figcaption><span class="nm">One write in database mode</span></figcaption><div class="canvas"><svg style="max-width:363px" id="mOnewriteindatabasemode" xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 362.7734375 706.796875" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mOnewriteindatabasemode{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}#mOnewriteindatabasemode .error-icon{fill:#552222;}#mOnewriteindatabasemode .error-text{fill:#552222;stroke:#552222;}#mOnewriteindatabasemode .edge-thickness-normal{stroke-width:2px;}#mOnewriteindatabasemode .edge-thickness-thick{stroke-width:3.5px;}#mOnewriteindatabasemode .edge-pattern-solid{stroke-dasharray:0;}#mOnewriteindatabasemode .edge-pattern-dashed{stroke-dasharray:3;}#mOnewriteindatabasemode .edge-pattern-dotted{stroke-dasharray:2;}#mOnewriteindatabasemode .marker{fill:#333333;stroke:#333333;}#mOnewriteindatabasemode .marker.cross{stroke:#333333;}#mOnewriteindatabasemode svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mOnewriteindatabasemode .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mOnewriteindatabasemode .cluster-label text{fill:#333;}#mOnewriteindatabasemode .cluster-label span,#mOnewriteindatabasemode p{color:#333;}#mOnewriteindatabasemode .label text,#mOnewriteindatabasemode span,#mOnewriteindatabasemode p{fill:#333;color:#333;}#mOnewriteindatabasemode .node rect,#mOnewriteindatabasemode .node circle,#mOnewriteindatabasemode .node ellipse,#mOnewriteindatabasemode .node polygon,#mOnewriteindatabasemode .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mOnewriteindatabasemode .flowchart-label text{text-anchor:middle;}#mOnewriteindatabasemode .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mOnewriteindatabasemode .node .label{text-align:center;}#mOnewriteindatabasemode .node.clickable{cursor:pointer;}#mOnewriteindatabasemode .arrowheadPath{fill:#333333;}#mOnewriteindatabasemode .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mOnewriteindatabasemode .flowchart-link{stroke:#333333;fill:none;}#mOnewriteindatabasemode .edgeLabel{background-color:#e8e8e8;text-align:center;}#mOnewriteindatabasemode .edgeLabel rect{opacity:0.5;background-color:#e8e8e8;fill:#e8e8e8;}#mOnewriteindatabasemode .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mOnewriteindatabasemode .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mOnewriteindatabasemode .cluster text{fill:#333;}#mOnewriteindatabasemode .cluster span,#mOnewriteindatabasemode p{color:#333;}#mOnewriteindatabasemode div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mOnewriteindatabasemode .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mOnewriteindatabasemode :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mOnewriteindatabasemode_flowchart-pointEnd" class="marker flowchart" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mOnewriteindatabasemode_flowchart-pointStart" class="marker flowchart" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mOnewriteindatabasemode_flowchart-circleEnd" class="marker flowchart" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mOnewriteindatabasemode_flowchart-circleStart" class="marker flowchart" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mOnewriteindatabasemode_flowchart-crossEnd" class="marker cross flowchart" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mOnewriteindatabasemode_flowchart-crossStart" class="marker cross flowchart" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M152.602,33L152.602,35.667C152.602,38.333,152.602,43.667,152.602,48.117C152.602,52.567,152.602,56.133,152.602,57.917L152.602,59.7" id="L-C-L-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-C LE-L" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path><path d="M152.602,134L152.602,136.667C152.602,139.333,152.602,144.667,152.658,149.2C152.715,153.734,152.828,157.468,152.884,159.335L152.941,161.202" id="L-L-V-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-L LE-V" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path><path d="M128.773,233.468L119.308,241.607C109.844,249.745,90.914,266.021,81.449,284.4C71.984,302.78,71.984,323.264,71.984,333.505L71.984,343.747" id="L-V-X-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-V LE-X" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path><path d="M177.43,233.468L186.728,241.607C196.026,249.745,214.622,266.021,223.987,277.526C233.351,289.031,233.483,295.764,233.549,299.131L233.615,302.498" id="L-V-D-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-V LE-D" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path><path d="M207.757,416.335L202.332,424.745C196.908,433.155,186.059,449.976,180.635,461.67C175.211,473.364,175.211,479.93,175.211,483.214L175.211,486.497" id="L-D-T-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-D LE-T" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path><path d="M175.211,542.797L175.211,545.464C175.211,548.13,175.211,553.464,175.211,559.414C175.211,565.364,175.211,571.93,175.211,575.214L175.211,578.497" id="L-T-F-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-T LE-F" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path><path d="M259.681,416.335L264.939,424.745C270.196,433.155,280.711,449.976,285.969,466.803C291.227,483.63,291.227,500.464,291.227,515.797C291.227,531.13,291.227,544.964,291.227,553.664C291.227,562.364,291.227,565.93,291.227,567.714L291.227,569.497" id="L-D-Q-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-D LE-Q" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path><path d="M175.211,616.797L175.211,620.964C175.211,625.13,175.211,633.464,179.2,639.865C183.189,646.267,191.167,650.737,195.156,652.971L199.145,655.206" id="L-F-G-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-F LE-G" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path><path d="M291.227,625.797L291.227,628.464C291.227,631.13,291.227,636.464,287.238,641.365C283.249,646.267,275.271,650.737,271.282,652.971L267.293,655.206" id="L-Q-G-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-Q LE-G" style="fill:none;" marker-end="url(#mOnewriteindatabasemode_flowchart-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(71.984375, 282.296875)"><g class="label" transform="translate(-8.8984375, -9)"><foreignObject width="17.796875" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">no</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(233.21875, 282.296875)"><g class="label" transform="translate(-12.453125, -9)"><foreignObject width="24.90625" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">yes</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(175.2109375, 466.796875)"><g class="label" transform="translate(-12.453125, -9)"><foreignObject width="24.90625" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">yes</span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(291.2265625, 517.296875)"><g class="label" transform="translate(-8.8984375, -9)"><foreignObject width="17.796875" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">no</span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default default flowchart-label" id="flowchart-C-24" data-node="true" data-id="C" transform="translate(152.6015625, 16.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-58.6328125" y="-16.5" width="117.265625" height="33"></rect><g class="label" style="" transform="translate(-51.1328125, -9)"><rect></rect><foreignObject width="102.265625" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Agent calls ws</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-L-25" data-node="true" data-id="L" transform="translate(152.6015625, 99.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-47.9609375" y="-34.5" width="95.921875" height="69"></rect><g class="label" style="" transform="translate(-40.4609375, -27)"><rect></rect><foreignObject width="80.921875" height="54"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Take lock,<br/>re-read file,<br/>reconcile</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-V-27" data-node="true" data-id="V" transform="translate(152.6015625, 211.6484375)"><polygon points="45.6484375,0 91.296875,-45.6484375 45.6484375,-91.296875 0,-45.6484375" class="label-container" transform="translate(-45.6484375,45.6484375)" style=""></polygon><g class="label" style="" transform="translate(-21.6484375, -9)"><rect></rect><foreignObject width="43.296875" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Valid?</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-X-29" data-node="true" data-id="X" transform="translate(71.984375, 374.546875)"><rect class="basic label-container" style="" rx="0" ry="0" x="-71.984375" y="-25.5" width="143.96875" height="51"></rect><g class="label" style="" transform="translate(-64.484375, -18)"><rect></rect><foreignObject width="128.96875" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Refuse,<br/>name the problem</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-D-31" data-node="true" data-id="D" transform="translate(233.21875, 374.546875)"><polygon points="67.25,0 134.5,-67.25 67.25,-134.5 0,-67.25" class="label-container" transform="translate(-67.25,67.25)" style=""></polygon><g class="label" style="" transform="translate(-34.25, -18)"><rect></rect><foreignObject width="68.5" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Database<br/>up?</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-T-33" data-node="true" data-id="T" transform="translate(175.2109375, 517.296875)"><rect class="basic label-container" style="" rx="0" ry="0" x="-68.1875" y="-25.5" width="136.375" height="51"></rect><g class="label" style="" transform="translate(-60.6875, -18)"><rect></rect><foreignObject width="121.375" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Transaction:<br/>row + history row</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-F-35" data-node="true" data-id="F" transform="translate(175.2109375, 600.296875)"><rect class="basic label-container" style="" rx="0" ry="0" x="-38.46875" y="-16.5" width="76.9375" height="33"></rect><g class="label" style="" transform="translate(-30.96875, -9)"><rect></rect><foreignObject width="61.9375" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Write file</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-Q-37" data-node="true" data-id="Q" transform="translate(291.2265625, 600.296875)"><rect class="basic label-container" style="" rx="0" ry="0" x="-55.546875" y="-25.5" width="111.09375" height="51"></rect><g class="label" style="" transform="translate(-48.046875, -18)"><rect></rect><foreignObject width="96.09375" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Write file,<br/>hold in queue</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-G-39" data-node="true" data-id="G" transform="translate(233.21875, 674.296875)"><rect class="basic label-container" style="" rx="0" ry="0" x="-54.0390625" y="-16.5" width="108.078125" height="33"></rect><g class="label" style="" transform="translate(-46.5390625, -9)"><rect></rect><foreignObject width="93.078125" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Write-log line</span></div></foreignObject></g></g></g></g></g></svg></div></figure>
 <ul>
-<li><strong>Field updates</strong> name the fields they change. The rest of the row and the file stay as they were.</li>
 <li><strong>current-state entries change one at a time.</strong> Each <code>ws state</code> operation re-reads the section inside the lock,
-  skips a duplicate, and applies the section&rsquo;s caps, pruning and pins in the same write. Two debriefs that finish
-  together both keep their notes.</li>
-<li><strong>Recent events are only added or archived.</strong> <code>ws short-term add</code>, <code>ws log add</code> and <code>ws journal add</code> add a block, a
+  skips a duplicate, and applies the caps, pruning and pins in the same write, so two debriefs that finish together
+  both keep their notes.</li>
+<li><strong>Recent events are only added or archived:</strong> <code>ws short-term add</code>, <code>ws log add</code> and <code>ws journal add</code> add a block, a
   line or an entry.</li>
-<li><strong>The same command works in files mode.</strong> There the file is the record, and no database is touched.</li>
 </ul>
 <h3>Who may write a memory file</h3>
 <ul>
-<li><strong>Before the cutover,</strong> agents may still edit lessons directly with the Edit and Write tools. The write guard checks
-  each such edit and refuses only a problem it adds, such as a broken field.</li>
-<li><strong>After the cutover,</strong> only <code>ws</code> writes memory files. The write guard refuses an agent&rsquo;s direct edit to any memory
-  file and names the <code>ws</code> command to use instead.</li>
+<li><strong>Before the cutover,</strong> agents may still edit lessons with the Edit and Write tools. The write guard refuses only a
+  problem the edit adds, such as a broken field.</li>
+<li><strong>After the cutover,</strong> only <code>ws</code> writes memory files. The write guard refuses an agent&rsquo;s direct edit and names the
+  <code>ws</code> command to use.</li>
 <li><strong>Edits the guard cannot see,</strong> such as a shell command, a person&rsquo;s edit in an editor or a <code>git revert</code>, are caught
-  by reconcile (see &ldquo;Keeping files and database in step&rdquo;).</li>
+  by reconcile.</li>
 </ul>
 <h2>Reading memory</h2>
-<p>Every reader keeps reading the files, in every mode. In database mode <code>ws</code> writes each file right after its row, so
-the files are always current.</p>
+<p>Every reader reads the files, in every mode.</p>
 <ul>
 <li><strong>The memory index</strong> (<code>MEMORY.md</code>) loads at the start of the agent&rsquo;s sessions, at the same path and in the same
-  format. It ranks lessons by use and recency.</li>
-<li><strong>current-state.md</strong> is built entirely by its renderer from the section files and the lessons&rsquo; workstream fields.
-  The renderer only reads.</li>
-<li><strong>Each domain&rsquo;s key-lesson file</strong> is rebuilt nightly from the lessons.</li>
+  format, ranking lessons by use and recency.</li>
+<li><strong>current-state.md</strong> is built by a read-only renderer from the section files and the workstream fields.</li>
+<li><strong>Each domain&rsquo;s key-lesson file</strong> is rebuilt nightly.</li>
 <li><strong>The dream wake and agents</strong> open memory files with the Read tool.</li>
 </ul>
 <h3>Read history</h3>
-<p>Read history stays in <code>memory-access.json</code>, in every mode. Each night the fold reads the session transcripts and
-counts every Read, Edit and Write of a lesson in the agent&rsquo;s own memory folder. It updates each lesson&rsquo;s read count
-and strength, which measures how settled the habit of reading it is. The ranking&rsquo;s score comes from those two values, the time since the last read and a lesson&rsquo;s importance floor.
-Project lessons get no read history. The database loads a copy of the table for its own queries and computes the same
-scores from it. Reads since the last fold come straight from the transcripts when asked about, such as &ldquo;what was read
+<p>Read history stays in <code>memory-access.json</code> in every mode. Each night the fold reads the session transcripts and
+counts every Read, Edit and Write of a lesson in the agent&rsquo;s own memory folder, updating its read count and strength
+(how settled the habit of reading it is). The ranking scores a lesson from those two values, the time since its last
+read and its importance floor. Project lessons get no read history. The database loads a copy of the table and
+computes the same scores. Reads since the last fold come from the transcripts when asked, as in &ldquo;what was read
 today&rdquo;, and never change a score.</p>
 <h2>Search</h2>
-<p><code>search_memory.py</code> keeps its command line, its flags, its output and its one word ranker. In database mode it adds
-search by meaning and along links, and merges the three result lists.</p>
+<p><code>search_memory.py</code> keeps its command line, flags, output and its one word ranker. In database mode it adds search by
+meaning and along links, and merges the three result lists.</p>
 <figure class="dia" data-name="How-search-ranks-lessons" data-title="How search ranks lessons"><figcaption><span class="nm">How search ranks lessons</span></figcaption><div class="canvas"><svg style="max-width:387px" id="mHowsearchrankslessons" xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 387.046875 381" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mHowsearchrankslessons{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}#mHowsearchrankslessons .error-icon{fill:#552222;}#mHowsearchrankslessons .error-text{fill:#552222;stroke:#552222;}#mHowsearchrankslessons .edge-thickness-normal{stroke-width:2px;}#mHowsearchrankslessons .edge-thickness-thick{stroke-width:3.5px;}#mHowsearchrankslessons .edge-pattern-solid{stroke-dasharray:0;}#mHowsearchrankslessons .edge-pattern-dashed{stroke-dasharray:3;}#mHowsearchrankslessons .edge-pattern-dotted{stroke-dasharray:2;}#mHowsearchrankslessons .marker{fill:#333333;stroke:#333333;}#mHowsearchrankslessons .marker.cross{stroke:#333333;}#mHowsearchrankslessons svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mHowsearchrankslessons .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mHowsearchrankslessons .cluster-label text{fill:#333;}#mHowsearchrankslessons .cluster-label span,#mHowsearchrankslessons p{color:#333;}#mHowsearchrankslessons .label text,#mHowsearchrankslessons span,#mHowsearchrankslessons p{fill:#333;color:#333;}#mHowsearchrankslessons .node rect,#mHowsearchrankslessons .node circle,#mHowsearchrankslessons .node ellipse,#mHowsearchrankslessons .node polygon,#mHowsearchrankslessons .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mHowsearchrankslessons .flowchart-label text{text-anchor:middle;}#mHowsearchrankslessons .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mHowsearchrankslessons .node .label{text-align:center;}#mHowsearchrankslessons .node.clickable{cursor:pointer;}#mHowsearchrankslessons .arrowheadPath{fill:#333333;}#mHowsearchrankslessons .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mHowsearchrankslessons .flowchart-link{stroke:#333333;fill:none;}#mHowsearchrankslessons .edgeLabel{background-color:#e8e8e8;text-align:center;}#mHowsearchrankslessons .edgeLabel rect{opacity:0.5;background-color:#e8e8e8;fill:#e8e8e8;}#mHowsearchrankslessons .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mHowsearchrankslessons .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mHowsearchrankslessons .cluster text{fill:#333;}#mHowsearchrankslessons .cluster span,#mHowsearchrankslessons p{color:#333;}#mHowsearchrankslessons div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mHowsearchrankslessons .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mHowsearchrankslessons :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mHowsearchrankslessons_flowchart-pointEnd" class="marker flowchart" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mHowsearchrankslessons_flowchart-pointStart" class="marker flowchart" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mHowsearchrankslessons_flowchart-circleEnd" class="marker flowchart" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mHowsearchrankslessons_flowchart-circleStart" class="marker flowchart" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mHowsearchrankslessons_flowchart-crossEnd" class="marker cross flowchart" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mHowsearchrankslessons_flowchart-crossStart" class="marker cross flowchart" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M83.596,33L81.955,35.667C80.314,38.333,77.032,43.667,76.188,49.641C75.344,55.616,76.938,62.232,77.735,65.54L78.533,68.847" id="L-C-W-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-C LE-W" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M209.5,31.027L201.443,34.022C193.387,37.018,177.273,43.009,162.223,49.754C147.173,56.499,133.186,63.997,126.192,67.747L119.199,71.496" id="L-Q-W-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-Q LE-W" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M138.127,33L145.3,35.667C152.472,38.333,166.816,43.667,179.376,49.222C191.935,54.777,202.71,60.553,208.098,63.441L213.485,66.33" id="L-C-M-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-C LE-M" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M258.724,33L260.365,35.667C262.006,38.333,265.288,43.667,266.494,48.141C267.699,52.616,266.828,56.232,266.392,58.04L265.956,59.847" id="L-Q-M-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-Q LE-M" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M136.193,107L149.436,111.167C162.68,115.333,189.166,123.667,207.228,130.121C225.29,136.576,234.927,141.151,239.746,143.439L244.565,145.727" id="L-W-K-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-W LE-K" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M292.053,116L295.555,118.667C299.056,121.333,306.059,126.667,309.125,131.141C312.191,135.616,311.32,139.232,310.884,141.04L310.449,142.847" id="L-M-K-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-M LE-K" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M75.798,107L73.79,111.167C71.782,115.333,67.766,123.667,65.758,134.75C63.75,145.833,63.75,159.667,63.75,173.5C63.75,187.333,63.75,201.167,71.918,211.563C80.087,221.96,96.424,228.92,104.592,232.4L112.761,235.88" id="L-W-R-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-W LE-R" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M218.156,107.718L208.657,111.765C199.158,115.812,180.159,123.906,170.66,134.87C161.16,145.833,161.16,159.667,161.16,173.5C161.16,187.333,161.16,201.167,161.16,209.867C161.16,218.567,161.16,222.133,161.16,223.917L161.16,225.7" id="L-M-R-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-M LE-R" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M303.063,199L303.063,201.667C303.063,204.333,303.063,209.667,287.514,216.881C271.965,224.095,240.868,233.189,225.319,237.736L209.771,242.284" id="L-K-R-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-K LE-R" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path><path d="M161.16,282L161.16,284.667C161.16,287.333,161.16,292.667,161.16,297.117C161.16,301.567,161.16,305.133,161.16,306.917L161.16,308.7" id="L-R-O-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-R LE-O" style="fill:none;" marker-end="url(#mHowsearchrankslessons_flowchart-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default default flowchart-label" id="flowchart-C-42" data-node="true" data-id="C" transform="translate(93.75, 16.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-93.75" y="-16.5" width="187.5" height="33"></rect><g class="label" style="" transform="translate(-86.25, -9)"><rect></rect><foreignObject width="172.5" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">corpus(): all lesson rows</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-W-43" data-node="true" data-id="W" transform="translate(83.75, 90.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-80.265625" y="-16.5" width="160.53125" height="33"></rect><g class="label" style="" transform="translate(-72.765625, -9)"><rect></rect><foreignObject width="145.53125" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Word ranking: rank()</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-Q-44" data-node="true" data-id="Q" transform="translate(248.5703125, 16.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-39.0703125" y="-16.5" width="78.140625" height="33"></rect><g class="label" style="" transform="translate(-31.5703125, -9)"><rect></rect><foreignObject width="63.140625" height="18"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Task text</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-M-47" data-node="true" data-id="M" transform="translate(258.5703125, 90.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-40.4140625" y="-25.5" width="80.828125" height="51"></rect><g class="label" style="" transform="translate(-32.9140625, -18)"><rect></rect><foreignObject width="65.828125" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Meaning:<br/>pgvector</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-K-51" data-node="true" data-id="K" transform="translate(303.0625, 173.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-67.984375" y="-25.5" width="135.96875" height="51"></rect><g class="label" style="" transform="translate(-60.484375, -18)"><rect></rect><foreignObject width="120.96875" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Lessons the best<br/>results link to</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-R-55" data-node="true" data-id="R" transform="translate(161.16015625, 256.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-43.5234375" y="-25.5" width="87.046875" height="51"></rect><g class="label" style="" transform="translate(-36.0234375, -18)"><rect></rect><foreignObject width="72.046875" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Merge the<br/>three lists</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-O-61" data-node="true" data-id="O" transform="translate(161.16015625, 339.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-46.6171875" y="-25.5" width="93.234375" height="51"></rect><g class="label" style="" transform="translate(-39.1171875, -18)"><rect></rect><foreignObject width="78.234375" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Paths and<br/>summaries</span></div></foreignObject></g></g></g></g></g></svg></div></figure>
 <h3>What carries over</h3>
-<p>Everything <code>search_memory.py</code> does today works the same in database mode.</p>
 <ul>
-<li><strong>Words:</strong> common words are dropped, each word is reduced to its stem, and each is weighted by how rare it is
-  across memory and in each field.</li>
+<li><strong>Words:</strong> common words are dropped, each word is reduced to its stem and weighted by how rare it is, across memory
+  and within each field.</li>
 <li><strong>Fields:</strong> a match in the file name, summary or <code>aka:</code> list counts most, then tags, then the body.</li>
-<li><strong>Scope:</strong> <code>--memory-dir</code> adds a project&rsquo;s lessons to the agent&rsquo;s and never replaces them. A project&rsquo;s own folder
-  name counts no more than the weakest other word in the query.</li>
-<li><strong>Output:</strong> each result&rsquo;s file path and full summary, so agents open lessons exactly as today.</li>
-<li><strong>Replaced lessons</strong> are left out.</li>
+<li><strong>Scope:</strong> <code>--memory-dir</code> adds a project&rsquo;s lessons to the agent&rsquo;s. A project&rsquo;s own folder name counts no more than
+  the weakest other word in the query.</li>
+<li><strong>Output:</strong> each result&rsquo;s file path and full summary, so agents open lessons as today. Replaced lessons are left
+  out.</li>
 </ul>
 <h3>What the database adds</h3>
 <ul>
-<li><strong>One switch in <code>corpus()</code>.</strong> The function that loads every lesson row reads them from Postgres instead of the
-  files, in the same shape. <code>rank()</code> stays the one word ranker. The brief builder (which writes subagents&rsquo; briefs)
-  and the recall eval (which measures whether agents find and use the right lesson) call both functions, so they
-  change mode with the command.</li>
-<li><strong>Meaning.</strong> Each lesson&rsquo;s summary, <code>aka:</code> list and body are embedded by a local model, with long bodies split into
-  pieces. The task text is embedded the same way, and pgvector finds the nearest lessons.</li>
-<li><strong>Links.</strong> A third list holds the lessons that the best results link to, one step out.</li>
-<li><strong>Merging.</strong> The three lists merge by reciprocal rank: each lesson scores by its position in each list. The merge
-  weights and the score below which results are dropped are fitted on half of the recorded search queries. They are
-  judged on the other half and on four runs of the recall eval.</li>
-<li><strong>A tool form.</strong> An MCP wrapper (a tool server Claude Code can call) offers the same search and returns the same
-  list as the command.</li>
-<li><strong>Fallback.</strong> Without the model or the database, search falls back to the word ranking, then to the files-mode
-  code, and says which it used.</li>
+<li><strong>One switch in <code>corpus()</code>,</strong> the function that loads every lesson row, which reads them from Postgres in the same
+  shape. <code>rank()</code> stays the one word ranker. The brief builder (which writes subagents&rsquo; briefs) and the recall eval
+  (which measures whether agents find and use the right lesson) call both functions, so they change mode with it.</li>
+<li><strong>Meaning:</strong> each lesson&rsquo;s summary, <code>aka:</code> list and body are embedded by a local model, long bodies in pieces. The
+  task text is embedded the same way, and pgvector finds the nearest lessons.</li>
+<li><strong>Links:</strong> a third list holds the lessons the best results link to, one step out.</li>
+<li><strong>Merging:</strong> the three lists merge by reciprocal rank, scoring each lesson by its position in each list. The merge
+  weights and the score cut-off are fitted on half of the recorded search queries, then judged on the other half and
+  on four runs of the recall eval.</li>
+<li><strong>A tool form:</strong> an MCP wrapper (a tool server Claude Code can call) returns the same list as the command.</li>
+<li><strong>Fallback:</strong> without the model or the database, search falls back to the word ranking, then to the files-mode code,
+  and says which it used.</li>
 </ul>
-<p>Folders outside the database, such as a worktree&rsquo;s memory or a team repo&rsquo;s memory, are read from disk at query time.
-Central-context versions never join the lesson rows, so they do not change any lesson&rsquo;s ranking.</p>
+<p>A worktree&rsquo;s or team repo&rsquo;s memory is read from disk at query time. Central-context versions never join the lesson
+rows, so they never change a lesson&rsquo;s ranking.</p>
 <h3>Shadow first, then live</h3>
-<p>Database search runs in shadow until the cutover. Live searches use the files, and the database search runs beside
-them on recorded queries. It must first give the identical word ranking. It must then find every lesson today&rsquo;s
-search finds and more of the ones it misses, within a speed limit measured from today&rsquo;s search. <code>ws mode postgres</code>
-turns on database writes and database search together, so search never reads a database that lags the files.</p>
-<h3>What search does not fix</h3>
-<p>Search helps only when it runs. Whether an agent searches at all depends on the workspace rule that sends every
-agent to search memory before it acts, described in the context-loading design.</p>
+<p>Until the cutover, database search runs in shadow on recorded queries while live searches use the files. It must
+first match the word ranking exactly, then find every lesson today&rsquo;s search finds and more of the ones it misses,
+within a speed limit set from today&rsquo;s search. <code>ws mode postgres</code> turns on database writes and database search
+together, so search never reads a database that lags the files.</p>
+<p>Whether an agent searches at all is set by the workspace rule that sends it to memory before it acts, covered in the
+context-loading design.</p>
 <h2>Time</h2>
-<p>Memory answers three separate questions about time, and each has its own part.</p>
+<p>Memory answers three separate questions about time.</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
@@ -836,62 +796,59 @@ agent to search memory before it acts, described in the context-loading design.<
 </tr>
 </tbody>
 </table></div>
-<p>The three stay apart. The ranking never uses validity, and search never hides a lesson for being rarely read. Only a
+<p>The three stay apart. Ranking never uses validity, and search never hides a lesson for being rarely read; only a
 lesson marked replaced drops out of default results.</p>
 <h3>The history table</h3>
-<p>A trigger copies every changed row into the history table, with the time of the change. &ldquo;What did this lesson say on
-a date&rdquo; and &ldquo;what changed since&rdquo; are queries over it. For the exact-text kinds, history is kept on the derived rows
-(session blocks, log lines, journal entries and section entries), which change one at a time. The session log is
-about 174 KB, so copying the whole file at every new line would fill the history with near-identical text.</p>
+<p>A trigger copies every changed row into the history table with the time of the change, which answers &ldquo;what did this
+lesson say on a date&rdquo; and &ldquo;what changed since&rdquo;. For the exact-text kinds, history is kept on the derived rows
+(session blocks, log lines, journal and section entries). The session log is about 174 KB, and copying all of it at
+every new line would fill the history with near-identical text.</p>
 <h3>Dated facts</h3>
-<p>A dated fact has a subject, a predicate, a value, the date it became true, the date it stopped, and a source. It
-lives in the <code>facts:</code> list of the lesson or reference that states it.</p>
+<p>A dated fact has a subject, a predicate, a value, a start date, an end date and a source, in the <code>facts:</code> list of the
+lesson that states it.</p>
 <ul>
-<li><strong>Closing.</strong> When <code>ws fact set</code> writes a value that differs from the current one, it closes the old version&rsquo;s dates
-  in the file, keeps it, and adds the new one. This works in both modes.</li>
-<li><strong>No overlap.</strong> The database refuses two versions of one fact whose dates overlap. In files mode, the nightly
-  linter reports any overlap that reached a file another way, so every file still loads.</li>
-<li><strong>Unknown start dates.</strong> No date is ever invented for an existing memory. How an unknown start is stored is settled
-  by a probe before the database is built.</li>
-<li><strong>Conflicting lessons.</strong> Lessons are prose and carry no structured facts to compare. The dream wake finds lessons
-  that contradict each other and proposes a <code>superseded_by:</code> for a person to approve.</li>
+<li><strong>Closing:</strong> when <code>ws fact set</code> writes a value that differs from the current one, it closes the old version&rsquo;s dates
+  in the file, keeps it, and adds the new one, in both modes.</li>
+<li><strong>No overlap:</strong> the database refuses overlapping versions of one fact. In files mode, the nightly linter reports any
+  overlap that reached a file another way, so every file still loads.</li>
+<li><strong>Unknown start dates:</strong> no date is invented for an existing memory. A probe settles how an unknown start is stored
+  before the database is built.</li>
+<li><strong>Conflicting lessons:</strong> lessons are prose, so the dream wake finds lessons that contradict each other and proposes a
+  <code>superseded_by:</code> for a person to approve.</li>
 </ul>
 <h3>Central context over time</h3>
-<p>The database keeps a read-only copy of the history of central context, so an agent can know what a rule said on a
-date, when it changed, and why.</p>
+<p>The database keeps a read-only copy of central context&rsquo;s history, so an agent can know what a rule said on a date,
+when it changed, and why.</p>
 <ul>
-<li><strong>Git stays the record.</strong> Every change is already a commit with a date, an author and a message. The database loads
-  new commits nightly for the rules source, identity, skills, context files and, later, ontologies.</li>
+<li><strong>Git stays the record.</strong> The database loads new commits nightly for the rules source, identity, skills, context
+  files and, later, ontologies.</li>
 <li><strong>Versions are kept per section.</strong> A rules file holds many rules, so each version is split by heading, and &ldquo;rule X&rdquo;
   is the section that states it.</li>
-<li><strong>Each change links to its cause.</strong> Session transcripts record every <code>git commit</code> a session ran, which links a
-  version to the session that made it and to that session&rsquo;s memories. A <code>Claude-Session</code> line in the commit message
-  confirms the link where it is present. A lesson&rsquo;s <code>promoted_to:</code> links it to the version where it became a rule.</li>
-<li><strong>It has its own query.</strong> Central context is asked about with its own command, beside the memory history, so its
-  text never joins lesson search.</li>
-<li><strong>Its details get a design pass before it is built:</strong> which folders count, how sections keep their names across
-  renames, how far back the first load goes, and how transcripts are matched to commits.</li>
+<li><strong>Each change links to its cause.</strong> Session transcripts record each <code>git commit</code> a session ran, linking a version to
+  the session and its memories. A <code>Claude-Session</code> line in the commit message confirms the link where present. A
+  lesson&rsquo;s <code>promoted_to:</code> links it to the version where it became a rule.</li>
+<li><strong>It has its own query command,</strong> beside the memory history, so its text never joins lesson search.</li>
+<li><strong>A design pass comes first,</strong> settling which folders count, how sections keep their names across renames, how far
+  back the first load goes, and how transcripts are matched to commits.</li>
 </ul>
 <h2>Keeping files and database in step</h2>
-<p>The files and the database must always match, because the files are what every reader reads.</p>
+<p>The files and the database must always match, because readers read the files.</p>
 <ul>
-<li><strong>Before the cutover,</strong> the files are the record. Each night the template pass puts directly edited lessons back
-  into template form, and then <code>ws import</code> loads only the changed files into the database, one write-log line per
-  changed row.</li>
-<li><strong>The reconcile function</strong> (<code>ws reconcile</code>) starts at the cutover. It compares each memory file with the
-  fingerprint of its last export. A file that differs was changed outside <code>ws</code>. Its change is first loaded as a
-  proposed change, with a finding naming the file and the difference, and only then is the file restored from the
-  database. The finding then decides whether the change is applied through <code>ws</code>. <code>ws</code> runs reconcile before
-  rewriting a file, and a nightly run of reconcile covers every memory file.</li>
-<li><strong>The holding queue.</strong> While the database is down, <code>ws</code> writes the file at once and holds the write in a local
-  queue with the file&rsquo;s new fingerprint. When the database returns, one loader drains the queue in order, and
-  reconcile recognises those files as <code>ws</code>&rsquo;s own.</li>
-<li><strong>The lost-write check</strong> runs every night from the cutover. Each database-mode write-log line must have its history
-  row, each files-mode line its import line, and each history row its log line.</li>
+<li><strong>Before the cutover,</strong> the files are the record. Each night the template pass tidies directly edited lessons, then
+  <code>ws import</code> loads only the changed files, with a write-log line per changed row.</li>
+<li><strong>Reconcile</strong> (<code>ws reconcile</code>) starts at the cutover. It compares each memory file with the fingerprint of its last
+  export. A file that differs was changed outside <code>ws</code>: the change is loaded as a proposed change, with a finding
+  naming the file and the difference, and then the file is restored from the database. The finding decides whether
+  the change is applied through <code>ws</code>. <code>ws</code> runs reconcile before rewriting a file, and a nightly run covers every
+  memory file.</li>
+<li><strong>The holding queue.</strong> While the database is down, <code>ws</code> writes the file at once and queues the write with the
+  file&rsquo;s new fingerprint. When the database returns, one loader drains the queue in order, and reconcile recognises
+  those files as <code>ws</code>&rsquo;s own.</li>
+<li><strong>The lost-write check</strong> runs nightly from the cutover. Each database-mode log line must have its history row, each
+  files-mode line its import line, and each history row its log line.</li>
 </ul>
 <h2>Modes and switching</h2>
-<p>Files mode and database mode are both permanent choices, and <code>ws</code> is the one interface in both. Skills, the debrief
-and the dream wake call <code>ws</code> and never need to know the mode.</p>
+<p>Skills, the debrief and the dream wake call <code>ws</code> and never need to know the mode.</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
@@ -939,40 +896,35 @@ and the dream wake call <code>ws</code> and never need to know the mode.</p>
 </tbody>
 </table></div>
 <ul>
-<li><strong>A database beside the files</strong> is files mode with a database copy loaded nightly. It exists to build and judge the
-  database and its search before the cutover, and it changes nothing for readers.</li>
-<li><strong><code>ws mode files</code></strong> drains the holding queue, runs reconcile, and stops writing the database. The files already
-  hold everything, including links and every version of each dated fact.</li>
+<li><strong>A database beside the files</strong> is files mode plus a database copy loaded nightly, used to build and judge the
+  database and its search before the cutover. Readers see no change.</li>
+<li><strong><code>ws mode files</code></strong> drains the holding queue, runs reconcile and stops writing the database. The files already hold
+  everything, including links and every version of each dated fact.</li>
 <li><strong><code>ws mode postgres</code></strong> loads the files into the existing database as a diff, keeping its history, and checks that a
   round trip from files to database and back changes nothing.</li>
-<li><strong>A rollback keeps the history.</strong> Writes made in files mode during a rollback load as import lines when the
-  database mode returns, so they appear in the history.</li>
+<li><strong>A rollback keeps the history.</strong> Writes made in files mode during a rollback load as import lines when database
+  mode returns.</li>
 </ul>
 <h2>Protecting the database</h2>
-<p>The database runs on one machine and holds the agent&rsquo;s whole memory, so it is protected against the failures that
-machine can have.</p>
+<p>The database holds the agent&rsquo;s whole memory on one machine.</p>
 <ul>
-<li><strong>It starts by itself.</strong> Postgres runs as a system service that starts at boot.</li>
+<li><strong>It starts by itself</strong> as a system service at boot.</li>
 <li><strong>It is private.</strong> Postgres listens on its local socket only, and the health check fails if any network port
   answers. Connections use the operating system&rsquo;s user, so no password is stored.</li>
-<li><strong>Routine upgrades cannot stop it.</strong> The Postgres and pgvector packages are held back from routine system updates,
-  because a new major version cannot start on the old data folder. A major upgrade follows a runbook, rehearsed first
-  on a restored copy.</li>
-<li><strong>Backups.</strong> A full backup runs nightly to a folder git ignores, kept for 30 days. The history, links and facts
-  tables are also dumped nightly as sorted text to a private git repo, so a diff shows which rows changed.</li>
-<li><strong>The restore drill.</strong> Once a week, a nightly job restores the last backup into a scratch database and compares
-  it with the live one. A failed drill is a critical finding.</li>
-<li><strong>Schema changes are read and rehearsed.</strong> Each change is a numbered migration that a person reads, applied first
-  to a restored copy, then by <code>ws migrate</code>.</li>
+<li><strong>Routine upgrades cannot stop it.</strong> The Postgres and pgvector packages are held back from routine updates, because
+  a new major version cannot start on the old data folder. Major upgrades follow a runbook, rehearsed on a restored
+  copy.</li>
+<li><strong>Backups.</strong> A full backup runs nightly to a folder git ignores, kept 30 days. The history, links and facts tables
+  are dumped nightly as sorted text to a private git repo, so a diff shows which rows changed.</li>
+<li><strong>The restore drill.</strong> Once a week a job restores the last backup into a scratch database and compares it with the
+  live one. A failed drill is a critical finding.</li>
+<li><strong>Schema changes are read and rehearsed.</strong> Each is a numbered migration a person reads, applied first to a restored
+  copy, then by <code>ws migrate</code>.</li>
 </ul>
 <h2>On a teammate&rsquo;s machine</h2>
-<p>A teammate&rsquo;s machine runs files mode, and nothing changes for them until they choose database mode.</p>
-<ul>
-<li><strong>Team repos keep their memory as files in git.</strong> A machine in database mode reads them from disk and never writes
-  them.</li>
-<li><strong><code>ws</code> behaves the same.</strong> A teammate&rsquo;s skills call the same <code>ws</code> commands, which write files.</li>
-<li><strong><code>ws setup</code></strong> installs either mode, with guides for Windows, macOS and Linux.</li>
-</ul>
+<p>A teammate&rsquo;s machine runs files mode until they choose otherwise. Team repos keep their memory as files in git, which
+a machine in database mode reads from disk and never writes. A teammate&rsquo;s skills call the same <code>ws</code> commands, which
+write files, and <code>ws setup</code> installs either mode, with guides for Windows, macOS and Linux.</p>
 <h2>Files that implement it</h2>
 <p>The existing files it builds on, in team-lib:</p>
 <div class="table-scroll narrow"><table>
@@ -1047,12 +999,12 @@ machine can have.</p>
 </table></div>
 <p>The new parts it adds:</p>
 <ul>
-<li><strong>The memory schema</strong> in LinkML, and the rules file generated from it, which <code>memory_validate.py</code> reads.</li>
+<li><strong>The memory schema</strong> in LinkML, and the rules file generated from it for <code>memory_validate.py</code>.</li>
 <li><strong>The memory templates</strong>, and one renderer that writes a file from any template.</li>
-<li><strong>The database layer behind <code>ws</code>:</strong> the tables, the import, the export, reconcile, the holding queue and its
-  loader, and the numbered migrations.</li>
+<li><strong>The database layer behind <code>ws</code>:</strong> the tables, import, export, reconcile, the holding queue and its loader, and the
+  numbered migrations.</li>
 <li><strong>The nightly jobs:</strong> the lost-write check, the backup, the table dump and the restore drill.</li>
-<li><strong>Database search</strong> behind <code>corpus()</code>, the embedding job, and the MCP wrapper.</li>
+<li><strong>Database search</strong> behind <code>corpus()</code>, the embedding job and the MCP wrapper.</li>
 <li><strong>The central-context history loader</strong> and its query command.</li>
 </ul>
 </article>
