@@ -1,19 +1,19 @@
 {
-  "input": "drafts/261128-context-loading-design.md",
-  "output": "drafts/261128-context-loading-design.html",
+  "input": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261128-context-loading-design.md",
+  "output": "/home/jkhereford/ai-workspace/projects/presentations/drafts/261128-context-loading-design.html",
   "model": "opus",
   "scope": "all",
-  "seconds": 25.1,
-  "sentences_checked": 448,
+  "seconds": 27.0,
+  "sentences_checked": 450,
   "carried_forward": 0,
   "acknowledged": false,
-  "checked": "2026-12-01T15:53:55",
+  "checked": "2026-12-01T16:01:02",
   "findings": [
     {
-      "quote": "What still runs automatically",
-      "rule": "humanizer:writing about the previous version",
-      "why": "'Still' points back to an earlier design that the page never describes. The section only lists what runs now.",
-      "rewrite": "What runs automatically"
+      "quote": "One exception to the exclusion ban.",
+      "rule": "stance:shape 4",
+      "why": "'The exclusion ban' is used as a known label, but the copy never states a ban on excluding rules files, so only someone who was there can decode it.",
+      "rewrite": "Excluding a rules file: one allowed case."
     }
   ],
   "dropped_unquoted": []
