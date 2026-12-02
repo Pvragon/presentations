@@ -1,6 +1,6 @@
 ---
 template: plan
-version: 1.1.1
+version: 1.1.2
 summary: "How an agent in the ai-workspace starts already knowing how to work there, with no hook adding context: what each of the seven starts loads and from which files, how identity, domains and memory recall reach it, how a subagent is briefed, what each start costs in tokens, how recall performs, how lessons are written, read, checked, counted and committed, and what still falls short. Written for any reader of the team or public ai-workspace, as a companion to workspace-reference.md section 10b."
 created: 2026-11-28
 last_updated: 2026-12-02
@@ -514,17 +514,11 @@ brief goes without the "Who I am" section, and workspace facts name the working 
 
 - **Recall below 100%.** On the finished system, thread openers are applied in 22 of 24 runs at each model, mid-task asks in 20 of 24 (sonnet) and 19 of 24 (haiku), and briefed subagents in 16 of 16. The weakest shape was mid-thread asks: 22 of 48 before the system-level recall line, 39 of 48 now. The line reaches only sessions started by the workspace's launch commands, not a bare `claude` or a headless `claude -p` job. The gap is carried in the backlog item `my-lib/backlog/261201-recall-targets-below-100.md`.
 - **Search misses.** In the latest eval, 4 of 13 misses were a search that ran without listing the lesson, and 2 were a lesson listed but not opened. Per-field rarity weighting lowered the number of queries whose best lesson ranks first (14 against 21 of 57 replayed queries) and raised the number that rank in the top 8. Over 236 replayed queries it trades 9 first places for 16 top-8 places. Agents open the lesson at about the same rate anywhere in the top 8, so the weighting stays. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project's own name is down-weighted. Every lesson has a plain summary, and every live lesson has an aka: line; only lessons already replaced by a rule or a skill lack one. Searching by meaning rather than shared words is planned with the database memory search.
-- **Six items from the memory system's launch review stay open.**
-  Small upkeep sessions under the 18-lesson limit still count as reads, because separating them needs a marker a session
-  sets for itself. A session that crosses that limit on its second night keeps its first night's reads. Three fields
-  in the debrief's opening report show a default value when their lookup fails. The commit hook has no uninstall
-  command. The version check's own commits carry no `Co-Authored-By` line. Some shell writes pass the guard (listed
-  above).
-- **The memory census reports 8 findings in the newest code.** The census (`memory_census.py`)
-  checks every lesson reader, value and writer. The writer gate flags a file write in the push-time version check, a
-  tool that rewrites version lines and is not known to write lessons. A new test file for the guard is not yet on the
-  census's list of reviewed readers. Six places in the debrief's peer search and in the guard skip a folder or file
-  they cannot read, with no message, and are not yet judged.
+- **Five items from the memory system's launch review wait, each with a written reason and the event that would
+  reopen it.** Small upkeep sessions under the 18-lesson limit still count as reads, because separating them needs a
+  marker a session sets for itself. A session that crosses that limit on its second night keeps its first night's
+  reads. The commit hook has no uninstall command. The version check's own commits carry no `Co-Authored-By` line,
+  only the session line. Some shell writes pass the guard (listed above).
 - **Six live lessons have no `**Why:**` line.** The other 1,237 of the 1,243 live lessons have one, and a write may no
   longer remove it.
 - **Built-in subagent types load no rules files,** and nothing depends on them. A standing rule sends work that needs the rules to a general-purpose subagent, which loads them, and the built-in types are used only for read-only lookups and page fetches.
