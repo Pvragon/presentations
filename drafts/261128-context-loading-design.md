@@ -23,7 +23,7 @@ rules, one import carries identity, two small catalogs list the domains, and a r
 sends the agent to search its memory before it works. No hook puts text into the context at session start. Text
 arrives through files Claude Code loads on its own, so it arrives the same way in every permission mode. Two additions
 arrive another way: the launch commands append the core's recall line at system level, and Claude Code's own auto-memory
-loads the agent's memory index at three starts (see "Memory index at three starts").
+loads the agent's memory index at every start inside the workspace folders (see "Memory index in the workspace folders").
 
 ## Glossary
 
@@ -161,15 +161,15 @@ Every agent starts in exactly one of these. A blind judge is the eighth case. It
 - **The always-on and nightly sessions** each start through a skill that carries that session's own steps. Nothing else is special about them.
 - **A blind judge** still receives the prompt from its caller, the script that launches it, but never a brief from the briefing skill: that brief would add matched memories, workspace facts and the agent's own views, which a blind judge must not see. What keeps the rules files out is the launch, and two launches work. `--setting-sources local` (or an empty value) loads no rules file at all, from any folder. `--setting-sources project,local` started from an empty folder outside the home folder also loads none. Started anywhere under the home folder, `project,local` still loads the identity and the personal layer.
 
-### Memory index at three starts
+### Memory index in the workspace folders
 
-Claude Code's own auto-memory loads the agent's memory index, `agents/rowan-anicca/memory/MEMORY.md`, at every start whose launch folder is my-lib, `~/ai-workspace` or `agents/rowan-anicca`. It reaches them through links named `~/.claude/projects/<folder>/memory`, which point at the agent's memory folder. Subagents started from those folders receive it too. The index is about 20.7k characters: the Hot, Critical and New tables, roughly 85 rows of one-line lesson summaries. Starts in other folders do not get it.
+Claude Code's own auto-memory loads the agent's memory index, `agents/rowan-anicca/memory/MEMORY.md`, at any start whose launch folder is `~/ai-workspace` itself, my-lib, agents, personal or team-lib, or any folder beneath them. Subagents started there receive it too. The memory-link script (`agents/rowan-anicca/adapters/claude/link.sh`, run by a session-start hook) links each of those folders' `~/.claude/projects/<folder>/memory` to the agent's memory folder, which is how Claude Code finds the index. The index is about 20.7k characters: the Hot, Critical and New tables, roughly 85 rows of one-line lesson summaries. Projects such as deckwright and ridecare-main turn auto-memory off (`autoMemoryEnabled: false`) and load their own `memory/MEMORY.md` through their rules file instead, so they do not get Rowan's index.
 
-The design decision was that a start loads where memory lives, how it is tagged and the search line, and never rows. This index is a deliberate exception (Jaime, 2026-12-01), and it keeps loading at those starts. It lists the same topic lessons that search finds, ranked by how recently and how often they are used, so it orients the agent toward what recent work has needed. The lessons are topic memory; only the ranking is temporal. The time-keyed memory is the short-term facts, the session log and the dream journal. The index is one of two surfaces: it orients at start, and search finds any lesson on demand, cold ones included. Whether the token totals for those starts include this block is not confirmed.
+The design decision was that a start loads where memory lives, how it is tagged and the search line, and never rows. This index is a deliberate exception (Jaime, 2026-12-01), and it keeps loading at those starts. It lists the same topic lessons that search finds, ranked by how recently and how often they are used (the counts are folded nightly from session transcripts), so it orients the agent toward what recent work has needed. The lessons are topic memory; only the ranking is temporal. The time-keyed memory is the short-term facts, the session log and the dream journal. The index is one of two surfaces: it orients at start, and search finds any lesson on demand, cold ones included. Whether the token totals for those starts include this block is not confirmed.
 
 ### Tokens per start
 
-Input tokens in the first request of each start. "Worker, no user settings" is a script worker started with `--setting-sources project,local`. The total is everything the model receives. Part of it is Claude Code's own system prompt and tool definitions: a bare start with no settings, rules files, skills or output style measures 27,633 tokens (19,409 for a subagent). The rest is what the workspace adds: rules, identity, the personal layer, domain catalogs, domain key lessons, the output style and the skill list, plus the memory index at the three starts above. Each needed block arrives once, and no block comes from a hook.
+Input tokens in the first request of each start. "Worker, no user settings" is a script worker started with `--setting-sources project,local`. The total is everything the model receives. Part of it is Claude Code's own system prompt and tool definitions: a bare start with no settings, rules files, skills or output style measures 27,633 tokens (19,409 for a subagent). The rest is what the workspace adds: rules, identity, the personal layer, domain catalogs, domain key lessons, the output style and the skill list, plus the memory index at the starts in the workspace folders above. Each needed block arrives once, and no block comes from a hook.
 
 | Start | Total | Workspace part |
 |---|---|---|
@@ -184,6 +184,7 @@ Input tokens in the first request of each start. "Worker, no user settings" is a
 | Always-on session | 52,996 | 25,363 |
 | Nightly memory session | 49,155 | 21,522 |
 
+- Deckwright and ridecare-main each carry about 8 KB (roughly 2,000 tokens) of domain key-lesson imports.
 - Each domain a project declares adds that domain's key lessons, about 3,000 tokens for a full set of 30.
 - The team-repo thread is the largest for two reasons. Its in-repo core is still an older, longer copy until its rebuild is merged, and it declares three domains (billing, third-party data and echo1), so it imports three sets of key lessons.
 - The always-on and nightly rows include the text of the skill that starts each session.
@@ -321,6 +322,7 @@ Shared, in team-lib:
 | `executions/audit_infra.py` | The nightly audit |
 | `executions/guard_context_placement.py` | The context folder guard |
 | `executions/allow_memory_writes.py` | The lesson write guard |
+| `executions/ws.py` | The workspace command; `ws memory` writes and validates lessons |
 
 Personal, on the user's machine:
 
@@ -345,7 +347,7 @@ No hook adds context at session start. Four start hooks run (a tmux cleanup, a p
 
 The rest:
 
-- A guard checks each new lesson for its tags and an `aka:` line.
+- A guard checks every write to a lesson (a topic file in the agent's memory or a project's `memory/`): it applies the edit to the text on disk, validates the result (frontmatter, summary, jobs, domains, `aka:` line) and refuses only a problem the write adds. The `ws memory` command is the single writer that lessons are meant to go through. A nightly fold of session transcripts counts memory reads.
 - A guard refuses a new top-level folder in a `context/` root.
 - A version check runs at every push. It bumps the versions of changed files and rebuilds the shared core, the personal layer and the domain catalogs. It does not touch team repos: the nightly findings resolver rebuilds each team repo's copy of the core, so a copy lags by at most one night after a rules change.
 - Session housekeeping runs without printing anything into context.
