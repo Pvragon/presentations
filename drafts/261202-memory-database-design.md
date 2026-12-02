@@ -1,6 +1,6 @@
 ---
 template: plan
-version: 0.4.0
+version: 0.4.1
 summary: "How the AI workspace's memory works once Postgres holds it: what the new memory system adds (search by meaning, a history of every change, dated facts, central context over time, typed links), what the ws workspace command is and does, what is stored where, the memory templates, and how writing, reading, search, time, file sync, modes and protection work. The design companion to the knowledge-layer plan."
 created: 2026-12-02
 last_updated: 2026-12-02
