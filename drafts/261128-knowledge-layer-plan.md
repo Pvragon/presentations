@@ -1098,19 +1098,19 @@ share.
 
 ## Sources
 
-- Context-loading design: https://prez.prgn.ai/drafts/261128-context-loading-design
-- Memory audit, draft v0.2: https://prez.prgn.ai/drafts/261128-memory-system-audit
-- Ontology assessment, draft v0.3: https://prez.prgn.ai/drafts/261128-ontology-documentation-assessment
-- Project foundation plan, v0.4: https://prez.prgn.ai/drafts/261126-project-foundation-plan
+- [Context-loading design](https://prez.prgn.ai/drafts/261128-context-loading-design)
+- [Memory audit, draft v0.2](https://prez.prgn.ai/drafts/261128-memory-system-audit)
+- [Ontology assessment, draft v0.3](https://prez.prgn.ai/drafts/261128-ontology-documentation-assessment)
+- [Project foundation plan, v0.4](https://prez.prgn.ai/drafts/261126-project-foundation-plan)
 - Hookless loading decisions and build plan: `my-lib/runtime/deliverables/261201-hookless-loading-decisions.md`,
   `my-lib/runtime/deliverables/261201-hookless-build-plan.md`
 - Memory system roadmap: `my-lib/backlog/260712-memory-system-framework.md`
 - Memory architecture (tiers): `agents/rowan-anicca/memory/project_memory-architecture-layers.md`
 - Recall baseline: `my-lib/backlog/260808-recall-failure-baseline.md`
 - Transcript capture backlog item: `my-lib/backlog/261201-automatic-memory-from-transcripts.md`
-- PostgreSQL 18 release: https://postgresql.org/about/news/postgresql-18-released-3142/
-- PG18 temporal constraints: https://neon.com/postgresql/18/temporal-constraints
-- PostgreSQL logical decoding: https://www.postgresql.org/docs/current/logicaldecoding.html
-- Doltgres 1.0: https://dolthub.com/blog/2026-08-06-doltgres-1-0/
-- StateMemBench: https://arxiv.org/abs/2608.19652
-- LinkML generators: https://linkml.io/linkml/generators/index.html
+- [PostgreSQL 18 release](https://postgresql.org/about/news/postgresql-18-released-3142/)
+- [PG18 temporal constraints](https://neon.com/postgresql/18/temporal-constraints)
+- [PostgreSQL logical decoding](https://www.postgresql.org/docs/current/logicaldecoding.html)
+- [Doltgres 1.0](https://dolthub.com/blog/2026-08-06-doltgres-1-0/)
+- [StateMemBench](https://arxiv.org/abs/2608.19652)
+- [LinkML generators](https://linkml.io/linkml/generators/index.html)
