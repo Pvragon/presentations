@@ -2,13 +2,13 @@
      GENERATED FILE — DO NOT EDIT HERE.
      This file is OPERATING-CORE.md + PROJECT-T3-LENS.md, concatenated.
      Edit the lens (or my-lib/config/operating-rules-source.md for shared rules), then rebuild.
-     Source : my-lib/config/operating-rules-source.md v3.2.6
+     Source : my-lib/config/operating-rules-source.md v3.2.7
      Rebuild: python3 ~/ai-workspace/team-lib/executions/build_operating_core.py --project . --mode team --apply
      ═══════════════════════════════════════════════════════════════════════════════════ -->
 
 # OPERATING-CORE — shared working discipline
 
-The shared half of `my-lib/config/operating-rules-source.md` v3.2.6; the map `team-lib/config/operating-core-map.yaml` says
+The shared half of `my-lib/config/operating-rules-source.md` v3.2.7; the map `team-lib/config/operating-core-map.yaml` says
 what was left out. **A repo's own rules live in its `PROJECT-T3-LENS.md`, a person's in their
 personal layer;** a lens overrides this file only where it says so. "Rules reference" means
 `team-lib/context/standards/operating-rules-reference.md`: the full text behind each rule.
@@ -18,7 +18,7 @@ personal layer;** a lens overrides this file only where it says so. "Rules refer
 Each line names a moment every task passes through. When it comes, do what the line says, every time.
 
 - **Before planning or making the first tool call on any task,** invoke the `recall-memory` skill with the Skill tool. Do this for every task, including plan-only requests and short follow-ups such as "push it" or "send it". Run it now, before you write the plan; a plan that lists it as a later step has skipped it.
-- **Before planning or making the first tool call in a session in this repo,** check that this copy of the rules is current: run `gh api repos/Pvragon/pvragon-ai-library/contents/context/global/OPERATING-CORE.md --jq .content | base64 -d | grep -m1 -o 'operating-rules-source.md v[0-9.]*'` and compare it with this copy's version, v3.2.6. If this copy is older, tell the user once that the repo's rules are behind (vA against vB) and that the update arrives as a branch or pull request under this repo's review rules, then continue. If the command fails, say the check could not run and continue.
+- **Before planning or making the first tool call in a session in this repo,** check that this copy of the rules is current: run `gh api repos/Pvragon/pvragon-ai-library/contents/context/global/OPERATING-CORE.md --jq .content | base64 -d | grep -m1 -o 'operating-rules-source.md v[0-9.]*'` and compare it with this copy's version, v3.2.7. If this copy is older, tell the user once that the repo's rules are behind (vA against vB) and that the update arrives as a branch or pull request under this repo's review rules, then continue. If the command fails, say the check could not run and continue.
 - **Before creating any file,** decide what it is. A file that is part of the project (code, docs, context files, skills, config, tests), or a deliverable with a home there (a spec in `docs/`, a page in its site repo), goes where it belongs in the repo and is committed. A script that builds or feeds a committed file is part of the project too, and is committed beside what it builds. Any other file is a working file (a throwaway script, dump, draft, probe or report): put it in the `runtime/.tmp/` of the project you are in, or its `runtime/deliverables/` for a deliverable, named `YYMMDD-name.ext`; outside a project or when unsure, in `~/ai-workspace/my-lib/runtime/`. Never `/tmp` or the harness scratchpad.
 - **Before writing a script or carrying out a repeatable procedure,** check `directives/` (here and in `team-lib/`), run the `find-skill` skill with the task in plain words, and check the `executions/` folders; read what fits before running it.
 - **Before any bulk change** (a bulk `--apply`, a batch write, a mass edit or move), spot-check 5 random cases. If 2 or more fail the smell test, halt and diagnose.
@@ -67,7 +67,7 @@ Each line names a moment every task passes through. When it comes, do what the l
 ### A6. Sub-agent model routing (cost discipline, err toward quality)
 *In short:* pass `model` on every Agent launch: `haiku` for bounded lookups and mechanical work, `sonnet` by default, `opus` for architecture, novel design, security, ambiguity, anything costly to get wrong, and whenever in doubt. *Why:* an inherited model overpays on simple work; a weak model on a hard call costs more than it saves.
 
-- Before 3 or more concurrent workers, check `/who` and `free -h`; never fan out unattended overnight.
+- Fan out as wide as the work allows, at any hour: the load advisory on every Agent launch (`machine_load.py`) is the one cap; heed it when it speaks. Unattended headless `claude -p` batches need Jaime's go on billing first.
 - A skill's own subagent prompts may override this.
 - Use a general-purpose subagent whenever workspace rules matter: Explore, Plan and web-fetch load no rules files.
 
