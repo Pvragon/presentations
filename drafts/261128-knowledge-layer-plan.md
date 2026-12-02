@@ -1,6 +1,6 @@
 ---
 template: plan
-version: 0.7.10
+version: 0.7.11
 summary: "AI workspace knowledge plan, built in three efforts done in order. Effort 1 (context loading, plus one writer and one flat schema for memory files) is built and in its close-out watch. Effort 2 makes Postgres 18 the record of memory behind the existing ws command, keeps every memory file, built from one template per kind, as the copy agents and every reader use, and adds search by meaning and links behind search_memory.py, a history of every change, dated facts and typed links. Effort 3 adds LinkML ontologies linked to memory, with Jaime accepting every term."
 created: 2026-11-28
 last_updated: 2026-12-02
