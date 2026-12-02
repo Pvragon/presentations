@@ -1,6 +1,6 @@
 ---
 template: plan
-version: 1.0.4
+version: 1.0.5
 summary: "How an agent in the ai-workspace starts already knowing how to work there, with no hook adding context: what each of the seven starts loads and from which files, how identity, domains and memory recall reach it, how a subagent is briefed, what each start costs in tokens, how recall performs, and what still falls short. Written for any reader of the team or public ai-workspace, as a companion to workspace-reference.md section 10b."
 created: 2026-11-28
 last_updated: 2026-12-01
