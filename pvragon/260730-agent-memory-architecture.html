@@ -342,6 +342,8 @@ dl.gloss dt code{font-size:.82em}
   re-derived from the running system while writing this note. That pass is called <b>the audit</b>
   below. It found three places where our own roadmap disagreed with our own code, and
   those are reported rather than quietly fixed.</p>
+
+  <p class="note"><b>As built, 1 December 2026.</b> The lens injector described below (<code>inject_lens.py</code>) is retired, and no hook now injects lens text into a session. Rules, identity and each domain&rsquo;s key lessons load through <code>CLAUDE.md</code> files and imports, and subagents are briefed by a skill. The rest of this note is unchanged and describes the system as of 30 July 2026. Current context-loading design: https://prez.prgn.ai/drafts/261128-context-loading-design.</p>
 </header>
 
 <!-- 00 ============================================================ -->
@@ -1280,7 +1282,7 @@ write("MEMORY-archive.md", archive)          <span class="cmt"># atomically, und
       <thead><tr><th>Hook</th><th>Fires on</th><th>Job</th></tr></thead>
       <tbody>
         <tr><td><code>update_memory_access.py</code></td><td><code>Read\|Edit\|Write\|MultiEdit</code></td><td>the two-strength update and the spacing gate (~35&#8202;ms)</td></tr>
-        <tr><td><code>inject_lens.py</code></td><td><code>Edit\|Write\|Bash\|Agent\|&hellip;</code></td><td>prints matching lens text to stderr, once per session per lens</td></tr>
+        <tr><td><code>inject_lens.py</code></td><td><code>Edit\|Write\|Bash\|Agent\|&hellip;</code></td><td>retired 1 Dec 2026; it printed matching lens text to stderr, once per session per lens</td></tr>
         <tr><td><code>allow_memory_writes.py</code></td><td><code>Edit\|Write\|MultiEdit</code></td><td>approves writes under a <code>memory/</code> path so capture never stops to ask</td></tr>
       </tbody>
     </table>
@@ -1345,7 +1347,7 @@ body_token_cap: 380                <span class="cmt"># body is truncated to fit<
 │   ├── &lt;type&gt;_&lt;topic&gt;.md              <span class="cmt"># T2 — 634 of these</span>
 │   ├── short-term/YYMMDD-*.md         <span class="cmt"># T1 — facts + session residue, 7-day window</span>
 │   └── dream-journal/YYMMDD-*.md      <span class="cmt"># reflection residue</span>
-├── lenses/*.md                        <span class="cmt"># T3 — hook-injected</span>
+├── lenses/*.md                        <span class="cmt"># T3 — hook-injected until 1 Dec 2026</span>
 ├── meditations/*.md                   <span class="cmt"># contemplation objects</span>
 └── runtime/state/                     <span class="cmt"># scheduler cue file</span>
 </code></pre>
@@ -1793,7 +1795,7 @@ body_token_cap: 380                <span class="cmt"># body is truncated to fit<
       <tbody>
         <tr><td><code>agent_paths.py</code></td><td>resolves the agent's home and every memory subdirectory; the reason nothing is hardcoded to one agent</td></tr>
         <tr><td><code>update_memory_access.py</code></td><td><b>hook</b> &mdash; the two-strength update and spacing gate</td></tr>
-        <tr><td><code>inject_lens.py</code></td><td><b>hook</b> &mdash; lens trigger matching and injection</td></tr>
+        <tr><td><code>inject_lens.py</code></td><td><b>hook, retired 1 Dec 2026</b> &mdash; lens trigger matching and injection</td></tr>
         <tr><td><code>allow_memory_writes.py</code></td><td><b>hook</b> &mdash; pre-approves memory writes</td></tr>
         <tr><td><code>rerank_memory_index.py</code></td><td>single writer of the index; scores, bands, rolls off</td></tr>
         <tr><td><code>dream_cycle.py</code></td><td>nightly deterministic driver; cues the reflective wake</td></tr>

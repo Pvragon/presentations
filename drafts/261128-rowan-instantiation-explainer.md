@@ -1,297 +1,140 @@
 ---
 template: explainer
-version: 0.1.2
-summary: "Plain-language explainer of how Rowan starts at three levels (L1 everpresent and dream wake, L2 work threads, L3 subagents): what each level loads from the workspace at start and what it opens on demand, with a file-tree diagram per level, plus memory versus context files and promotion. Companion to the context-loading design v0.3.2."
+version: 0.2.0
+summary: "Plain-language explainer of how Rowan starts in each kind of session (work threads, subagents, script workers, the always-on pane and the nightly memory session): what each loads at start through rules files and imports, what it opens on demand, plus memory versus context files and promotion. Companion to the context-loading design, rewritten 2026-12-01 for the build with no start hooks."
 created: 2026-11-28
-last_updated: 2026-11-28
+last_updated: 2026-12-01
 maintainer: rowan-anicca
-status: draft
+status: built
 ---
 
-# How Rowan starts at three levels
+# How Rowan starts in each kind of session
 
-Every copy of Rowan starts with the same shared rules and a short core of who Rowan is, then adds a slice chosen for
-where it runs and what it is doing. There are three levels. Level 1 is the everpresent pane and the nightly dream
-wake, which load everything and oversee the rest. Level 2 is a work thread, which loads Rowan plus the place it works.
-Level 3 is a subagent, which loads only what its job, its expertise and its subject need.
+Every copy of Rowan starts with the shared operating rules, a short file saying who Rowan is, and a map of where
+knowledge lives. No hook builds that text at session start. Claude Code reads it from files: rules files
+(`CLAUDE.md`, `AGENTS.md`) and the `@` imports inside them. Where a session starts decides which files it reads.
+The full reference is the context-loading design at https://prez.prgn.ai/drafts/261128-context-loading-design.
 
-## Four things load everywhere and the assembler adds the rest
+No script chooses a slice of identity or memory for the session.
 
-They are the shared operating core (`OPERATING-CORE.md`), Jaime's personal layer, the workspace
-root rules, and about 600 characters of Rowan's identity. One script, the assembler, builds the rest (the slice)
-from three inputs:
+## What every session loads
 
-- **Function:** the job in the work loop. Six fixed choices: plan, build, review, decide, audit, or generic. A
-  function's way of working, once written down, is a skill that find-skill can locate.
-- **Expertise:** who is needed, such as a CFO or a brand designer. Each one is a skill that find-skill can locate.
-- **Domain:** what the work is about, such as billing, Magic: The Gathering or mahjong. Each domain is a folder of
-  curated files with an index listing one line per file. A domain only one project uses lives in that project, under
-  `context/domains/`; Echo1's lives in ridecare-main. A domain two or more projects use lives in
-  `team-lib/context/domains/` when teammates use it, or in `my-lib/context/domains/` when it is Jaime's own. A domain
-  starts in its project and moves to one of those two folders when a second project needs it.
+Four things arrive in every session that starts under the workspace.
 
-## Level 1 (everpresent and dream wake) loads everything
+- **The shared operating core,** `OPERATING-CORE.md`, through the project's or folder's rules file.
+- **The personal layer,** Jaime's own rules, imported by `~/.claude/CLAUDE.md`.
+- **Rowan's identity,** about 2,500 characters (name, how Rowan exists, signatures and default accounts), through one
+  import in `~/.claude/CLAUDE.md`. Every session under the home folder gets it once, subagents and script workers included.
+- **Two domain catalogs,** one for team-lib and one for Jaime's library. Each lists every domain by name, path and
+  one line, so a session knows where every kind of knowledge lives.
 
-The everpresent pane and the dream wake load all of Rowan's identity, the full memory index, the current-state and
-short-term files, and the chat voice. On demand they read what no other level reads: the record of what every other
-copy loaded, the list of running sessions, the audit findings, and any project's memory.
+The chat voice, including the longer "Who I am" section, arrives through the output style. Threads load it.
+Script workers started with `--setting-sources project,local` skip it, and a briefed subagent receives identity from
+its brief only when its job is to judge.
 
-<!-- diagram: level-1-tree -->
+## Which rules a session reads
+
+The launch folder decides. In a project, `projects/CLAUDE.md` links to the shared core and the project adds its own
+lens, `docs/PROJECT-T3-LENS.md`. In my-lib, the session reads `my-lib/AGENTS.md`, a generated copy of the same rules
+plus my-lib's own. In team-lib, `personal/` and Rowan's own folder, a `CLAUDE.md` links to the core. A team repo keeps
+its own copy of the core. Outside the workspace no workspace rules load.
+
+<!-- diagram: which-rules-a-session-reads -->
 ```mermaid
-flowchart LR
-  %%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 20}}}%%
-  WS["~/ai-workspace/:<br/>root AGENTS.md"] --> AG["agents/<br/>rowan-anicca/"]
-  AG --> ID["identity.md,<br/>full"]
-  AG --> ME["memory/, full<br/>index"]
-  AG --> SF["current-state,<br/>short-term"]
-  AG --> LE["lenses/"]
-  AG --> OS["output-styles/"]
-  CL["~/.claude/:<br/>personal layer,<br/>hooks, settings"]
-  K1[Key: loaded at start] ~~~ K2[On demand] ~~~ K3[Not loaded]
-  classDef loaded fill:#1E4958,stroke:#1E4958,color:#FFFFFF
-  classDef demand fill:#FFFFFF,stroke:#317891,stroke-dasharray:5 4,color:#112328
-  classDef off fill:#F8FAFC,stroke:#DEEAEF,color:#5E767D
-  class CL,WS,AG,ID,ME,SF,OS,K1 loaded
-  class LE,K2 demand
-  class K3 off
+flowchart TD
+  %%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 32}}}%%
+  S[Session<br/>starts] --> W{Launch<br/>folder}
+  W -->|project| C[Shared core<br/>+ project lens]
+  W -->|my-lib| A[my-lib/AGENTS.md]
+  W -->|team-lib, personal,<br/>agents| K[Shared core]
+  W ---->|team repo| T[In-repo copy<br/>of the core<br/>+ lens]
+  W ---->|outside the<br/>workspace| N[No workspace<br/>rules]
 ```
 
-The same copy across my-lib, team-lib and the projects:
+## Domains and their key lessons
 
-<!-- diagram: level-1-shared -->
+A project lists its domains in its lens (`domains: [mtg]`). Deckwright names `mtg`, and ridecare-main names `billing`
+and `echo1`. Each name is looked up in the project's own `context/domains/` first, then in team-lib's and my-lib's.
+
+Each domain also has one generated file of key lessons: up to 30 one-line summaries of Rowan's most important
+lessons tagged with that domain, rebuilt nightly. A project imports that file through its uncommitted
+`CLAUDE.local.md`, so the lessons are in context at the start. A session that does not declare the domain finds them
+by searching memory. A domain used by one project lives in that project, and moves to team-lib or my-lib when a
+second project needs it.
+
+## Work threads
+
+A thread in my-lib, team-lib, a project or the personal folder loads the rules for that folder, the identity, the
+domain catalogs, the output style, and the key lessons of any domain the project declares. A project also imports its
+own memory index, because it is small. Rowan's full memory index is not loaded at start. Memory is found by search.
+
+A persona thread, such as the CFO persona, is an ordinary thread plus the persona's skill.
+
+## Subagents
+
+A subagent starts from a brief its parent builds with the `brief-subagent` skill. The brief opens with a marker line
+that records the job, the domains and a fingerprint. It then holds workspace facts, the 15 lessons that best match the
+task, the declared domains with their index paths, the task, and the report rules. The parent passes the brief to the
+Agent tool unchanged, which keeps it working in auto mode.
+
+A general-purpose subagent loads the rules files, the identity and the catalogs by itself. Built-in types such as
+Explore and Plan load no rules files, so they are used only for read-only lookups. A subagent never writes memory: it
+reports lessons back to its parent.
+
+<!-- diagram: how-a-subagent-gets-its-context -->
 ```mermaid
-flowchart LR
-  %%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 20}}}%%
-  WS["~/ai-workspace/:<br/>root AGENTS.md"] --> ML["my-lib/:<br/>AGENTS.md"]
-  ML --> MD["context/<br/>domains/"]
-  WS --> TL["team-lib/"]
-  TL --> CO["core"]
-  TL --> SK["skills/,<br/>directives/"]
-  TL --> TD["context/<br/>domains/"]
-  TL --> FN["config/<br/>functions.yaml"]
-  WS --> PR["projects/each<br/>project/"]
-  PR --> PC["CLAUDE.md"]
-  PR --> PL["PROJECT-T3-<br/>LENS.md"]
-  PR --> PM["memory/"]
-  PR --> PD["context/<br/>domains/"]
-  PR --> PX["context/"]
-  K1[Key: loaded at start] ~~~ K2[On demand] ~~~ K3[Not loaded]
-  classDef loaded fill:#1E4958,stroke:#1E4958,color:#FFFFFF
-  classDef demand fill:#FFFFFF,stroke:#317891,stroke-dasharray:5 4,color:#112328
-  classDef off fill:#F8FAFC,stroke:#DEEAEF,color:#5E767D
-  class WS,ML,TL,CO,K1 loaded
-  class MD,SK,TD,FN,PR,PM,PD,PX,K2 demand
-  class PC,PL,K3 off
+flowchart TD
+  %%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 32}}}%%
+  P[Parent agent<br/>has a task] --> B[brief-subagent<br/>skill]
+  B --> M[search_memory.py<br/>best 15 lessons]
+  B --> D[Declared<br/>domains]
+  M --> R[One brief,<br/>marker first]
+  D --> R
+  R --> A[Agent tool,<br/>unchanged]
+  A --> S[Subagent<br/>+ rules files<br/>+ identity]
 ```
 
-The dream wake differs in one place: it runs from Rowan's own folder, so it gets the shared core through a link in
-`agents/` instead of through `my-lib/AGENTS.md`. Its job is to consolidate memory, tag older memories, propose
-merging domains that mean the same thing, and draft promotions for Jaime to approve.
+## Script workers, the always-on pane and the nightly session
 
-## Level 2 (work threads) adds the folder it works in
+A script worker started with `claude -p` loads the same files as a thread under its folder. With
+`--setting-sources project,local` it skips the user's settings, so it has no output style and no user skills, but it
+still loads the home folder's `CLAUDE.md`, so it keeps identity, rules and the personal layer. A blind judge must see
+none of those, so its launch uses `--setting-sources local`, or `project,local` from an empty folder outside the home
+folder.
 
-A work thread loads the chat voice, the identity slice for threads (name, how Rowan exists, signatures and defaults),
-and whatever its folder adds. The folder decides whose memory loads: Rowan's own folders load Rowan's full memory
-index, and a project loads its own.
-
-### A thread in my-lib loads Rowan's full memory
-
-<!-- diagram: level-2-mylib-tree -->
-```mermaid
-flowchart LR
-  %%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 20}}}%%
-  WS["~/ai-workspace/:<br/>root AGENTS.md"] --> AG["agents/<br/>rowan-anicca/"]
-  AG --> ID["identity.md,<br/>thread slice"]
-  AG --> ME["memory/, full<br/>index"]
-  AG --> SF["current-state,<br/>short-term"]
-  AG --> LE["lenses/"]
-  AG --> OS["output-styles/"]
-  CL["~/.claude/:<br/>personal layer,<br/>hooks, settings"]
-  K1[Key: loaded at start] ~~~ K2[On demand] ~~~ K3[Not loaded]
-  classDef loaded fill:#1E4958,stroke:#1E4958,color:#FFFFFF
-  classDef demand fill:#FFFFFF,stroke:#317891,stroke-dasharray:5 4,color:#112328
-  classDef off fill:#F8FAFC,stroke:#DEEAEF,color:#5E767D
-  class CL,WS,AG,ID,ME,OS,K1 loaded
-  class SF,LE,K2 demand
-  class K3 off
-```
-
-The same copy across my-lib, team-lib and the projects:
-
-<!-- diagram: level-2-mylib-shared -->
-```mermaid
-flowchart LR
-  %%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 20}}}%%
-  WS["~/ai-workspace/:<br/>root AGENTS.md"] --> ML["my-lib/:<br/>AGENTS.md"]
-  ML --> MD["context/<br/>domains/"]
-  WS --> TL["team-lib/"]
-  TL --> CO["core, inside<br/>my-lib<br/>AGENTS.md"]
-  TL --> SK["skills/,<br/>directives/"]
-  TL --> TD["context/<br/>domains/"]
-  TL --> FN["config/<br/>functions.yaml"]
-  WS --> PR["projects/each<br/>project/"]
-  PR --> PC["CLAUDE.md"]
-  PR --> PL["PROJECT-T3-<br/>LENS.md"]
-  PR --> PM["memory/"]
-  PR --> PD["context/<br/>domains/"]
-  PR --> PX["context/"]
-  K1[Key: loaded at start] ~~~ K2[On demand] ~~~ K3[Not loaded]
-  classDef loaded fill:#1E4958,stroke:#1E4958,color:#FFFFFF
-  classDef demand fill:#FFFFFF,stroke:#317891,stroke-dasharray:5 4,color:#112328
-  classDef off fill:#F8FAFC,stroke:#DEEAEF,color:#5E767D
-  class WS,ML,CO,K1 loaded
-  class MD,TL,SK,TD,K2 demand
-  class FN,PR,PC,PL,PM,PD,PX,K3 off
-```
-
-### A thread in a project loads that project's memory and domains
-
-<!-- diagram: level-2-project-tree -->
-```mermaid
-flowchart LR
-  %%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 20}}}%%
-  WS["~/ai-workspace/:<br/>root AGENTS.md"] --> AG["agents/<br/>rowan-anicca/"]
-  AG --> ID["identity.md,<br/>thread slice"]
-  AG --> ME["memory/, rows<br/>for its domains"]
-  AG --> SF["current-state,<br/>short-term"]
-  AG --> LE["lenses/"]
-  AG --> OS["output-styles/"]
-  CL["~/.claude/:<br/>personal layer,<br/>hooks, settings"]
-  K1[Key: loaded at start] ~~~ K2[On demand] ~~~ K3[Not loaded]
-  classDef loaded fill:#1E4958,stroke:#1E4958,color:#FFFFFF
-  classDef demand fill:#FFFFFF,stroke:#317891,stroke-dasharray:5 4,color:#112328
-  classDef off fill:#F8FAFC,stroke:#DEEAEF,color:#5E767D
-  class CL,WS,AG,ID,ME,OS,K1 loaded
-  class SF,LE,K2 demand
-  class K3 off
-```
-
-The same copy across my-lib, team-lib and the projects:
-
-<!-- diagram: level-2-project-shared -->
-```mermaid
-flowchart LR
-  %%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 20}}}%%
-  WS["~/ai-workspace/:<br/>root AGENTS.md"] --> ML["my-lib/:<br/>AGENTS.md"]
-  ML --> MD["context/<br/>domains/: its<br/>indexes"]
-  WS --> TL["team-lib/"]
-  TL --> CO["core"]
-  TL --> SK["skills/,<br/>directives/"]
-  TL --> TD["context/<br/>domains/: its<br/>indexes"]
-  TL --> FN["config/<br/>functions.yaml"]
-  WS --> PR["projects/this<br/>project/"]
-  PR --> PC["CLAUDE.md"]
-  PR --> PL["PROJECT-T3-<br/>LENS.md"]
-  PR --> PM["memory/, full<br/>index"]
-  PR --> PD["context/<br/>domains/: its<br/>indexes"]
-  PR --> PX["context/, index"]
-  K1[Key: loaded at start] ~~~ K2[On demand] ~~~ K3[Not loaded]
-  classDef loaded fill:#1E4958,stroke:#1E4958,color:#FFFFFF
-  classDef demand fill:#FFFFFF,stroke:#317891,stroke-dasharray:5 4,color:#112328
-  classDef off fill:#F8FAFC,stroke:#DEEAEF,color:#5E767D
-  class WS,MD,TL,CO,TD,PR,PC,PL,PM,PD,PX,K1 loaded
-  class SK,K2 demand
-  class ML,FN,K3 off
-```
-
-The project's lens names its domains (Deckwright names `mtg`; ridecare-main names `billing` and `echo1`). Each name is
-looked up in the project's own `context/domains/` first, then in team-lib's and my-lib's. Those domain folders contribute
-their index lines, and Rowan's memory contributes only the rows tagged with those domains,
-plus any memory rated important (8 or above). Claude Code's own memory feature is switched off in projects, so
-Rowan's full index stays out.
-
-A persona thread, such as the CFO persona, is a Level 2 thread for its folder plus the persona's skill.
-
-## Level 3 (subagents) loads only what its brief names
-
-A subagent working in a project starts from the brief its parent writes. The brief names a function, an expertise and one or more
-domains, and the assembler adds the matching pieces: the function's skill once one exists, the expert skill's one-line
-summary, the domains' indexes, and the rows of Rowan's memory tagged with that function and those domains. The
-project's own memory index arrives whole, because the project's `CLAUDE.md` imports it and it is small. Its identity is the
-short core, plus how Rowan decides when its job is to judge (plan, decide, review or audit). It does not get the chat
-voice, and it never writes memory: it reports lessons back to its parent.
-
-<!-- diagram: level-3-tree -->
-```mermaid
-flowchart LR
-  %%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 20}}}%%
-  WS["~/ai-workspace/:<br/>root AGENTS.md"] --> AG["agents/<br/>rowan-anicca/"]
-  AG --> ID["identity.md,<br/>core slice"]
-  AG --> ME["memory/, rows<br/>for its job and<br/>domains"]
-  AG --> SF["current-state,<br/>short-term"]
-  AG --> LE["lenses/"]
-  AG --> OS["output-styles/"]
-  CL["~/.claude/:<br/>personal layer,<br/>hooks"]
-  K1[Key: loaded at start] ~~~ K2[On demand] ~~~ K3[Not loaded]
-  classDef loaded fill:#1E4958,stroke:#1E4958,color:#FFFFFF
-  classDef demand fill:#FFFFFF,stroke:#317891,stroke-dasharray:5 4,color:#112328
-  classDef off fill:#F8FAFC,stroke:#DEEAEF,color:#5E767D
-  class CL,WS,AG,ID,ME,K1 loaded
-  class LE,K2 demand
-  class SF,OS,K3 off
-```
-
-The same copy across my-lib, team-lib and the projects:
-
-<!-- diagram: level-3-shared -->
-```mermaid
-flowchart LR
-  %%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 20}}}%%
-  WS["~/ai-workspace/:<br/>root AGENTS.md"] --> ML["my-lib/:<br/>AGENTS.md"]
-  ML --> MD["context/<br/>domains/: its<br/>indexes"]
-  WS --> TL["team-lib/"]
-  TL --> CO["core"]
-  TL --> SK["skills/: its<br/>function and<br/>expert"]
-  TL --> TD["context/<br/>domains/: its<br/>indexes"]
-  TL --> FN["config/<br/>functions.yaml"]
-  WS --> PR["projects/this<br/>project/"]
-  PR --> PC["CLAUDE.md"]
-  PR --> PL["PROJECT-T3-<br/>LENS.md"]
-  PR --> PM["memory/, full<br/>index"]
-  PR --> PD["context/<br/>domains/: its<br/>indexes"]
-  PR --> PX["context/, index"]
-  K1[Key: loaded at start] ~~~ K2[On demand] ~~~ K3[Not loaded]
-  classDef loaded fill:#1E4958,stroke:#1E4958,color:#FFFFFF
-  classDef demand fill:#FFFFFF,stroke:#317891,stroke-dasharray:5 4,color:#112328
-  classDef off fill:#F8FAFC,stroke:#DEEAEF,color:#5E767D
-  class WS,MD,TL,CO,SK,TD,PR,PC,PL,PM,PD,PX,K1 loaded
-  class K2 demand
-  class ML,FN,K3 off
-```
-
-A subagent started from my-lib by the Agent tool also inherits its
-parent's full memory index, because Claude Code offers no switch to stop it. Long-run workers turn that off at launch.
+The always-on pane and the nightly memory session each start through a skill that carries that session's own steps.
+They load the same files as any other session in their folder.
 
 ## Lessons start as memory and move into context files
 
-Memory holds experience: a dated lesson with the reason behind it, written automatically as work happens, ranked by
-how often it is used, and replaced when something better comes along. Context files hold curated knowledge: what is
-true about a subject, organized into folders and corrected in place. Functions and domains each have both.
+Memory holds experience: a dated lesson with the reason behind it, written as work happens, ranked by how often it is
+used, and replaced when something better comes along. Context files hold curated knowledge: what is true about a
+subject, organized into folders and corrected in place.
 
-When a memory keeps proving true, the dream wake proposes promoting it and Jaime approves. It goes to one of five
-places:
+When a memory keeps proving true, the nightly memory session proposes promoting it and Jaime approves. A lesson about
+one tool, skill or activity becomes that thing's own behaviour automatically. Anything wider is only proposed.
 
 | Lesson type | Becomes |
 |---|---|
 | How to work | A skill, or a directive when it runs several skills in order |
 | What is true in a domain | A context file in that domain's folder |
-| A situational rule, for when a certain tool or path is in use | A Rowan lens, which fires on that tool or path |
+| One tool's or skill's rule | A guard, a default or a step in that tool |
 | One project's rule | A line in that project's `PROJECT-T3-LENS.md` |
 | A rule for every project | Part of the shared core |
 
-Every new memory must say which functions and domains it belongs to. The hook that saves memory files checks this,
-and sends back a memory with a missing tag or a domain that has no folder.
+Every new lesson must carry the jobs and domains it serves and an `aka:` line of everyday words. A guard on memory
+writes refuses a lesson with a missing tag or an unknown domain.
 
-## Each copy loads indexes at start and opens files later
+## Each session loads maps at start and opens files later
 
 | At start | On demand |
 |---|---|
-| Shared core, personal layer, root rules | Any skill or directive, found through find-skill |
-| The identity slice for the level | The rest of identity (Level 1 only) |
-| Index lines of the relevant domain folders | Any context file those indexes list |
-| Rowan memory rows tagged with the function and domains | The full text of any memory |
-| The project's full memory index, in a project | Any project memory file |
-| The project lens, in a project | Lenses, when a tool call matches them |
+| Shared core, personal layer, project lens | Any skill or directive, found through find-skill |
+| Identity | Any context file a domain index lists |
+| Both domain catalogs | The full text of any memory, found by search |
+| Key lessons of the project's declared domains | Any other domain's key lessons |
+| The project's memory index, in a project | Any project memory file |
 
-A domain with 40 files costs 40 short lines at start. A file whose full text every copy in that domain needs, such
-as billing's data meanings, is marked to load in full.
+Before planning, a rule at the top of the core sends the agent to the `recall-memory` skill, which searches memory and
+opens every lesson that overlaps the task. A domain with 40 files costs 40 short lines at start, and its files open
+when the task needs them.

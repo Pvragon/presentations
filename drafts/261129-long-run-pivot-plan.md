@@ -3,12 +3,14 @@ template: plan
 version: 0.1.0
 summary: "Plan only, rebuild PAUSED until the workspace changes (context-loading build, knowledge-layer v0.5) are implemented. The long-run pivot Jaime decided on 2026-11-29: keep lr5's verification spine, drop the node tree, run long goals as one Opus architect stretched over time through chained single-builder runs, and keep the 11/24 harness-fault route (report, fast fix with fastcheck and replays, hot-patch, resume). Module-by-module keep, drop and rebuild; build order after the gate; how it is proven; three open decisions."
 created: 2026-11-29
-last_updated: 2026-11-29
+last_updated: 2026-12-01
 maintainer: rowan-anicca
 status: draft
 ---
 
 # The long-run pivot: one architect, the same checks
+
+**As built (2026-12-01).** The context assembler this plan mentions was built on 2026-11-30 and retired on 2026-12-01, with the start hooks it relied on. No hook now loads context. Identity, rules, domain catalogs and each domain's key lessons load through `CLAUDE.md` files and imports, and subagents are briefed by the `brief-subagent` skill. Where the plan has `briefs` call the assembler, how long-run workers get their context is open until the rebuild; the briefing skill is the route that exists today. Current design: https://prez.prgn.ai/drafts/261128-context-loading-design.
 
 **This is a plan only. The rebuild is paused until the workspace changes are implemented** (Jaime, 2026-11-29 about
 1:30 AM PT: "The long run rebuild is paused till we implement the workspace changes."). Those changes are the
