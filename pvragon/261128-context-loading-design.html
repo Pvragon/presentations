@@ -159,7 +159,7 @@
   </div>
   <h1>How each session gets <span class="accent">its context</span></h1>
   
-  <div class="meta"><span>Version 1.1.0</span><span>Updated 2026-12-02</span></div>
+  <div class="meta"><span>Version 1.1.1</span><span>Updated 2026-12-02</span></div>
 </header>
 
 <article>
@@ -849,7 +849,7 @@ brief goes without the &ldquo;Who I am&rdquo; section, and workspace facts name 
 <h2>Where this falls short</h2>
 <ul>
 <li><strong>Recall below 100%.</strong> On the finished system, thread openers are applied in 22 of 24 runs at each model, mid-task asks in 20 of 24 (sonnet) and 19 of 24 (haiku), and briefed subagents in 16 of 16. The weakest shape was mid-thread asks: 22 of 48 before the system-level recall line, 39 of 48 now. The line reaches only sessions started by the workspace&rsquo;s launch commands, not a bare <code>claude</code> or a headless <code>claude -p</code> job. The gap is carried in the backlog item <code>my-lib/backlog/261201-recall-targets-below-100.md</code>.</li>
-<li><strong>Search misses.</strong> In the latest eval, 4 of 13 misses were a search that ran without listing the lesson, and 2 were a lesson listed but not opened. Per-field rarity weighting lowered the number of queries whose best lesson ranks first (14 against 21 of 57 replayed queries) and raised the number that rank in the top 8. Over 236 replayed queries it trades 9 first places for 16 top-8 places. Agents open the lesson at about the same rate anywhere in the top 8, so the weighting stays. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project&rsquo;s own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.</li>
+<li><strong>Search misses.</strong> In the latest eval, 4 of 13 misses were a search that ran without listing the lesson, and 2 were a lesson listed but not opened. Per-field rarity weighting lowered the number of queries whose best lesson ranks first (14 against 21 of 57 replayed queries) and raised the number that rank in the top 8. Over 236 replayed queries it trades 9 first places for 16 top-8 places. Agents open the lesson at about the same rate anywhere in the top 8, so the weighting stays. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project&rsquo;s own name is down-weighted. Every lesson has a plain summary, and every live lesson has an aka: line; only lessons already replaced by a rule or a skill lack one. Searching by meaning rather than shared words is planned with the database memory search.</li>
 <li><strong>Six items from the memory system&rsquo;s launch review stay open.</strong>
   Small upkeep sessions under the 18-lesson limit still count as reads, because separating them needs a marker a session
   sets for itself. A session that crosses that limit on its second night keeps its first night&rsquo;s reads. Three fields

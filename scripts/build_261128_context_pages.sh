@@ -1,7 +1,7 @@
 #!/bin/bash
 # ---
 # template: execution
-# version: 1.0.0
+# version: 1.1.0
 # summary: "Rebuild the two 261128 context-loading pages (design and explainer) from their committed sources beside them, with their live arguments."
 # created: 2026-11-28
 # last_updated: 2026-12-02
@@ -11,5 +11,15 @@
 OUT=${1:-/home/jkhereford/ai-workspace/projects/presentations/pvragon}; shift
 cd /home/jkhereford/ai-workspace/team-lib
 D=/home/jkhereford/ai-workspace/projects/presentations/pvragon
-python3 skills/markdown-to-branded-html/scripts/md_to_branded_html.py $D/261128-context-loading-design.md $OUT/261128-context-loading-design.html --brand pvragon --share-header --eyebrow "Pvragon · ai-workspace · Context loading" --accent-words 2 --footer "Source: projects/presentations/pvragon/261128-context-loading-design.md." "$@" 2>&1 | grep -v '^ok \|contrast'
-python3 skills/markdown-to-branded-html/scripts/md_to_branded_html.py $D/261128-rowan-instantiation-explainer.md $OUT/261128-rowan-instantiation-explainer.html --brand pvragon --share-header --eyebrow "Pvragon · ai-workspace · Context loading" --accent-words 2 --footer "Design: prez pvragon/261128-context-loading-design. Source: projects/presentations/pvragon/261128-rowan-instantiation-explainer.md." "$@" 2>&1 | grep -v '^ok \|contrast'
+# The renderer's output is filtered for noise, but its exit status is kept: a failed copy gate (or any render
+# error) fails this script, so a stale HTML page is never mistaken for a fresh one.
+render() {
+  python3 skills/markdown-to-branded-html/scripts/md_to_branded_html.py "$@" 2>&1 | grep -v '^ok \|contrast'
+  local rc=${PIPESTATUS[0]}
+  if [ "$rc" -ne 0 ]; then echo "build_261128_context_pages: render of $1 FAILED (exit $rc)" >&2; fi
+  return "$rc"
+}
+fail=0
+render $D/261128-context-loading-design.md $OUT/261128-context-loading-design.html --brand pvragon --share-header --eyebrow "Pvragon · ai-workspace · Context loading" --accent-words 2 --footer "Source: projects/presentations/pvragon/261128-context-loading-design.md." "$@" || fail=1
+render $D/261128-rowan-instantiation-explainer.md $OUT/261128-rowan-instantiation-explainer.html --brand pvragon --share-header --eyebrow "Pvragon · ai-workspace · Context loading" --accent-words 2 --footer "Design: prez pvragon/261128-context-loading-design. Source: projects/presentations/pvragon/261128-rowan-instantiation-explainer.md." "$@" || fail=1
+exit $fail
