@@ -693,7 +693,7 @@ committed rules file that <code>memory_validate.py</code> reads, so <code>ws</co
 names, so no file is held to another kind&rsquo;s rules. Before the cutover, a nightly pass puts any directly edited lesson
 back into template form through <code>ws</code>, keeping every value.</p>
 <p>Every other kind of file the workspace writes (briefs, handoffs, context files and more) also gets a template, on the
-same renderer and validator.</p>
+same renderer and validator, in this same effort.</p>
 <h2>Writing a memory</h2>
 <p>In database mode a write lands in Postgres first, in a transaction, and the file follows under the same lock. If the
 database is down, the file is still written and the write waits in the holding queue.</p>

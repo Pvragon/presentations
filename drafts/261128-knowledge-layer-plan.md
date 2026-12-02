@@ -123,6 +123,8 @@ the rules and skills own that.
   gives them files of their own, written through `ws`, so the whole of current-state is generated.
 - **A template for every memory kind.** Lessons, recent-event day files and current-state sections each get a
   template that fixes their fields, order and sections, and `ws` writes every file from it.
+- **A template for every other file kind.** Briefs, handoffs, context files and every other kind the workspace writes
+  get templates too, on the same renderer and validator.
 - **A database record.** After the cutover, every write lands in Postgres first, inside a transaction, with the file
   written right after. The database keeps the history; the files stay what every reader reads.
 
@@ -217,7 +219,7 @@ The files are what every reader reads, so they must always match the record.
 - **Writes held while the database is down carry the file's new hash,** so `ws` recognises them as its own when the
   database returns.
 
-### Effort 2 is built in eight steps
+### Effort 2 is built in nine steps
 
 0. **Probe the platform and measure today's search.** Test every channel Effort 2 relies on, in auto mode, in the
    dream wake's mode, at real sizes and from every kind of start. Run the recorded search replays and the recall eval
@@ -248,6 +250,9 @@ The files are what every reader reads, so they must always match the record.
    then changed on a given date, and why. The design for building memory from transcripts starts here.
 7. **Write install guides for other people.** `ws setup` and guides for Windows, macOS and Linux in both modes,
    tested on a fresh Windows machine and a fresh Mac.
+8. **Give every other file kind a template.** Once step 1's renderer and validator exist, a planning pass
+   inventories the 138 `template:` names, merges them into a small set of kinds, and writes a template for each. Each
+   kind's writer then moves onto the renderer. This step runs beside steps 2 to 7 and does not hold up the cutover.
 
 ### Each step's gate, and how it is undone
 
@@ -264,10 +269,11 @@ beside the plan.
 | 5 | Lossless round trip | Dropped link |
 | 6 | Dates answer right | Contradiction |
 | 7 | Fresh installs | Missing prerequisite |
+| 8 | Every kind templated | Wrong-kind file |
 
 Each step is undone in one move. Steps 0 and 4 change nothing live. Steps 1 and 2 are git commits, reverted as such.
-Step 3 is undone by turning the database off, step 5 by `ws mode files`, step 6 by switching its features off, and
-step 7 by not publishing the guides.
+Step 3 is undone by turning the database off, step 5 by `ws mode files`, step 6 by switching its features off,
+step 7 by not publishing the guides, and step 8 by reverting its commits.
 
 ### Effort 2 is done when two weeks pass with nothing lost
 
@@ -277,7 +283,7 @@ step 7 by not publishing the guides.
 - The weekly restore drill passes every week.
 - Search finds at least every lesson today's search finds, and more of the searched-but-missed cases, at a speed
   agents can afford at every task.
-- Steps 6 and 7 pass their gates.
+- Steps 6, 7 and 8 pass their gates.
 
 ### How Effort 2 is run
 
@@ -316,7 +322,6 @@ even when Effort 2 finds it. Effort 2's steps then start from the repaired files
 | Memory built from transcripts | Backlog, first after Effort 2 |
 | Searching recent events (T1) | Later, if needed |
 | Team-repo memory in the database | Stays files |
-| Templates for non-memory files | Own workstream |
 | Echo1 | Out of scope |
 
 ## Effort 3: The workspace gains ontologies
@@ -372,7 +377,7 @@ even when Effort 2 finds it. Effort 2's steps then start from the repaired files
 | Files-mode search | `search_memory.py`, permanent (12/01) |
 | Search interface | Command line and `corpus()`, `rank()` |
 | Memory files | Kept; every reader reads them |
-| Templates | Every file kind has one (12/01) |
+| Templates | Every file kind, in Effort 2 (12/02) |
 | Two surfaces | Start index and search, unchanged (12/01) |
 | Direct lesson edits | Checked until cutover, then refused (12/01) |
 | Lesson versions | None (12/01) |
@@ -640,11 +645,11 @@ standard template: briefs, lessons, recent events, context files, handoffs and e
 template files, so most names label a file without defining it. A template fixes four things for its kind: the
 frontmatter fields, their order and formats, which fields are required, and the body's sections.
 
-- **Effort 2 builds the mechanism and covers memory.** Step 1 defines the templates for lessons (one per type:
+- **Step 1 builds the mechanism and covers memory.** It defines the templates for lessons (one per type:
   feedback, project, reference, user and process), recent-event day files and current-state sections, and builds
   one renderer and one validator that work from any template.
-- **Every other kind is its own workstream,** with its own planning pass: inventory the 138 names, merge them into a
-  small set, write a template for each, and move each kind's writer onto the renderer. Briefs already come from one
+- **Step 8 covers every other kind, inside Effort 2** (Jaime, 12/02), after its own planning pass: inventory the 138
+  names, merge them into a small set, write a template for each, and move each kind's writer onto the renderer. Briefs already come from one
   template (`brief-subagent`), which joins the same registry.
 - **`ws validate` checks a file against the template its kind names,** so a file of another kind is never held to the
   lesson rules.
@@ -887,6 +892,12 @@ The options considered for backing up the database through GitHub:
 - **Step 7, template and install guides.** `ws setup`, the empty schema, and guides for Windows (Docker Desktop, or the
   native installer with pgvector), macOS (Postgres.app, Homebrew or Docker Desktop) and Linux (distribution packages).
   Gate: a fresh Windows machine and a fresh Mac each install both modes and write a first memory from the guides alone.
+- **Step 8, templates for every other file kind.** Starts after step 1 and begins with a planning pass over the 138
+  `template:` names in team-lib and my-lib: which names are one kind, what each kind's fields, order, required fields
+  and body sections are, and which programs and skills write each kind. Then each kind gets its template in the
+  registry, and its writers move onto the shared renderer, one commit per kind. Gate: every `template:` name in
+  team-lib and my-lib maps to a defined template; `ws validate` checks each file against its own kind's template; a
+  planted file checked against another kind's template fails, and so does a planted writer that skips the renderer.
 
 ### Graphiti's capabilities, rebuilt in Postgres
 

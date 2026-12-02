@@ -366,7 +366,7 @@ names, so no file is held to another kind's rules. Before the cutover, a nightly
 back into template form through `ws`, keeping every value.
 
 Every other kind of file the workspace writes (briefs, handoffs, context files and more) also gets a template, on the
-same renderer and validator.
+same renderer and validator, in this same effort.
 
 ## Writing a memory
 
