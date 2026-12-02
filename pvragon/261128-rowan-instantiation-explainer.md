@@ -11,11 +11,9 @@ status: built
 # How Rowan starts in each kind of session
 
 Every copy of Rowan starts with the shared operating rules, a short file saying who Rowan is, and a map of where
-knowledge lives. No hook builds that text at session start. Claude Code reads it from files: rules files
+knowledge lives. Claude Code reads that text from files at session start: rules files
 (`CLAUDE.md`, `AGENTS.md`) and the `@` imports inside them. Where a session starts decides which files it reads.
-The full reference is the context-loading design at https://prez.prgn.ai/drafts/261128-context-loading-design.
-
-No script chooses a slice of identity or memory for the session.
+The full reference is the context-loading design at https://prez.prgn.ai/pvragon/261128-context-loading-design.
 
 ## What every session loads
 
@@ -67,8 +65,7 @@ second project needs it.
 A thread in my-lib, team-lib, a project or the personal folder loads the rules for that folder, the identity, the
 domain catalogs, the output style, and the key lessons of any domain the project declares. Claude Code's auto-memory
 also loads Rowan's memory index (`MEMORY.md`) at the start of any session in `~/ai-workspace`, my-lib, agents,
-personal, team-lib or beneath them, subagents included. That index lists topic lessons ranked by recent use, and Jaime
-chose this on purpose: it is one of two surfaces beside search. Projects such as Deckwright and ridecare-main load their
+personal, team-lib or beneath them, subagents included. That index lists topic lessons ranked by recent use. Projects such as Deckwright and ridecare-main load their
 own memory index instead. A lesson's full text is found by search.
 
 A persona thread, such as the CFO persona, is an ordinary thread plus the persona's skill.

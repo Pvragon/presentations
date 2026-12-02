@@ -1,0 +1,95 @@
+{
+  "input": "../projects/presentations/pvragon/261021-long-run-pilot-timeline.md",
+  "output": "../projects/presentations/pvragon/261021-long-run-pilot-timeline.html",
+  "model": "sonnet",
+  "seconds": 21.8,
+  "sentences_checked": 743,
+  "acknowledged": true,
+  "checked": "2026-10-21T15:16:32",
+  "findings": [
+    {
+      "quote": "Script: skills/long-run/scripts/run_timeline.py 0.1.0. Re-run it to refresh; with the same sources and --until the output is byte-identical apart from the generated-at comment.",
+      "rule": "stance:shape 2",
+      "why": "Narrates how the document was built and its reproducibility rather than telling the reader about the subject.",
+      "rewrite": "Source: skills/long-run/scripts/run_timeline.py 0.1.0."
+    },
+    {
+      "quote": "Shifts come from STATE.shifts. A shift with an end ended by the harness (clean rotation). One without an end whose successor started within 3 minutes of a watchdog kill line was a watchdog kill; any other is a hand rotation (inferred).",
+      "rule": "stance:shape 2",
+      "why": "Describes the pipeline's classification method rather than the run itself; the reader sees the classification in the table.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Features planned = logs/frozen-snapshots/1/features.json; added = features created by a freeze (logs/freeze-log.jsonl hunks starting @@ -0,0). The source of an addition is its from_finding field, else the title of the freeze's decision in DECISIONS.md.",
+      "rule": "stance:shape 2",
+      "why": "Build narration of how the numbers were derived.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Verify history is evidence/verify/.log: the stamp in the file name is when that verify started, and exit: inside it is the result. Passing at cutoff uses the latest log per feature, not STATE, because STATE records are written when a whole batch ends.",
+      "rule": "stance:shape 2",
+      "why": "Explains the document's data-extraction method instead of the subject.",
+      "rewrite": ""
+    },
+    {
+      "quote": "First passes use STATE.verified[].first_pass_at (the record time) and fall back to the first passing log's stamp.",
+      "rule": "stance:shape 2",
+      "why": "Method narration about how the table was computed.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Regression catcher: a failing log at a lane's merge_commit for one of that lane's features is a lane merge verify; other logs at one commit with stamps within 15 minutes of each other are one verify invocation (inferred).",
+      "rule": "stance:shape 2",
+      "why": "Explains the classification logic used to build the page rather than the subject.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Regression cause (inferred): the first-parent commits after the last passing commit up to the failing commit; the nearest one that touched a file named in the verify command or the failing log, or a fixture dir of the feature.",
+      "rule": "stance:shape 2",
+      "why": "Method narration of how causes were inferred.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Time to catch runs from the inferred cause commit's committer time to the failing verify's start; it is not recorded where no cause was inferred. Time to fix runs from the failing verify to the next passing one.",
+      "rule": "stance:shape 1",
+      "why": "Explains the document's own column and metric conventions.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Watchdog lines are deduplicated exactly (the log writes each line twice); hung episodes start at the first hung (Nm, ...) line minus N.",
+      "rule": "stance:shape 2",
+      "why": "Narrates processing steps used to build the page.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Transcript: Jaime's messages are non-meta user turns with real text (and queued prompts), excluding tool results, task and agent notifications and scheduled /loop wakes; recaps are assistant lines starting \u203b recap: (with the Now: line after them); built-in away summaries are counted separately. Sidechain entries are skipped.",
+      "rule": "stance:shape 2",
+      "why": "Describes counting method, not the subject.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Stale verify records: a result recorded (in STATE.verified or an attempts/.jsonl verify row) more than a minute after its log started, while a log of the same feature with the opposite result started in between, is listed as a record written over a newer result.",
+      "rule": "stance:shape 1",
+      "why": "Explains the document's own listing convention.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Setback costs are measured only where the sources bound them; the finding column matches each setback to a P-NN section by a time (\u00b12 min) or commit hash it mentions, else by keyword (marked inferred).",
+      "rule": "stance:shape 1",
+      "why": "Explains how the table's columns were built and matched.",
+      "rewrite": ""
+    },
+    {
+      "quote": "The run was still RUNNING when this was generated; numbers describe the state at the cutoff.",
+      "rule": "stance:shape 2",
+      "why": "Restates the cutoff already given in the source line and summary; narrates generation.",
+      "rewrite": ""
+    },
+    {
+      "quote": "Caught by: targeted verify (this feature alone), run right after lane L24's merge; also supervisor alert 10-21 12:18Z / 05:18 PT.",
+      "rule": "stance:shape 1",
+      "why": "Not flagged strongly; kept out.",
+      "rewrite": ""
+    }
+  ]
+}

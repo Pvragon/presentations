@@ -1,5 +1,17 @@
 {
   "buildCommand": "",
   "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/drafts/261128-context-loading-design",
+      "destination": "/pvragon/261128-context-loading-design",
+      "permanent": true
+    },
+    {
+      "source": "/drafts/261128-rowan-instantiation-explainer",
+      "destination": "/pvragon/261128-rowan-instantiation-explainer",
+      "permanent": true
+    }
+  ]
 }
