@@ -154,177 +154,512 @@
 
 <header>
   <div class="top">
-    <div class="eyebrow">Pvragon · AI workspace · Plan</div>
+    <div class="eyebrow"></div>
     <img class="logo" alt="Pvragon" src="data:image/png;base64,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">
   </div>
   <h1>One knowledge layer for the AI workspace, built in three efforts</h1>
   
-  <div class="meta"><span>Version 0.6.1</span><span>Updated 2026-12-01</span></div>
+  <div class="meta"><span>Draft</span><span>v0.7.5</span><span>Updated 2026-12-01</span></div>
 </header>
 
 <article>
-<p><strong>As built (2026-12-01).</strong> The context assembler this plan mentions was built on 2026-11-30 and retired on 2026-12-01, with the start hooks it relied on. No hook now loads context. Identity, rules, domain catalogs and each domain&rsquo;s key lessons load through <code>CLAUDE.md</code> files and imports, and subagents are briefed by the <code>brief-subagent</code> skill. Wherever the plan says &ldquo;assembler&rdquo;, read those routes. The step that moves the assembler to the database is open: what moves is the memory search and the key-lesson files that the routes above use. Current design: https://prez.prgn.ai/drafts/261128-context-loading-design.</p>
-<h2>We build three things in order, finishing each before the next</h2>
-<p>The plan splits into three efforts. Each one is built, checked and closed before the next one starts, because each
-depends on the one before it.</p>
+<h2>Terms</h2>
+<ul>
+<li><strong>Memory:</strong> the records kept in a memory folder: recent events, lessons, current-state&rsquo;s sections, the session
+  log and the dream journal, with their archives. Memories are data, and in database mode they live in Postgres. A
+  memory folder also holds generated files (<code>MEMORY.md</code>, <code>MEMORY-archive.md</code>, <code>current-state.md</code>, <code>indexes/</code>,
+  <code>seeded.yaml</code>) and backups; those are built from memories and are not memories themselves.</li>
+<li><strong>Lesson:</strong> one kind of memory, the lasting topic file (<code>feedback_</code>, <code>project_</code>, <code>reference_</code>, <code>user_</code>, <code>process_</code>).</li>
+<li><strong>Central context:</strong> everything an agent loads that is not memory: the rules files, identity, skills, context
+  files and, in Effort 3, ontologies. Central context is definitions, and its record is git.</li>
+</ul>
+<h2>The three efforts, and where each stands</h2>
+<p>The plan builds three things in order. Each is built, checked and closed before the next one switches anything over,
+because each depends on the one before it.</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
 <th>Effort</th>
 <th>What it gives</th>
-<th>Done when</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1. Context everywhere</td>
-<td>The right slice per session</td>
-<td>Re-test matches design</td>
+<td>The right context per start</td>
+<td>Built; close-out watch</td>
 </tr>
 <tr>
 <td>2. Memory in a database</td>
 <td>Search, history, dates</td>
-<td>Two weeks, nothing lost</td>
+<td>Next</td>
 </tr>
 <tr>
 <td>3. Ontologies</td>
 <td>Checked terms and rules</td>
-<td>Most terms accepted</td>
+<td>After Effort 2</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Effort 1 finishes the work of 11/26 to 11/28.</strong> The project foundation gave every project the shared rules and
-  its own memory. The context-loading design then said what each session and subagent should load. Effort 1 builds
-  that design on today&rsquo;s files and closes out the foundation.</li>
-<li><strong>Effort 2 moves memory into Postgres.</strong> Memory gains search by meaning, a record of when each fact changed, and
-  the other things Graphiti does. Effort 1&rsquo;s assembler then reads the database instead of the files.</li>
-<li><strong>Effort 3 adds ontologies.</strong> Each domain gets a checked file that says what its things are and which rules hold,
-  and memories link to those terms. It needs Effort 2&rsquo;s database for the links and the search.</li>
+<li><strong>Effort 1</strong> gave every thread and subagent the rules, identity and memory it needs, on today&rsquo;s files. It also gave
+  memory files one writer, one flat frontmatter layout and a read-history table. It closes after seven clean nightly
+  audits and its last open workstreams.</li>
+<li><strong>Effort 2</strong> makes Postgres the record of memory. <code>ws</code>, the workspace command, stays the only writer and gains a
+  database behind it. Search learns to find a lesson by meaning and along its links, behind the command agents
+  already use. Memory gains a history of every change, dates for when a fact held, and typed links.</li>
+<li><strong>Effort 3</strong> adds ontologies: a checked file per domain that says what its things are and which rules hold, with
+  memories linked to those terms.</li>
+<li><strong>Effort 2&rsquo;s first five steps (0 to 4) can run while Effort 1 finishes its watch.</strong> They add a database beside the
+  files and change nothing that Effort 1&rsquo;s checks measure. The cutover (step 5) waits until Effort 1 has closed.</li>
 </ul>
-<h2>Effort 1: Every session and subagent gets the context it needs</h2>
-<h3>Today the wrong things load in the wrong places</h3>
-<p>The context-loading design (https://prez.prgn.ai/drafts/261128-context-loading-design) measured what each kind of
-session loads today. Three gaps matter most:</p>
+<h2>Effort 1 as built</h2>
+<p>Effort 1 loads context without start hooks. Threads load through <code>CLAUDE.md</code> files and <code>@</code> imports. Subagents load
+through a brief that a skill writes. Lessons are found by search. The full design is the context-loading design
+(https://prez.prgn.ai/drafts/261128-context-loading-design).</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>How it reaches a session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared rules, personal layer</td>
+<td><code>CLAUDE.md</code> chain and imports</td>
+</tr>
+<tr>
+<td>The recall rule</td>
+<td>Rules files; system prompt at launch</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>One <code>@</code> import for every start</td>
+</tr>
+<tr>
+<td>&ldquo;Who I am&rdquo;</td>
+<td>Output style; judging briefs</td>
+</tr>
+<tr>
+<td>Domain catalogs</td>
+<td>Imported by the rules files</td>
+</tr>
+<tr>
+<td>A domain&rsquo;s key lessons</td>
+<td>Generated file, imported per project</td>
+</tr>
+<tr>
+<td>A project&rsquo;s lessons</td>
+<td><code>@memory/MEMORY.md</code> import</td>
+</tr>
+<tr>
+<td>Rowan&rsquo;s index</td>
+<td>Claude Code&rsquo;s memory, Rowan&rsquo;s homes</td>
+</tr>
+<tr>
+<td>Any lesson</td>
+<td><code>search_memory.py</code>, then open the file</td>
+</tr>
+<tr>
+<td>Subagent context</td>
+<td><code>brief-subagent</code> skill</td>
+</tr>
+</tbody>
+</table></div>
+<p>Effort 1 also changed how memory files are written and ranked:</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One writer</td>
+<td><code>ws</code> (<code>team-lib/executions/ws.py</code>)</td>
+</tr>
+<tr>
+<td>One set of checks</td>
+<td><code>memory_validate.py</code></td>
+</tr>
+<tr>
+<td>Write guard</td>
+<td>Checks every lesson write</td>
+</tr>
+<tr>
+<td>Write log</td>
+<td><code>runtime/state/memory-writes.jsonl</code></td>
+</tr>
+<tr>
+<td>Writer gate</td>
+<td>Nightly; no writer outside <code>ws</code></td>
+</tr>
+<tr>
+<td>Read history</td>
+<td><code>runtime/state/memory-access.json</code></td>
+</tr>
+<tr>
+<td>Frontmatter</td>
+<td>One flat layout</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li><strong>Rowan&rsquo;s whole memory index loads in every project.</strong> It arrives through about 5,961 links into Claude Code&rsquo;s own
-  memory feature, while the projects&rsquo; own lessons stay nearly empty.</li>
-<li><strong>Subagents and long-run workers get no domain knowledge.</strong> Roles and domains exist only inside the long-run
-  harness, and there is no store of domain knowledge for anyone to draw on.</li>
-<li><strong>Some sessions miss the shared rules.</strong> The nightly dream wake loads no shared core, and a worktree can load it
-  twice or load my-lib&rsquo;s copy instead.</li>
+<li><strong><code>ws</code> is the workspace command:</strong> the AI workspace&rsquo;s general command-line tool, whose subcommands name what they
+  act on. Today it runs in files mode with <code>ws memory add</code>, <code>update</code>, <code>append</code>, <code>supersede</code> and <code>body</code>, and
+  <code>ws validate</code>; the <code>memory_edit</code> library call combines several changes in one write. Each write takes a lock,
+  re-reads the file, validates, and replaces it in one step, keeping every byte it did not change. Twelve program
+  writers moved onto it, each with a test that a field it does not own survives.</li>
+<li><strong>Read history left the files.</strong> Lesson files no longer change when they are read. A nightly fold reads every
+  lesson read, edit and write from the session transcripts and updates one table, with the same two-strength rules
+  the old read hook used. Eval runs no longer count as reads.</li>
+<li><strong>The frontmatter is flat.</strong> Fields that sat only in a nested <code>metadata:</code> block moved to the top level; only <code>type</code>
+  stays nested, for Claude Code&rsquo;s own template. Lessons carry no <code>version:</code>.</li>
+<li><strong>Agents may still edit lessons directly</strong> with Edit and Write. The guard checks each such write and refuses only a
+  problem the write adds. Refusing direct edits waits for Effort 2&rsquo;s cutover.</li>
 </ul>
-<h3>Effort 1 is built in eight steps, on today&rsquo;s files</h3>
-<p>The step-by-step build sheet is <code>my-lib/runtime/deliverables/261129-effort1-build-sheet.md</code>.</p>
-<ol>
-<li><strong>Test the eight Claude Code behaviours the design relies on.</strong> Four of them have been seen only as names inside
-   Claude Code&rsquo;s program and never run. Each test has a control that must fail. Each behaviour has a fallback in
-   case it does not work.</li>
-<li><strong>Build the assembler.</strong> The assembler is one script that decides what each session or subagent loads. It
-   decides by level, by the project, by the job and by the subject. It writes a daily record of what it gave each
-   one, so the audit can check it. A subagent&rsquo;s memory comes in layers: a short pointer to what exists and how to
-   search it, the best-matching memories as one line each, and full files only when its task needs them.</li>
-<li><strong>Create the domain folders and the list of jobs.</strong> A domain is a folder of context files about one subject, with
-   a generated index. The first ones are billing, third-party data and brand design in team-lib, Magic: The Gathering
-   in my-lib, Echo1 in ridecare-main, and mahjong in mahjong-card-db. The six jobs (plan, build, review, decide,
-   audit, generic) become the tags for memories. Subject files move out of <code>context/indexed/</code> into their folders,
-   and every reference to them is rewritten. A one-time pass then tags every existing memory with its job and
-   domains, checked on a random sample before it is applied, since only 33 of 1,323 carry tags today.</li>
-<li><strong>Teach the memory writers the new tags.</strong> The debrief tags each new memory with its job and its domains. The
-   memory write hook refuses a new memory whose tags name no real job or folder.</li>
-<li><strong>Wire it in.</strong> Session start and subagent start call the assembler. The long-run harness is wired in its own
-   rebuild, which waits for this work. Claude Code&rsquo;s
-   own memory feature is turned off in projects and workers, so Rowan&rsquo;s whole index stops loading there. The
-   current identity hook retires in the same step.</li>
-<li><strong>Extend the nightly audit.</strong> It compares what actually loaded with the daily record. It flags untagged memories
-   and projects that have sessions but no lessons. Each check has a test case that must fail.</li>
-<li><strong>Re-run the measurements.</strong> The eight situations the design measured are run again, plus a subagent given a job,
-   an expertise and a domain. Any situation that loads something the design does not say is a fault to fix.</li>
-<li><strong>Close out the project foundation.</strong> The 11/27 build ledger left these calls for you, and step 8 rechecks each
-   one before asking:
-   - push or pull request for seven team repos whose adoption waits on a branch (aon-rfp-rag, buylist,
-     create-etsy-toolkit-product, hackyourwords, prgn-play, ping and words), plus bidscout, which sits 61 commits
-     behind its origin;
-   - whether to adopt the published template mirror, ai-workspace-reference;
-   - one unpushed one-mahjong commit;
-   - how plain <code>claude -p</code> children stop loading the &ldquo;Who I am&rdquo; section of the output style.</li>
-</ol>
-<h3>Effort 1 is done when the re-test matches the design</h3>
+<p>Effort 1 hands Effort 2 six things it must keep working:</p>
 <ul>
-<li>Every situation in step 7 loads what the design says, and the nightly audit confirms it each night.</li>
-<li>Each foundation item in step 8 is decided or done. The foundation&rsquo;s two-week acceptance window, which began on
-  11/27, has closed with no open fault.</li>
-<li>Nothing in Effort 1 needs a database. Memory stays in today&rsquo;s files.</li>
+<li><strong>The search.</strong> <code>search_memory.py</code> ranks lessons for a task and prints each one&rsquo;s path and full summary. The recall
+  rule runs it at the start of every task, and the brief skill and the recall eval call its <code>corpus()</code> and <code>rank()</code>
+  functions directly. Both the command line and those two functions are the fixed seam.</li>
+<li><strong><code>ws</code> and its checks.</strong> Every program writes memory through <code>ws</code>, and <code>memory_validate.py</code> is the one set of
+  checks. Effort 2 puts the database behind the same operations.</li>
+<li><strong>The read-history table and its fold.</strong> <code>memory-access.json</code> holds each lesson&rsquo;s read count and strength, and
+  <code>iter_access_events()</code> in <code>memory_access.py</code> yields one record per lesson read or write.</li>
+<li><strong>The lesson format.</strong> One file per lesson, a <code>summary:</code> in the form &ldquo;When you <situation>, <do this>, because
+  <reason>&ldquo;, an <code>aka:</code> list of everyday words, <code>functions:</code> and <code>domains:</code> tags, a <code>**Why:**</code> line, and
+  <code>promoted_to:</code> when the lesson became a tool&rsquo;s behaviour.</li>
+<li><strong>Two ways to reach a lesson.</strong> The <code>MEMORY.md</code> index loads at the start of Rowan&rsquo;s sessions and lists lessons
+  ranked by use and recency. Search finds any lesson on demand, cold ones included. Both stay as they are.</li>
+<li><strong>The standing recall eval.</strong> <code>recall_eval.py</code> measures whether agents search, find, open and apply the right
+  lesson. It is the yardstick for Effort 2&rsquo;s search.</li>
 </ul>
 <h2>Effort 2: Memory moves into a database with search and history</h2>
-<h3>Grep cannot find a memory by meaning or by date</h3>
+<h3>What Effort 2 adds</h3>
+<p>Effort 2 makes each search find more, and gives memory a sense of time. It does not make an agent decide to search;
+the rules and skills own that.</p>
 <ul>
-<li><strong>Search works only on shared words.</strong> The memory audit counted 1,318 memories. Only 8% are visible in the index,
-  and 65% have never been opened. Grep finds a memory only when the question uses the memory&rsquo;s own words.</li>
-<li><strong>Memories go unused when they are needed.</strong> There are 35 recorded repeat misses where the memory existed, but no
-  search ran at the moment it was needed.</li>
-<li><strong>Nothing records when a fact stopped being true.</strong> A replaced lesson is marked &ldquo;SUPERSEDED&rdquo; in its summary text,
-  93 times so far. Nothing can answer &ldquo;what did we believe in August&rdquo;.</li>
-<li><strong>Hand-written files break.</strong> The audit found 16 broken frontmatter blocks, 72 missing summaries and 89 files with
-  no creation date.</li>
+<li><strong>Search by meaning.</strong> <code>search_memory.py</code> ranks by words, with <code>aka:</code> lists to widen them. A lesson phrased
+  differently from the task is missed, even when the search runs. Effort 2 adds search by meaning and along the links
+  between lessons.</li>
+<li><strong>When a fact stopped being true.</strong> Nothing answers &ldquo;what did we believe in August&rdquo;, and a replaced lesson is
+  recorded three different ways today. Effort 2 adds a history of every change, one way to record a replacement, and
+  dates for when a structured fact held.</li>
+<li><strong>Recent events as their own kind.</strong> Short-term facts and residue are dated files that nothing treats differently
+  from lessons, and two skills and a script still write them outside <code>ws</code>. Effort 2 makes them a separate kind of record, written
+  only through <code>ws</code>, and records which lessons the dream wake drew from them.</li>
+<li><strong>current-state from records.</strong> Its Blockers, Decisions and Notes sections live only in the file today. Effort 2
+  gives them files of their own, written through <code>ws</code>, so the whole of current-state is generated.</li>
+<li><strong>A template for every memory kind.</strong> Lessons, recent-event day files and current-state sections each get a
+  template that fixes their fields, order and sections, and <code>ws</code> writes every file from it.</li>
+<li><strong>A database record.</strong> After the cutover, every write lands in Postgres first, inside a transaction, with the file
+  written right after. The database keeps the history; the files stay what every reader reads.</li>
 </ul>
-<h3>Memory moves into Postgres, and git keeps a copy</h3>
+<h3>The design in brief</h3>
 <ul>
-<li><strong>Memory moves into Postgres 18 on this machine.</strong> Postgres is a database built for many writers at once. It has
-  search by meaning (the pgvector extension) and dates built in.</li>
-<li><strong>One command, <code>ws</code>, writes every memory.</strong> It checks each write before saving it and stamps the date, so the
-  broken-file faults above cannot happen again.</li>
-<li><strong>Every memory is still a file in git.</strong> <code>ws</code> also writes each memory as a markdown file in today&rsquo;s folders, and
-  the nightly job commits them. Diffs, backups and a readable copy all stay.</li>
-<li><strong>Ontologies, context files, lenses and identity stay files.</strong> They are definitions you review in git. The
-  database only indexes them for search.</li>
-<li><strong>Files mode stays a permanent choice.</strong> Anyone can keep memory in files, with <code>ws</code> still the one command. Files
-  mode is the default for a new install.</li>
+<li><strong><code>ws</code> stays the one writer, in both modes.</strong> Effort 2 adds commands for recent events and current-state, and a
+  database behind every operation.</li>
+<li><strong>In database mode, Postgres 18 holds the record.</strong> In files mode, the files hold it. Files mode stays a permanent
+  choice, and it is the default for a new install and for teammates.</li>
+<li><strong>Every memory file follows a template for its kind.</strong> A template fixes a kind&rsquo;s fields, their order, their
+  formats and its body sections. Step 1 writes the templates for the memory kinds and rewrites every lesson once to
+  match. From then on <code>ws</code> writes each lesson file from its fields in template order, in both modes. The database
+  stores the fields as columns and the body as text, so exporting a lesson gives back its file exactly, and a lost
+  field shows as a changed file.</li>
+<li><strong>Every reader keeps reading the files, in both modes.</strong> <code>ws</code> writes the file right after each database write, so
+  the files are always current. The index, current-state, the key-lesson files, the dream wake and agents read them as
+  today. Only what files cannot do comes from the database: search by meaning and links, history and dated facts.</li>
+<li><strong><code>search_memory.py</code> keeps its command line, its output and its one ranker.</strong> Database search is built and judged
+  in shadow, beside the live file search, until the cutover. <code>ws mode postgres</code> then switches database writes and
+  database search on together, so search never reads a database that lags the files.</li>
+<li><strong>Read history stays where Effort 1 put it.</strong> <code>memory-access.json</code>, written by the nightly fold, remains the one
+  store of read counts in both modes; the database loads a copy for its queries.</li>
 </ul>
-<h3>Effort 2 is built in seven steps</h3>
-<ol>
-<li><strong>Install Postgres and write the memory schema.</strong> Install Postgres 18 and pgvector from the Arch packages. Write
-   the memory schema in LinkML: the kinds of memory, their fields, the links between them and their dates. LinkML
-   generates the database tables and the checks <code>ws</code> runs. Run those checks over every existing memory without
-   changing anything. The list of files that fail becomes the migration&rsquo;s to-do list.</li>
-<li><strong>Run the database beside the files.</strong> Build the one-time import, the export back to files, a holding queue for
-   writes made while the database is down, nightly backups and a weekly restore test. The files stay the record.
-   This step passes when importing and then exporting reproduces the files exactly, and a restore from backup works.</li>
-<li><strong>Build search.</strong> A <code>recall</code> command searches by words, by meaning and along the links between memories, then
-   merges the three rankings. The model that turns text into meaning vectors is picked from independent benchmarks
-   of models that run on this machine, then confirmed on our own misses. This step passes when <code>recall</code> finds more
-   of the 35 misses than grep does, with no more false alarms, and still answers the 15 questions of the August test.</li>
-<li><strong>Surface memories at the moment of a claim.</strong> Each memory about a situation gets a <code>cue:</code> line. Before a reply
-   goes out, a check matches its claims against the cues and shows at most three memories. This step passes when
-   more of the 35 misses surface at their moment, with at most one false alarm per session on average.</li>
-<li><strong>Switch the record to the database.</strong> <code>ws</code> becomes the only writer of memory, and the debrief writes through it.
-   A hook refuses direct edits to memory files. The index, current-state, the dream wake and the assembler read the
-   database. This step passes when their output on day one matches what the files produced the day before, and two
-   weeks then pass with no lost write.</li>
-<li><strong>Add history and the rest of what Graphiti does.</strong> A history table keeps every change. Structured facts, such as
-   a contract&rsquo;s mileage rate, carry the dates they were true, and a new value closes the old one. A replaced lesson
-   points to the one that replaced it. One person&rsquo;s different names (David, David Roberts, DR) link to one record,
-   and the dream wake writes summaries of clusters of related memories. This step passes when &ldquo;what did we believe
-   on a date&rdquo; returns the right answer for a set of test facts, and a contradicting write closes the old version.</li>
-<li><strong>Write install guides for other people.</strong> <code>ws setup</code> and guides for Windows, macOS and Linux, in both modes. This
-   step passes when a fresh Windows machine and a fresh Mac each install both modes and write a first memory, using
-   only the guides.</li>
+<h3>Memory tiers, and three questions about time</h3>
+<p>The memory architecture&rsquo;s tiers carry into the database unchanged.</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>What it holds</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1, recent events</td>
+<td>Day files, session log, dream journal</td>
+<td>Database (record)</td>
+</tr>
+<tr>
+<td>T2, lasting lessons</td>
+<td>Lesson files</td>
+<td>Database (record)</td>
+</tr>
+<tr>
+<td>T3, situational knowledge</td>
+<td>Skills, domain files, project lenses</td>
+<td>Files in git</td>
+</tr>
+<tr>
+<td>T4, always-on rules</td>
+<td>Rules files, identity</td>
+<td>Files in git</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>T1 and T2 are different kinds of record.</strong> A recent event is keyed by its date and its session, keeps today&rsquo;s
+  form (a block per session in the day&rsquo;s file, a line per session in the session log, an entry per wake in the dream
+  journal), and is only appended to or archived. A lesson is keyed by its file
+  name, refined in place, and ranked by use. When the dream wake turns recent events into a lesson, a
+  <code>consolidated_from</code> link on the lesson records which session blocks it came from.</li>
+<li><strong>T1 is not searched in Effort 2.</strong> Recent events are read by date at cold start and by the dream wake, as today.
+  Search covers lessons, the T2 tier.</li>
+<li><strong>T3 and T4 stay files.</strong> They are definitions reviewed in git, with their own writers. Nothing that writes memory
+  can write them, which is the architecture&rsquo;s rule that the tiers stay independent.</li>
+<li><strong>&ldquo;When&rdquo; is three separate questions:</strong></li>
+</ul>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answers it</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When did it happen?</td>
+<td>Date and session keys</td>
+<td>T1</td>
+</tr>
+<tr>
+<td>How reachable is it now?</td>
+<td>Two-strength score</td>
+<td>T2 ranking</td>
+</tr>
+<tr>
+<td>Is it still true?</td>
+<td>Valid time, history</td>
+<td>Structured facts</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The three stay apart.</strong> Ranking never uses validity. Search never hides a lesson for being cold; only a lesson
+  marked replaced drops out of default results, as today.</li>
+</ul>
+<h3>What stays the same</h3>
+<ul>
+<li><strong>For agents:</strong> the search command and its output, the recall rule, the brief skill, the <code>MEMORY.md</code> index at the
+  same paths in the same format, the <code>@memory/MEMORY.md</code> imports, <code>ws</code> and its operations, and opening a lesson with
+  the Read tool.</li>
+<li><strong>For lessons:</strong> file names stay the lesson&rsquo;s ID, so the rules and context files that cite a lesson by name and the
+  <code>[[links]]</code> in 858 lessons keep working. Every value survives the one-time rewrite to the lesson template; only
+  field order and quoting change.</li>
+<li><strong>For readers:</strong> every program that reads memory files keeps reading the files, in both modes.</li>
+<li><strong>For teammates:</strong> team repos such as ridecare-main keep project memory as files in git, which the database reads
+  one way. Team-lib and the public repo run files mode until step 7 ships the guides.</li>
+<li><strong>For ranking:</strong> the two-strength score, the importance floor, the Hot, Critical, New and Cold bands, the birth
+  grace and the pins keep their formulas and their inputs.</li>
+</ul>
+<h3>The memory files stay accurate</h3>
+<p>The files are what every reader reads, so they must always match the record.</p>
+<ul>
+<li><strong><code>ws</code> writes the file from the record, every time.</strong> A lesson file is rendered from its fields in template order
+  plus its body; a recent-event day file and a current-state section file are stored as their exact text. So the
+  export is the file.</li>
+<li><strong>New data gets a place in the file.</strong> Typed links, dated facts, the T1 session blocks and the current-state
+  sections each have a defined form in the files (see &ldquo;File forms for the new data&rdquo;). So <code>ws mode files</code> loses
+  nothing, and <code>ws mode postgres</code> can rebuild the database from the files.</li>
+<li><strong>Before the cutover, direct edits stay allowed.</strong> The guard checks agents&rsquo; direct Edit and Write on lessons and
+  refuses only a problem the write adds. It never refuses a lesson for being out of template order; the nightly pass
+  puts it back in order.</li>
+<li><strong>After the cutover, only <code>ws</code> writes memory files.</strong> The guard switches from checking agents&rsquo; direct Edit and Write
+  on lessons to refusing them, and adds recent events and current-state. Its message names the <code>ws</code> command to use.
+  Step 0 first probes that agents follow it, in auto mode and in the dream wake&rsquo;s mode.</li>
+<li><strong>One reconcile function handles any record file that differs from its last export.</strong> Its scope is the memory
+  record kinds only: lessons, recent-event day files, the session log, dream-journal entries and current-state
+  section files. Generated files (the index, the key-lesson files, current-state itself) are outside it. It loads
+  the difference as a proposed change and files a finding first, and only then restores the file from the record.
+  <code>ws</code> and the nightly check both call it, so a hand edit, a shell write or a <code>git revert</code> is captured before it is
+  repaired. In files mode, the same nightly pass puts a directly edited lesson back into template form through <code>ws</code>,
+  keeping every value.</li>
+<li><strong>Writes held while the database is down carry the file&rsquo;s new hash,</strong> so <code>ws</code> recognises them as its own when the
+  database returns.</li>
+</ul>
+<h3>Effort 2 is built in eight steps</h3>
+<ol start="0">
+<li><strong>Probe the platform and measure today&rsquo;s search.</strong> Test every channel Effort 2 relies on, in auto mode, in the
+   dream wake&rsquo;s mode, at real sizes and from every kind of start. Run the recorded search replays and the recall eval
+   against today&rsquo;s <code>search_memory.py</code> so the new search has a measured number to beat.</li>
+<li><strong>Install Postgres, write the templates and rewrite the lessons.</strong> Install Postgres 18 and pgvector from the Arch
+   packages, hold them back from routine upgrades, and run them as a service. Write the memory schema in LinkML, with
+   T1 and T2 as separate kinds, a template for each memory kind, and a file form for each new kind of data. Rewrite
+   every lesson once to its template, and give the 110 lessons that record a replacement in a nonstandard <code>status:</code>
+   the one encoding the database loads. This starts after the file-memory thread&rsquo;s repairs.</li>
+<li><strong>Finish <code>ws</code> in files mode.</strong> Add commands for recent events and current-state. Move every writer of recent
+   events and current-state onto them, including the skills and scripts that still write short-term files directly.
+   The current-state renderer then only reads, and generates the whole file.</li>
+<li><strong>Run the database beside the files.</strong> Import every memory and export it back; the files must come back byte for
+   byte. Start the history table, the read-history copy, the nightly backups and the weekly restore drill. Until the
+   cutover the files stay the record, and a nightly import brings the database up to date with them.</li>
+<li><strong>Build database search behind <code>search_memory.py</code>, in shadow.</strong> First show that <code>corpus()</code> reading from Postgres
+   gives the identical word ranking. Then add search by meaning (embeddings from a local model, stored with pgvector)
+   and one step along each lesson&rsquo;s links, and merge the rankings. Live searches keep using the files; the database
+   search runs beside them on recorded queries and is judged there.</li>
+<li><strong>Switch the record to the database.</strong> <code>ws mode postgres</code> makes Postgres the record: every write lands in the
+   database first, then in the file, and live search moves to the database in the same switch. The guard starts
+   refusing direct edits, the holding queue and the reconcile function start, and the lost-write check runs nightly.
+   A rehearsed <code>ws mode files</code> switches back. This step waits until Effort 1 has closed.</li>
+<li><strong>Add the rest of what Graphiti does.</strong> Structured facts carry the dates they were true, and a new value closes
+   the old one. Replaced lessons link to what replaced them. One person or company with several names links to one
+   record. Sessions are recorded as the sources of what was learned in them. The dream wake summarises clusters of
+   related lessons. Central context gets a memory of its own changes, so an agent knows that a rule said one thing,
+   then changed on a given date, and why. The design for building memory from transcripts starts here.</li>
+<li><strong>Write install guides for other people.</strong> <code>ws setup</code> and guides for Windows, macOS and Linux in both modes,
+   tested on a fresh Windows machine and a fresh Mac.</li>
 </ol>
-<h3>Every step can be undone with one command</h3>
-<ul>
-<li><strong>Until step 5, nothing depends on the database.</strong> The files stay the record, and the database runs beside them.</li>
-<li><strong>Switching back is one command.</strong> <code>ws mode files</code> writes every memory out to files and points every reader back at
-  them. It is rehearsed on a copy before step 5. It is also the command anyone uses to choose files mode.</li>
-<li><strong>Every step starts from a git tag and a database backup,</strong> and the old file paths stay until step 5&rsquo;s two weeks
-  have passed.</li>
-<li><strong>Teammates and the public repo see nothing until step 7.</strong> The work happens on a team-lib branch and merges one
-  step at a time, with your &ldquo;push&rdquo;. Files mode stays the default everywhere except this machine.</li>
-</ul>
+<h3>Each step&rsquo;s gate, and how it is undone</h3>
+<p>Every gate includes a planted fault that the check must catch. A step is done only when its gate&rsquo;s output is saved
+beside the plan.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Passes when</th>
+<th>Planted fault it must catch</th>
+<th>Undo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Every probe recorded</td>
+<td>A probe against a broken setup</td>
+<td>Nothing to undo</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Readers see no change</td>
+<td>A swallowed field</td>
+<td>Fixes are git commits</td>
+</tr>
+<tr>
+<td>2</td>
+<td>current-state fully generated</td>
+<td>A hand section dropped</td>
+<td>Revert the step&rsquo;s commits</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Export equals files</td>
+<td>One dropped column</td>
+<td>Turn the database off</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Parity, then more found</td>
+<td>A ranking change</td>
+<td>Nothing live to undo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Round trip loses nothing</td>
+<td>A dropped link</td>
+<td><code>ws mode files</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Date queries answer right</td>
+<td>A contradicting write</td>
+<td>Switch the features off</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Fresh installs work</td>
+<td>A missing prerequisite</td>
+<td>Not published</td>
+</tr>
+</tbody>
+</table></div>
 <h3>Effort 2 is done when two weeks pass with nothing lost</h3>
 <ul>
-<li>Step 5&rsquo;s two weeks pass with no lost write, every held write loaded, and the nightly export matching the database.</li>
-<li>The weekly restore test passes every week, and steps 6 and 7 pass their tests.</li>
+<li>Two weeks after the cutover pass with the lost-write check clean every night: every line in <code>ws</code>&rsquo;s write log has
+  its history row, and every history row has its log line.</li>
+<li>Every held write has loaded, and the reconcile function has nothing left to repair.</li>
+<li>The weekly restore drill passes every week.</li>
+<li>Search finds at least every lesson today&rsquo;s search finds, and more of the searched-but-missed cases, at a speed
+  agents can afford at every task.</li>
+<li>Steps 6 and 7 pass their gates.</li>
 </ul>
+<h3>How Effort 2 is run</h3>
+<p>These practices come from what went wrong in Effort 1, where most rework traced to six causes.</p>
+<ul>
+<li><strong>Probe in the conditions of use.</strong> Effort 1&rsquo;s probes showed that hooks fire, but not that they deliver at real
+  size or in auto mode; both limits surfaced in live use and retired the hook design. Step 0 probes in auto mode, in
+  the dream wake&rsquo;s mode, at real sizes, from every kind of start, and again after each Claude Code upgrade.</li>
+<li><strong>Measure the outcome before freezing the design.</strong> Effort 1 measured recall only after building. Step 0 measures
+  today&rsquo;s search first, and step 4 is judged on that number.</li>
+<li><strong>Treat the reader and writer inventory as a gate.</strong> Effort 1&rsquo;s plan named four memory readers; there were 56
+  readers and writers. Steps 3 and 5 regenerate the inventory by search and check every entry by running it, beside
+  the nightly writer gate.</li>
+<li><strong>Give every check a planted fault, and freeze what it depends on.</strong> Three Effort 1 bugs passed their self-checks
+  and failed in live use. Each gate here must catch a planted fault. A gate that compares generated files holds the
+  clock, the read-history table and the working folder fixed, because the index and current-state depend on all
+  three.</li>
+<li><strong>Fit on one set, judge on another.</strong> Any weight fitted from recorded queries is fitted on one half and judged on
+  the other half plus live recall-eval runs.</li>
+<li><strong>Check the design against standing principles before each step:</strong> no arbitrary caps, no manual policing, no
+  settings workarounds for design gaps, a static <code>CLAUDE.md</code> chain, no start hooks for context, one implementation per
+  capability, today&rsquo;s behaviour unchanged for anyone who does not opt in, and no command handed to Jaime to type.</li>
+<li><strong>New scope gets a planning pass first.</strong> Scope added mid-build reopened finished work in Effort 1. Anything new
+  goes through a short planning pass before it joins a step.</li>
+<li><strong>Keep sources and evidence in git.</strong> Each eval run writes to its own folder, and the noise between repeated runs (up to 9 of 48) is stated beside every comparison.</li>
+</ul>
+<h3>What Effort 2 leaves out</h3>
+<p>Effort 2 holds only what the database memory system needs in order to work (Jaime, 12/01). A defect in today&rsquo;s
+file-based memory goes to the file-memory thread (session 261128-ontology-tools-assessment-7) and is fixed there,
+even when Effort 2 finds it. Effort 2&rsquo;s steps then start from the repaired files.</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Left out</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixes to today&rsquo;s file-based memory</td>
+<td>File-memory thread</td>
+</tr>
+<tr>
+<td>Memory built from transcripts</td>
+<td>Backlog, first after Effort 2</td>
+</tr>
+<tr>
+<td>Searching recent events (T1)</td>
+<td>Later, if needed</td>
+</tr>
+<tr>
+<td>Team-repo memory in the database</td>
+<td>Stays files</td>
+</tr>
+<tr>
+<td>Templates for non-memory files</td>
+<td>Own workstream</td>
+</tr>
+<tr>
+<td>Echo1</td>
+<td>Out of scope</td>
+</tr>
+</tbody>
+</table></div>
 <h2>Effort 3: The workspace gains ontologies</h2>
 <h3>An ontology writes down what things are and which rules hold</h3>
 <ul>
@@ -332,12 +667,12 @@ session loads today. Three gaps matter most:</p>
   a charge or a claim is, which values are allowed, which rules hold, and which contract clause says so.</li>
 <li><strong>Each ontology is written in LinkML.</strong> It is one YAML file of classes, fields, allowed values and rules. From it,
   LinkML generates the checks, the documentation, and the formal OWL and SHACL files that the checking tools test.</li>
-<li><strong>Sedgwick County&rsquo;s 2026 contract terms passed every check as LinkML data,</strong> with each charge quoting its clause. A test file with an invented charge kind and an 837P billed
-  per vehicle trip was refused, with both errors named.</li>
+<li><strong>Sedgwick County&rsquo;s 2026 contract terms passed every check as LinkML data,</strong> with each charge quoting its clause. A
+  test file with an invented charge kind and an 837P billed per vehicle trip was refused, with both errors named.</li>
 <li><strong>LinkML is the only option that met every need at once.</strong> It is plain text in git, and it holds meanings and
   rules as well as types. It still produces the formal checks, so nobody writes OWL by hand.</li>
 <li><strong>Each ontology covers one decision domain,</strong> such as billing, scheduling or card valuation. It lives in that
-  domain&rsquo;s folder from Effort 1.</li>
+  domain&rsquo;s folder.</li>
 </ul>
 <h3>Effort 3 is built in five steps</h3>
 <ol>
@@ -381,11 +716,59 @@ session loads today. Three gaps matter most:</p>
 </tr>
 <tr>
 <td>Record</td>
-<td>Memory in Postgres, definitions in git</td>
+<td>Memory in Postgres, definitions in git (11/29)</td>
 </tr>
 <tr>
 <td>Memory mode</td>
 <td>Files or database, permanent choice</td>
+</tr>
+<tr>
+<td><code>ws</code></td>
+<td>The workspace command; one writer (12/01)</td>
+</tr>
+<tr>
+<td>Files-mode search</td>
+<td><code>search_memory.py</code>, permanent (12/01)</td>
+</tr>
+<tr>
+<td>Search interface</td>
+<td>Command line and <code>corpus()</code>, <code>rank()</code></td>
+</tr>
+<tr>
+<td>Memory files</td>
+<td>Kept; every reader reads them</td>
+</tr>
+<tr>
+<td>Templates</td>
+<td>Every file kind has one (12/01)</td>
+</tr>
+<tr>
+<td>Two surfaces</td>
+<td>Start index and search, unchanged (12/01)</td>
+</tr>
+<tr>
+<td>Direct lesson edits</td>
+<td>Checked until cutover, then refused (12/01)</td>
+</tr>
+<tr>
+<td>Lesson versions</td>
+<td>None (12/01)</td>
+</tr>
+<tr>
+<td>Read history</td>
+<td><code>memory-access.json</code>, both modes</td>
+</tr>
+<tr>
+<td>Database search</td>
+<td>Shadow until cutover, then live</td>
+</tr>
+<tr>
+<td>Context loading</td>
+<td>No start hooks; briefs and imports (12/01)</td>
+</tr>
+<tr>
+<td>Cues</td>
+<td>Frontmatter feeding search, never hooks (12/01)</td>
 </tr>
 <tr>
 <td>This machine</td>
@@ -413,7 +796,19 @@ session loads today. Three gaps matter most:</p>
 </tr>
 <tr>
 <td>Graphiti</td>
-<td>Capabilities rebuilt in Postgres</td>
+<td>Capabilities rebuilt in Postgres (11/28)</td>
+</tr>
+<tr>
+<td>Transcript capture</td>
+<td>After Effort 2, first in line (12/01)</td>
+</tr>
+<tr>
+<td>Memories in the database</td>
+<td>All memory kinds, session log and journal included (12/01)</td>
+</tr>
+<tr>
+<td>Central context over time</td>
+<td>Read-only history in the database, step 6 (12/01)</td>
 </tr>
 <tr>
 <td>Rollback</td>
@@ -435,188 +830,54 @@ session loads today. Three gaps matter most:</p>
 </table></div>
 <h2>Risks to watch</h2>
 <ul>
-<li><strong>Effort 1: a session or subagent gets the wrong slice.</strong> The daily record of what loaded, the nightly audit and the
-  step 7 re-test catch it. Each Claude Code behaviour that fails its test has a fallback.</li>
-<li><strong>Effort 2: the database fails.</strong> Postgres starts at boot, writes wait in the holding queue, readers fall back to
-  the files, and the nightly backup and weekly restore test protect the data.</li>
-<li><strong>Effort 2: writes go around <code>ws</code>.</strong> The hook refuses the edits it can see, and the nightly export check catches
-  the rest.</li>
-<li><strong>Effort 2: a schema change breaks the data.</strong> You read every change, and it is rehearsed on a restored copy first.</li>
-<li><strong>Effort 2: breaking what already works.</strong> Ranking, the dream cycle and current-state have months of tuning
-  behind them. Step 5 passes only if their output from the database matches their output from the files.</li>
+<li><strong>A write made outside <code>ws</code> is lost.</strong> The guard refuses the direct writes it can see after the cutover, the
+  reconcile function captures any other change as a proposal before restoring the file, and the nightly lost-write
+  check matches the write log against the history.</li>
+<li><strong>current-state loses its hand-written sections.</strong> Step 2 gives them files of their own, and its gate plants a
+  dropped section.</li>
+<li><strong>Search gets better on paper and slower in use.</strong> Search runs at every task and takes under a second today. Loading
+  an embedding model in every new process can take seconds. Step 0 measures it, and step 4 fails a search that
+  misses the speed limit.</li>
+<li><strong>Search changes are hard to measure.</strong> Repeated runs of an unchanged recall eval move by up to 9 of 48. Step 4 is
+  judged on deterministic replays of recorded queries first, and on the eval only with four or more runs.</li>
+<li><strong>A system upgrade stops the database.</strong> Arch moves Postgres to a new major version in a routine update, and the
+  old data folder will not start under it. Step 1 holds the packages back, and a rehearsed runbook does each major
+  upgrade on purpose.</li>
+<li><strong>The database fails.</strong> Postgres starts at boot, writes wait in the holding queue, readers use the files, and the
+  nightly backup and weekly restore drill protect the data.</li>
+<li><strong>A schema change breaks the data.</strong> You read every change, and it is rehearsed on a restored copy first.</li>
+<li><strong>Breaking what already works.</strong> Ranking, the dream cycle, current-state and the recall eval keep their code and
+  read the same files in both modes.</li>
 <li><strong>Effort 3: building more ontology than we use.</strong> Ontologies stay narrow, terms come only from real work, and you
   accept every one.</li>
 </ul>
-<h2>Reference, Effort 1: context loading</h2>
-<p>&ldquo;Step 2.3&rdquo; below means Effort 2, step 3. Effort 1&rsquo;s full design is its own document,
-the context-loading design (https://prez.prgn.ai/drafts/261128-context-loading-design, source
-<code>my-lib/runtime/deliverables/261128-context-loading-design.md</code>).</p>
+<h2>Reference, Effort 1: context loading and memory writes</h2>
 <ul>
-<li><strong>The design&rsquo;s build order</strong> is the eight steps above, with step 8 added for the foundation close-out. The
-  measured facts behind it are in <code>my-lib/runtime/.tmp/261128-context-design/FACTS.md</code>.</li>
-<li><strong>Already checked on 2026-11-28</strong> (Claude Code 2.1.332): Agent-tool subagents see MCP tools, and the SubagentStart
-  hook&rsquo;s <code>additionalContext</code> reaches the subagent. Step 1 still runs every probe, because a check of one setup
-  does not prove the others.</li>
-<li><strong>Effort 2 changes one thing here.</strong> At step 2.5 the assembler moves from reading files to reading the database,
-  with the export files as its fallback. The slice rules stay the same.</li>
+<li><strong>Design and build records.</strong> The design page is https://prez.prgn.ai/drafts/261128-context-loading-design. The
+  decision record is <code>my-lib/runtime/deliverables/261201-hookless-loading-decisions.md</code>, and the build plan with its
+  open workstreams is <code>my-lib/runtime/deliverables/261201-hookless-build-plan.md</code>. The memory changes are described in
+  <code>my-lib/runtime/.tmp/261201-phase2/261201-for-effort2-what-changed.md</code>.</li>
+<li><strong>What closes Effort 1:</strong> seven consecutive clean nightly audits, the hookless build plan&rsquo;s &ldquo;Done when&rdquo; (every start
+  loads what it needs once, the standing recall eval meets its targets, the nightly audit runs clean), and the design
+  page describing the system as built.</li>
+<li><strong>What Effort 1 retired:</strong> the context assembler&rsquo;s hook modes (<code>assemble_context.py</code> is now shared helpers), the
+  start hooks that loaded context, the level resolver, the lens injector and its lenses (moved into skills, domain
+  files and rules), job inference, and the read hook (now a stub until older sessions end).</li>
+<li><strong>The retrospective</strong> behind &ldquo;How Effort 2 is run&rdquo; is <code>my-lib/runtime/.tmp/261201-effort2-plan/effort1-retro.md</code>.</li>
 </ul>
 <h2>Reference, Effort 2: memory in Postgres</h2>
 <h3>This is the substrate step the memory roadmap planned</h3>
-<p>The memory system has a roadmap, <code>backlog/260712-memory-system-framework.md</code>, which splits the system into three
-layers. Two of them are built; this plan delivers the third.</p>
+<p>The memory roadmap, <code>my-lib/backlog/260712-memory-system-framework.md</code>, splits the memory system into three layers.</p>
 <ul>
 <li><strong>Policy</strong> (what stays warm and what fades) is built: the two-strength score, spaced reinforcement, the importance
-  floor and the bounded index.</li>
-<li><strong>Scheduler</strong> (the nightly sleep) is built: the dream cycle at 3:47 AM, the deterministic linters, consolidation
-  of short-term residue, meditation and the dream journal.</li>
-<li><strong>Substrate</strong> (where facts live and how they are queried) is still markdown and grep. The roadmap planned Graphiti
-  here (items G-1 to G-6) for semantic search, temporal validity, typed relations and shared multi-agent access.
-  This plan delivers the same capabilities on Postgres.</li>
+  floor and the bounded index, computed from the read-history table.</li>
+<li><strong>Scheduler</strong> (the nightly sleep) is built: the dream cycle, the deterministic linters, consolidation of
+  short-term residue, meditation, the dream journal, lesson promotion and the findings wakes.</li>
+<li><strong>Substrate</strong> (where facts live and how they are queried) is still markdown files, written by <code>ws</code> and ranked by
+  <code>search_memory.py</code>. This plan delivers the substrate on Postgres.</li>
 </ul>
-<p>The roadmap also recorded a correction this plan keeps. Temporal validity (a fact stopped being true) and decay (a
-fact is still true but hard to reach) are different axes. The database adds validity; the two-strength decay policy
-stays, running on the database instead of on frontmatter.</p>
-<p>The project work of 11/26 to 11/28 belongs to the same system. The foundation build gave 22 projects their own
-memory folders and lessons, and the context-loading design gave each instantiation a slice of memory by level,
-function and domain. Both extended the memory system into project work that it had been missing. This plan gives
-that extension its substrate and adds each project&rsquo;s ontology beside its memory.</p>
-<h3>Everything the memory system does today carries over</h3>
-<div class="table-scroll narrow"><table>
-<thead>
-<tr>
-<th>Capability</th>
-<th>Today</th>
-<th>In the knowledge layer</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tiers T0 to T4</td>
-<td>Files and lenses</td>
-<td>T1, T2 in Postgres; T3, T4 files</td>
-</tr>
-<tr>
-<td>Short-term facts, residue</td>
-<td>Dated files</td>
-<td>Records with a 7-day window</td>
-</tr>
-<tr>
-<td>Two-strength ranking</td>
-<td>Frontmatter fields</td>
-<td>Events table, same formula</td>
-</tr>
-<tr>
-<td>Importance floor</td>
-<td>Frontmatter</td>
-<td>Column</td>
-</tr>
-<tr>
-<td>Hot index, archive</td>
-<td>Generated MEMORY.md</td>
-<td>Generated from the database</td>
-</tr>
-<tr>
-<td>Read reinforcement</td>
-<td>Read hook</td>
-<td>Same hook, appends an event</td>
-</tr>
-<tr>
-<td>Workstream lifecycle</td>
-<td>T2 fields, current-state</td>
-<td>Columns; same render</td>
-</tr>
-<tr>
-<td>Dream linters</td>
-<td>memory_self_check</td>
-<td>Constraints plus export check</td>
-</tr>
-<tr>
-<td>Consolidation, meditation</td>
-<td>Dream wake</td>
-<td>Same, reading the database</td>
-</tr>
-<tr>
-<td>Lenses (T3)</td>
-<td>Hook-matched files</td>
-<td>Unchanged</td>
-</tr>
-<tr>
-<td>People layer</td>
-<td>Person memories</td>
-<td>Person records, linked</td>
-</tr>
-<tr>
-<td>Project memory</td>
-<td>Project folders</td>
-<td>Project scope, exported there</td>
-</tr>
-<tr>
-<td>Level slicing</td>
-<td>Planned assembler</td>
-<td>Assembler reads the database</td>
-</tr>
-<tr>
-<td>Promotion paths</td>
-<td>By approval</td>
-<td>Same, recorded as links</td>
-</tr>
-<tr>
-<td>Dream journal, meditations</td>
-<td>Files</td>
-<td>Unchanged files</td>
-</tr>
-<tr>
-<td>Transcripts, cold archive</td>
-<td>Extracted files</td>
-<td>Sources records point to</td>
-</tr>
-<tr>
-<td><code>[[links]]</code> between memories</td>
-<td>Untyped, repaired nightly</td>
-<td>Typed edges</td>
-</tr>
-<tr>
-<td>Near-duplicate detection</td>
-<td>Slug overlap</td>
-<td>Plus embedding similarity</td>
-</tr>
-<tr>
-<td>New band, pin, spacing</td>
-<td>Rerank rules</td>
-<td>Same rules</td>
-</tr>
-<tr>
-<td>Reinforcement on edit and write</td>
-<td>Hook on Read, Edit, Write</td>
-<td>Same hook, event log</td>
-</tr>
-<tr>
-<td><code>functions:</code>, <code>domains:</code> tags</td>
-<td>Write-hook check</td>
-<td>Columns, checked by <code>ws</code></td>
-</tr>
-<tr>
-<td>93 &ldquo;SUPERSEDED&rdquo; markers</td>
-<td>Summary text</td>
-<td><code>supersedes</code> edges</td>
-</tr>
-<tr>
-<td>Live-session skip in the dream</td>
-<td>File times</td>
-<td>Last write in the database</td>
-</tr>
-<tr>
-<td>Install and verify scripts</td>
-<td>team-lib executions</td>
-<td>Extended for Postgres</td>
-</tr>
-</tbody>
-</table></div>
-<p>Lenses, identity and the always-on rules (T3 and T4) stay as files: they are definitions, loaded by trigger or
-always. Memory (T1 and T2) moves to Postgres, so three behaviours change. Reads append to an events table instead of
-rewriting each file&rsquo;s frontmatter. Writes go through <code>ws</code>. The memory files become a generated export, current
-within moments of each write and committed nightly.</p>
-<h3>The roadmap&rsquo;s open items map onto the steps</h3>
+<p>The roadmap&rsquo;s correction stands: temporal validity (a fact stopped being true) and decay (a fact is true but hard to
+reach) are different axes. The read-history table is the decay axis; the database adds validity beside it.</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
@@ -629,263 +890,632 @@ within moments of each write and committed nightly.</p>
 <tr>
 <td>G-1</td>
 <td>A substrate that beats grep</td>
-<td>2.2, 2.3</td>
+<td>3, 4</td>
 </tr>
 <tr>
 <td>G-2</td>
 <td>Writes into the new substrate</td>
-<td>2.5</td>
+<td>3, 5</td>
 </tr>
 <tr>
 <td>G-3</td>
 <td>Policy ported onto it</td>
-<td>2.5</td>
+<td>Kept on the access table</td>
 </tr>
 <tr>
 <td>G-4</td>
 <td>Query tool during sessions</td>
-<td>2.3</td>
+<td>4</td>
 </tr>
 <tr>
 <td>G-5</td>
 <td>Shared memory across agents</td>
-<td>2.5</td>
+<td>5</td>
 </tr>
 <tr>
 <td>G-6</td>
 <td>Database-backed consolidation</td>
-<td>2.6</td>
+<td>6</td>
 </tr>
 <tr>
 <td>P-2</td>
 <td>Tune the policy constants</td>
-<td>After 2.5</td>
+<td>After 5</td>
 </tr>
 <tr>
 <td>Discovery vs orientation</td>
-<td>Separate recall from the index</td>
-<td>2.3</td>
+<td>Two surfaces, separate rules</td>
+<td>Kept</td>
 </tr>
 <tr>
-<td>In-the-moment capture</td>
-<td>Capture rules as they occur</td>
-<td>3.4</td>
-</tr>
-<tr>
-<td>Recall in the moment</td>
-<td>Cue triggers at the claim</td>
-<td>2.4</td>
-</tr>
-<tr>
-<td>Entity resolution (from 260403)</td>
+<td>Entity resolution</td>
 <td>One entity, many names</td>
-<td>2.6</td>
+<td>6</td>
 </tr>
 <tr>
-<td>Transcript ingestion (G-2)</td>
+<td>Transcript ingestion</td>
 <td>Memory built from transcripts</td>
-<td>Later</td>
+<td>Backlog</td>
 </tr>
 </tbody>
 </table></div>
-<p>Two measurements from that work set the bar for step 2.3:</p>
-<ul>
-<li><strong>The August recall baseline</strong> answered 15 blind questions phrased in Jaime&rsquo;s words: 14 on a natural pass, 15
-  on an exhaustive one. Body grep found all 15, and the auto-loaded index helped on one. Search must match that
-  and cost less.</li>
-<li><strong>The 35 recorded repeat misses</strong> are the harder test, because in each one no memory search
-  ran at the moment the memory was needed.</li>
-</ul>
-<h3>Postgres carries every capability in one place</h3>
-<h4>The data model</h4>
-<ul>
-<li><strong>Records:</strong> one table per kind of thing (memory, term, rule, source), each with <code>scope</code>, <code>status</code>, provenance and
-  full text. Memory rows are keyed by scope and record ID. Definition rows are keyed by repository and path, and load
-  from each repository&rsquo;s main checkout.</li>
-<li><strong>Relations:</strong> one typed edges table (<code>about</code>, <code>evidenced_by</code>, <code>becomes</code>, <code>supersedes</code>, <code>is_a</code>, <code>instance_of</code>,
-  <code>same_as</code>), queried with recursive SQL. Apache AGE can add a graph query language later if plain SQL proves clumsy.</li>
-<li><strong>Valid time:</strong> structured facts (terms, values, rules, such as a contract&rsquo;s mileage rate) carry when they were
-  true. PG18 enforces that two versions of one fact never overlap (<code>WITHOUT OVERLAPS</code>, with the <code>btree_gist</code>
-  extension). A fact is identified by its subject and predicate. Where the start date is unknown it stays empty, and
-  no date is invented for existing memories.</li>
-<li><strong>Recorded time:</strong> a trigger copies every changed memory row into a history table, so &ldquo;what did we believe in
-  August&rdquo; is a query. The nightly export commits add a daily copy of that history to git.</li>
-<li><strong>Prose memories</strong> version through <code>supersedes</code> links, the way lessons are replaced today.</li>
-<li><strong>Access state:</strong> the read hook appends to a local event file under <code>~/.local/state/</code> in a few milliseconds and
-  never waits on the database. A background loader moves the events into an events table, and the two-strength score
-  is computed there. The nightly export writes each memory&rsquo;s policy fields, so the export alone can still rank.</li>
-<li><strong>Search:</strong> a full-text column and embedding columns on every record. Long files are split into chunks before
-  embedding, and each embedding records its model and version, so a model change triggers a re-embed of only what
-  it covers.</li>
-</ul>
-<h4>Graphiti&rsquo;s capabilities, rebuilt in Postgres</h4>
+<h3>Everything the memory system does today carries over</h3>
+<p>Readers keep reading files in both modes.</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
-<th>Graphiti does</th>
-<th>We build</th>
-<th>Step</th>
+<th>Capability</th>
+<th>Today</th>
+<th>In database mode</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Bi-temporal edges</td>
-<td>Valid time plus history table</td>
-<td>2.6</td>
+<td>Lesson search</td>
+<td><code>search_memory.py</code> over files</td>
+<td>Same ranker; Postgres rows after cutover</td>
 </tr>
 <tr>
-<td>Invalidate on contradiction</td>
-<td>Close the old version on write</td>
-<td>2.6</td>
+<td>Subagent briefs</td>
+<td><code>build_subagent_brief.py</code></td>
+<td>Same; via <code>corpus()</code>, <code>rank()</code></td>
 </tr>
 <tr>
-<td>Entity resolution</td>
-<td><code>same_as</code> edges, synonyms</td>
-<td>2.6</td>
+<td>Recall eval</td>
+<td>Calls <code>corpus()</code>, <code>rank()</code></td>
+<td>Same</td>
 </tr>
 <tr>
-<td>Hybrid search</td>
-<td>Full text, vectors, edges, fused</td>
-<td>2.3</td>
+<td>Recall rule</td>
+<td>Rules files, launch prompt</td>
+<td>Same</td>
 </tr>
 <tr>
-<td>Community summaries</td>
-<td>Dream-wake cluster records</td>
-<td>2.6</td>
+<td>Domain key lessons</td>
+<td>Generated from files</td>
+<td>Same</td>
 </tr>
 <tr>
-<td>Episodes</td>
-<td>Sessions as sources</td>
-<td>2.6</td>
+<td>Project lesson index</td>
+<td><code>@memory/MEMORY.md</code></td>
+<td>Same</td>
 </tr>
 <tr>
-<td>MCP server</td>
-<td><code>ws</code> as an MCP tool</td>
-<td>2.3</td>
+<td>Rowan&rsquo;s index</td>
+<td><code>MEMORY.md</code> via the alias</td>
+<td>Same</td>
 </tr>
 <tr>
-<td>LLM extraction from chat</td>
-<td>Later, as proposals</td>
-<td>Later</td>
+<td>current-state</td>
+<td>Rendered plus hand-written</td>
+<td>Rendered, read-only, from sections</td>
+</tr>
+<tr>
+<td>Writes</td>
+<td><code>ws</code>, files mode</td>
+<td><code>ws</code>, database then file</td>
+</tr>
+<tr>
+<td>Checks</td>
+<td><code>memory_validate.py</code></td>
+<td>Same; field rules from the schema</td>
+</tr>
+<tr>
+<td>Write guard</td>
+<td>Checks direct lesson edits</td>
+<td>Refuses direct memory writes</td>
+</tr>
+<tr>
+<td>Write log</td>
+<td><code>memory-writes.jsonl</code></td>
+<td>Same, matched to history nightly</td>
+</tr>
+<tr>
+<td>Writer gate</td>
+<td>Nightly, no writer outside <code>ws</code></td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Read history</td>
+<td>Access table, nightly fold</td>
+<td>Same; database holds a copy</td>
+</tr>
+<tr>
+<td>Two-strength ranking</td>
+<td>From the access table</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Bands, pins, birth grace</td>
+<td>Rerank rules</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Workstream lifecycle</td>
+<td>Fields, sweep through <code>ws</code></td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Short-term facts, residue</td>
+<td>Dated files, two direct writers</td>
+<td>T1 records through <code>ws</code></td>
+</tr>
+<tr>
+<td>Session log</td>
+<td>File, debrief appends</td>
+<td>T1 record through <code>ws</code></td>
+</tr>
+<tr>
+<td>Dream journal</td>
+<td>Files</td>
+<td>T1 records through <code>ws</code></td>
+</tr>
+<tr>
+<td>Central context</td>
+<td>Files in git, git history</td>
+<td>Same, plus its history in the database</td>
+</tr>
+<tr>
+<td>Dream linters</td>
+<td><code>memory_self_check.py</code></td>
+<td>Same, plus reconcile on record files</td>
+</tr>
+<tr>
+<td>Nightly audit</td>
+<td>File and git checks</td>
+<td>Same, plus database checks</td>
+</tr>
+<tr>
+<td><code>[[links]]</code></td>
+<td>Untyped, in the body</td>
+<td>Same; also typed links</td>
+</tr>
+<tr>
+<td>Replaced lessons</td>
+<td>Three encodings</td>
+<td>One encoding, two link types</td>
+</tr>
+<tr>
+<td>Project memory</td>
+<td>Project folders</td>
+<td>Project scope, same folders</td>
+</tr>
+<tr>
+<td>Team-repo memory</td>
+<td>Files in git</td>
+<td>Files; read from disk</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What <code>search_memory.py</code> does, and how database mode keeps it</h3>
+<p><code>search_memory.py</code> is the one memory search. Every capability below carries into database mode.</p>
+<ul>
+<li><strong>Input:</strong> free text, plus optional <code>--function</code>, <code>--domain</code>, <code>--memory-dir</code> and <code>--top</code>. <code>--memory-dir</code> adds a
+  project&rsquo;s lessons to Rowan&rsquo;s and never replaces them.</li>
+<li><strong>Words:</strong> common words and task boilerplate are dropped, and each word is reduced to a simple stem.</li>
+<li><strong>Weight by rarity:</strong> each word is weighted by how rare it is across memory, so a named tool or site outweighs a
+  common word. A stem found in more than a quarter of memories is too common to rank on.</li>
+<li><strong>Weight by field:</strong> a hit in the file name, summary or <code>aka:</code> list counts 3, in tags 2, and in the body 1, with the
+  body capped so a long file does not win by length. Each field&rsquo;s weight is also scaled by how rare the word is in
+  that field.</li>
+<li><strong>Coverage:</strong> matching several distinct task words in the name or summary adds a bonus.</li>
+<li><strong>Length:</strong> a long summary is scaled down slightly, so length alone does not match many words.</li>
+<li><strong>Job and domain:</strong> they lift a score by 8% and 12%; they never outrank the task words.</li>
+<li><strong>Project name:</strong> the current project&rsquo;s folder name is weighted no higher than the weakest other query word, and
+  the output says so.</li>
+<li><strong>Replaced lessons</strong> are left out.</li>
+<li><strong>Output:</strong> each result&rsquo;s file path and full summary. The list keeps every result scoring at least 40% of the best,
+  between 5 and 25 lines; <code>--top N</code> prints a fixed number, and briefs use 15. The &ldquo;if no result fits, search again
+  with the system&rsquo;s own name&rdquo; line is always printed.</li>
+<li><strong>Ties</strong> break by the ranking score, then by name, so the same inputs give the same order.</li>
+<li><strong>Rules freshness:</strong> in a team repo, it prints a one-line notice when the repo&rsquo;s copy of the shared rules is behind.</li>
+<li><strong>Self-check:</strong> <code>--self-check</code> covers ranking, the project-name damping, <code>--memory-dir</code> adding, and the freshness
+  notice, each with a negative control.</li>
+</ul>
+<p>In database mode, the command line, the flags, the output and the Python ranker stay identical. Behind them:</p>
+<ol>
+<li><strong>One switch, in <code>corpus()</code>.</strong> After the cutover, <code>corpus()</code> returns the same row dictionaries from Postgres that it
+   builds from files today, including each lesson&rsquo;s read-history values; it reads each file&rsquo;s time with <code>stat()</code>, as
+   today. <code>rank()</code> stays the one ranker for both modes. Before the cutover, the database path runs only in shadow
+   replays. Briefs, the recall eval and the replay tool call the same two functions, so they change
+   mode with it. The database adds no full-text column, because Postgres stems words differently.</li>
+<li><strong>Folders outside the record are read from disk.</strong> Rows load only from main checkouts. Every <code>--memory-dir</code>
+   folder, a worktree&rsquo;s own memory and a team repo&rsquo;s memory are read from disk at query time, as today.</li>
+<li><strong>Word parity first.</strong> Step 4&rsquo;s first gate replays the recorded agent queries (274) and the recall-eval queries
+   (57) in both modes and requires identical rankings. The replay holds the clock, the read-history table, the
+   working folder and the memory folders fixed. A planted change to one field weight must break the match.</li>
+<li><strong>Meaning.</strong> Each lesson&rsquo;s summary, <code>aka:</code> list and body are embedded by a local model; long bodies are split into
+   pieces first. A query is embedded the same way, and the nearest lessons are ranked.</li>
+<li><strong>Links.</strong> The best results pull in the lessons they link to, one step out, at a lower rank.</li>
+<li><strong>Merging.</strong> The three rankings merge by reciprocal rank: each lesson scores by its position in each list. The
+   merge weights and the score cut are fitted on half of the recorded queries, by the same replay method that set
+   today&rsquo;s 40% cut, and judged on the other half plus live recall-eval runs.</li>
+<li><strong>The result paths are the memory files,</strong> so agents open lessons exactly as today, and the fold records the read.</li>
+<li><strong>Without the model or the database,</strong> search falls back to the word ranking, then to the files-mode code, and says
+   which it used.</li>
+<li><strong>An MCP wrapper</strong> offers the same search to sessions that prefer a tool. It is built and gated in step 4: a query
+   through the wrapper returns the same list as the command.</li>
+</ol>
+<p>Step 4 passes when, on the held-out half and four runs of the recall eval, the merged search finds every lesson
+today&rsquo;s search finds, finds more of the searched-but-missed cases, and stays within the speed limit set in step 0.
+Today&rsquo;s search takes about 0.8 seconds in a fresh process.</p>
+<h3>File forms for the new data</h3>
+<p>Every new kind of data has a place in the files, so a database built from the files equals the one that wrote them.
+Readers ignore keys they do not know.</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Where in the files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typed links</td>
+<td><code>links:</code> list in a lesson&rsquo;s frontmatter</td>
+</tr>
+<tr>
+<td>Replaced lesson</td>
+<td><code>status: superseded</code>, <code>superseded_by:</code></td>
+</tr>
+<tr>
+<td>Became a tool&rsquo;s behaviour</td>
+<td><code>promoted_to:</code> (a path)</td>
+</tr>
+<tr>
+<td>Retired target</td>
+<td><code>retired_target:</code> (a name)</td>
+</tr>
+<tr>
+<td>Dated facts</td>
+<td><code>facts:</code> list in a lesson&rsquo;s frontmatter</td>
+</tr>
+<tr>
+<td>Recent events</td>
+<td>Day files, one block per session</td>
+</tr>
+<tr>
+<td>current-state sections</td>
+<td><code>memory/state/&lt;section&gt;.md</code></td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Contradiction.</strong> When <code>ws</code> writes a structured fact whose subject and predicate match a current fact with a
-  different value, it closes the old version&rsquo;s valid time and links the two. For prose lessons, the dream wake looks
-  for conflicting pairs and proposes a <code>supersedes</code> link for Jaime.</li>
-<li><strong>Entity resolution.</strong> A term lists its synonyms (&ldquo;David&rdquo;, &ldquo;David Roberts&rdquo;, &ldquo;DR&rdquo;). The dream wake proposes <code>same_as</code>
-  links where embeddings and names nearly match, and Jaime accepts them.</li>
-<li><strong>Hybrid search.</strong> One query ranks by full text and by vectors, expands one hop along typed edges, and fuses the
-  rankings by reciprocal rank (each result scores by its position in each list).</li>
+<li><strong>Typed links</strong> are entries of the form <code>{type, target}</code>, where the type is one of <code>about</code>, <code>same_as</code>,
+  <code>consolidated_from</code> and, in Effort 3, <code>evidenced_by</code>. Today&rsquo;s <code>[[links]]</code> stay in the body and load as untyped links.</li>
+<li><strong>Replacements</strong> use one encoding, and <code>status</code> alone decides whether a lesson is searched. <code>superseded_by:</code> names
+  the lesson that replaced it. <code>promoted_to:</code> keeps its current meaning: the existing path whose behaviour the lesson
+  became, whatever its status (<code>lesson_promotion.py</code> checks that the path exists). A target that is only a name, often
+  a retired rule or lens, goes in <code>retired_target:</code>. Step 1 rewrites the 91 lessons with
+  <code>status: superseded_by_&lt;target&gt;</code> (61 different values) and the 18 with <code>status: superseded-promoted</code>, checked on
+  five random cases per batch, and changes the dream skill&rsquo;s nightly promotion line, which still writes
+  <code>superseded-promoted</code>, in both copies. The one lesson with <code>status: superseded_in_part</code> stays active, with
+  <code>superseded_by:</code> naming the lesson that replaced part of it. Step 6 loads <code>superseded_by:</code> as <code>supersedes</code> links and
+  <code>promoted_to:</code> as <code>becomes</code> links.</li>
+<li><strong>Dated facts</strong> are entries of the form <code>{subject, predicate, value, valid_from, valid_to, source}</code>, kept on the
+  lesson or reference that states them. <code>ws fact set</code> checks every memory file for a current version of the same
+  subject and predicate, closes it and adds the new one, in both modes. The nightly linter reports any overlap that
+  reaches disk another way, so a files-mode memory always loads into the database.</li>
+<li><strong>The session log</strong> (<code>session-log.md</code>, with <code>session-log-archive.md</code>) and <strong>the dream journal</strong>
+  (<code>dream-journal/YYMMDD-&lt;slug&gt;.md</code>, archived to <code>dream-journal/_archive/</code>) keep today&rsquo;s form and are stored as their
+  exact text, like the day files. The session log&rsquo;s lines and the journal&rsquo;s entries are rows derived from them.</li>
+<li><strong>Recent events</strong> keep today&rsquo;s form: <code>short-term/YYMMDD-facts.md</code> and <code>YYMMDD-residue.md</code>, archived to
+  <code>short-term/_archive/</code>. The day file itself is the record, stored as its exact text with its header; the session
+  blocks under <code>## HH:MM — &lt;session&gt;</code> headings are rows derived from it. 21 of 347 day files do not follow the block
+  form, and they are stored whole like the rest. <code>ws short-term add</code> creates the day file from its template when it
+  is missing.</li>
+<li><strong>current-state sections</strong> (Blockers, Recent Decisions, Notes) each get a file, changed only by <code>ws state</code>
+  operations that add or drop one entry at a time (see &ldquo;<code>ws</code> in database mode&rdquo;). The renderer only reads: it builds
+  <code>current-state.md</code> from the section files and the workstream fields.</li>
 </ul>
-<h4>Semantic search is built and tuned on our own misses</h4>
-<p>A local embedding model keeps memory text on the machine, since memory holds client details. Step 2.3 picks it from
-the research first: the best-ranked retrieval models on public benchmarks (such as the MTEB retrieval leaderboard)
-that run on this machine&rsquo;s CPU, with independent results preferred over vendor claims. Our own replay set then
-confirms the choice on our data.
-The fusion weights between keyword and semantic ranking come from the same test. Without a model, search falls back
-to full text alone.</p>
-<h4>One schema generates the rest</h4>
-<p>The LinkML meta-schema generates the Postgres tables, the JSON Schema the write command validates, the per-kind
-documentation, and the OWL and SHACL for the ontology checks. Each project ontology is its own LinkML schema,
-importing the universal ones. A schema change is a numbered SQL migration. A schema-diff tool (such as <code>pg-schema-diff</code>) compares
-the Postgres schemas LinkML generates before and after the change and drafts it, since LinkML itself generates tables,
-not migrations. Jaime reads it, and it is rehearsed on a copy restored from the last dump before <code>ws migrate</code> applies
-it. Step 2.2 probes the diff tool.</p>
-<h4>One write command; nothing writes records around it</h4>
-<p><code>ws</code> is the write command and MCP tool: <code>ws memory add</code>, <code>ws memory update</code>, <code>ws term propose</code>, <code>ws term accept</code>,
-<code>ws relate</code>. Each write validates against the schema and scans for secrets and health data. It stamps the creation
-time itself, which closes today&rsquo;s fault class: broken YAML, missing summaries and missing creation dates.</p>
+<h3>The data model</h3>
 <ul>
-<li><strong>Field updates, not whole records.</strong> <code>ws memory update</code> sets only the named fields, as a column update, so two
-  writers changing different fields of one record (the debrief&rsquo;s helpers do this today) never undo each other.</li>
-<li><strong>The export follows each write.</strong> After the row commits, <code>ws</code> refreshes that record&rsquo;s export file. Before it
-  overwrites a file, it compares the file&rsquo;s hash with the hash of its own last export; if they differ, someone edited
-  the file by hand, so <code>ws</code> keeps the file and raises a finding instead of overwriting it. The export also skips a
-  file that already holds a newer version of the row, so two refreshes can never land out of order.</li>
-<li><strong>If the database is down,</strong> <code>ws</code> appends the write to a local spool and writes the export file at the same time, so
-  the fallback readers and the debrief&rsquo;s own checks see the lesson at once.</li>
-<li><strong>Writes stay in order.</strong> While the spool holds anything, new writes join it instead of going to the database. One
-  drainer loads it, in order, under a lock, when the database is back. Session start warns while anything waits.</li>
-<li><strong>Record files only.</strong> The redirect hook refuses Write and Edit calls on memory record files (<code>&lt;type&gt;_*.md</code> and
-  <code>short-term/</code>) with a message to use <code>ws</code>. It exempts everything else in the folder: <code>dream-journal/</code>,
-  <code>session-log.md</code>, <code>MEMORY*.md</code>, <code>current-state*.md</code> and backup files. The probe on 2026-11-28 showed memory writes
-  pass through the Write tool, so the hook sees them.</li>
-<li><strong>Writes the hook cannot see</strong> (a script through Bash, a hand edit) are caught by the hash check above and by the
-  nightly export check, which covers record files only and offers to load each edit it finds.</li>
-<li><strong>Team repositories keep files as memory&rsquo;s record.</strong> In a team repo such as ridecare-main, <code>ws memory add</code> writes
-  the file, the definitions loader reads it into the database, and the redirect hook exempts that folder.</li>
-<li><strong>One function validates everywhere:</strong> <code>ws validate</code> is called by <code>ws</code>, by the definitions loader and by the nightly
-  check, so the checks cannot drift apart.</li>
+<li><strong>Records:</strong> one table per kind: lessons (T2), recent-event files (T1: day files, the session log and dream-journal
+  entries) with their blocks, lines and entries derived,
+  current-state sections and dated facts, each with scope, status and provenance. A lesson row holds its fields as
+  columns and its body as text, keyed by scope and file name. A day file or section file row holds the file&rsquo;s exact
+  text, keyed by scope and file name; block rows are keyed by date, kind and session.</li>
+<li><strong>Columns from frontmatter.</strong> Every field in the census gets a column: <code>summary</code>, <code>aka</code>, <code>functions</code>, <code>domains</code>,
+  <code>type</code>, <code>status</code>, <code>superseded_by</code>, <code>promoted_to</code>, <code>importance</code>, <code>pin</code>, <code>created</code>, <code>last_updated</code>, <code>last_touched</code>, the
+  workstream fields (<code>resolves_when</code>, <code>resume_via</code>, <code>close_signal</code>, <code>dormant_since</code>) and the current-state fields
+  (<code>cs_section</code>, <code>cs_headline</code>), plus <code>retired_target</code>, <code>links</code> and <code>facts</code>. Rare fields go into one extra-fields
+  column, rendered after the known fields in name order. Step 1&rsquo;s template review decides the leftovers from older
+  formats (<code>version</code> on 371 lessons, <code>description</code> on 100, <code>status_source</code> on 408). <code>originSessionId</code> (on 334
+  lessons) is kept, since it links a lesson to the session that wrote it.</li>
+<li><strong>The lesson template.</strong> A lesson file is its frontmatter fields in the template&rsquo;s fixed order, one quoting style,
+  <code>type</code> as the only field under <code>metadata:</code> (for Claude Code&rsquo;s own memory format), then the body. A date-only
+  value stays date-only, and a date with a time is rendered in a form the ranking&rsquo;s date reader accepts
+  (<code>2026-09-15T10:35:00Z</code>). The six YAML comments in
+  lessons today, all about <code>close_signal</code>, move into a named body section. <code>ws</code> renders every lesson this way, so the
+  file and the row cannot disagree, and the step 3 byte check fails if any field is dropped.</li>
+<li><strong>Body sections are checked only on new writes.</strong> 818 lessons have no <code>**Why:**</code> line today. The template names the
+  body&rsquo;s sections, and <code>ws</code> refuses only a write that removes or breaks one; existing lessons are not failed for a
+  section they never had.</li>
+<li><strong>Links:</strong> one table of typed links, loaded from <code>links:</code>, from <code>superseded_by:</code> and <code>promoted_to:</code>, and from the
+  body&rsquo;s <code>[[links]]</code>, queried with recursive SQL.</li>
+<li><strong>Dated facts:</strong> one table with a date-range column. Postgres 18 refuses two versions of one fact whose ranges
+  overlap (<code>WITHOUT OVERLAPS</code>, with the <code>btree_gist</code> extension). An unknown start is stored as an open lower bound
+  with a <code>start_known</code> flag set false; step 0 probes that this form behaves as intended, against the alternative of a
+  unique constraint that skips unknown ranges. No date is invented for an existing memory.</li>
+<li><strong>History:</strong> a trigger copies every changed row into a history table, from step 3 on. &ldquo;What did this lesson say on a
+  date&rdquo; and &ldquo;what changed since&rdquo; are queries for any time after the import. For earlier dates, the answer comes from
+  the file&rsquo;s git history. For the exact-text kinds (day files, the session log, journal entries, section files),
+  history is recorded on the derived line, block and entry rows, not the whole file: the session log alone is about
+  174 KB and changes at every debrief.</li>
+<li><strong>Read history:</strong> <code>memory-access.json</code> stays the one store, written by the nightly fold in both modes. The database
+  loads a copy into its own table, outside the history trigger, and computes scores from that copy only. A check
+  confirms they equal <code>rerank_memory_index.memory_score</code> over the file. Events after the table&rsquo;s <code>folded_through</code> mark
+  feed history queries (&ldquo;what was read today&rdquo;), never scores.</li>
+<li><strong>Embeddings:</strong> one or more per lesson, each labelled with its model and version, so a model change re-embeds only
+  what it covers.</li>
 </ul>
-<h3>Data lives in Postgres; definitions live in git</h3>
-<h4>Memory is written to Postgres and exported to git</h4>
+<h3>Templates and the schema</h3>
+<p><strong>A template exists for every file kind.</strong> Jaime ruled on 12/01 that everything the workspace writes follows a
+standard template: briefs, lessons, recent events, context files, handoffs and every other kind. Today the
+<code>template:</code> field carries 138 different names across team-lib and my-lib, while the standards folder holds about six
+template files, so most names label a file without defining it. A template fixes four things for its kind: the
+frontmatter fields, their order and formats, which fields are required, and the body&rsquo;s sections.</p>
 <ul>
-<li><strong>The export layout is today&rsquo;s.</strong> Core lessons export to <code>agents/rowan-anicca/memory/</code>, and a project&rsquo;s lessons to
-  that project&rsquo;s <code>memory/</code> folder, as markdown with typed frontmatter. <code>MEMORY.md</code> and current-state are generated
-  from the database.</li>
-<li><strong>The debrief and the nightly job commit the export,</strong> so git keeps diffs, review, history and a portable copy, as
-  it does today. Personal repositories push as usual; nothing goes to a team repository this way.</li>
-<li><strong>The export is never read back in,</strong> except through the nightly check&rsquo;s offer to load a hand edit.</li>
-<li><strong>Branches never carry memory.</strong> A pre-merge check refuses a merge that changes a personal project&rsquo;s <code>memory/</code>
-  folder, so merging an old branch cannot write stale files over the export. From step 2.2, the debrief&rsquo;s
-  <code>project_memory.sh</code> resolves the main checkout (the parent of <code>git rev-parse --git-common-dir</code>) instead of the
-  worktree, so in either memory mode a lesson debriefed in a worktree lands where the project index is read.</li>
+<li><strong>Effort 2 builds the mechanism and covers memory.</strong> Step 1 defines the templates for lessons (one per type:
+  feedback, project, reference, user and process), recent-event day files and current-state sections, and builds
+  one renderer and one validator that work from any template.</li>
+<li><strong>Every other kind is its own workstream,</strong> with its own planning pass: inventory the 138 names, merge them into a
+  small set, write a template for each, and move each kind&rsquo;s writer onto the renderer. Briefs already come from one
+  template (<code>brief-subagent</code>), which joins the same registry.</li>
+<li><strong><code>ws validate</code> checks a file against the template its kind names,</strong> so a file of another kind is never held to the
+  lesson rules.</li>
 </ul>
-<h4>Definitions stay files and load one way</h4>
+<p>The LinkML memory schema defines the record kinds, field names, types, required fields, templates and file forms. A build step
+generates a committed rules file from it, which <code>memory_validate.py</code> reads, so the guard, <code>ws</code> and the linter enforce
+one definition without importing LinkML. The lists that change with the workspace stay in Python: the valid jobs
+come from <code>functions.yaml</code>, and the valid domains from the domain folders. LinkML and its tools run in their own
+environment, never in the system Python and never inside the guard.</p>
+<p>The database tables are written by hand, because LinkML&rsquo;s SQL generator knows nothing of pgvector or
+<code>WITHOUT OVERLAPS</code>; a test checks the tables against the schema. A schema change is a numbered SQL migration drafted
+by a schema-diff tool (such as <code>pg-schema-diff</code>). You read each migration, and it is rehearsed on a copy restored from
+the last backup before <code>ws migrate</code> applies it.</p>
+<p>Effort 3 adds the ontology kind and its template.</p>
+<h3><code>ws</code> in database mode</h3>
+<p><code>ws</code> keeps every operation it has, and the same validation, lock and write log. Effort 2 adds:</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ws short-term add</code></td>
+<td>Adds a session block for the day</td>
+</tr>
+<tr>
+<td><code>ws short-term archive</code></td>
+<td>Moves a graduated day file</td>
+</tr>
+<tr>
+<td><code>ws log add</code>, <code>ws log archive</code></td>
+<td>Adds a line; rotates old lines out</td>
+</tr>
+<tr>
+<td><code>ws state archive</code></td>
+<td>Rotates old current-state entries</td>
+</tr>
+<tr>
+<td><code>ws journal add</code>, <code>ws journal archive</code></td>
+<td>Adds or archives a journal entry</td>
+</tr>
+<tr>
+<td><code>ws state add-decision</code>, <code>add-note</code></td>
+<td>Adds one entry</td>
+</tr>
+<tr>
+<td><code>ws state drop-note</code>, <code>clear-notes</code></td>
+<td>Removes entries</td>
+</tr>
+<tr>
+<td><code>ws state set-blockers</code></td>
+<td>Replaces the blockers list</td>
+</tr>
+<tr>
+<td><code>ws fact set</code></td>
+<td>Closes a fact, adds the new value</td>
+</tr>
+<tr>
+<td><code>ws link add</code></td>
+<td>Adds a typed link</td>
+</tr>
+<tr>
+<td><code>ws reconcile</code></td>
+<td>Captures, then restores, changed files</td>
+</tr>
+<tr>
+<td><code>ws import</code>, <code>ws export</code></td>
+<td>Files to database and back</td>
+</tr>
+<tr>
+<td><code>ws status</code>, <code>ws mode</code></td>
+<td>Health; switch modes</td>
+</tr>
+<tr>
+<td><code>ws migrate</code>, <code>ws setup</code></td>
+<td>Schema changes; install</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li><strong>Ontology schemas, domain context, lenses, identity and team-repo memory</strong> are files in git, edited and reviewed
-  there.</li>
-<li><strong>Context files keep every standard they have today.</strong> Each file carries its YAML frontmatter (<code>template</code>,
-  <code>version</code>, <code>summary</code>, <code>created</code>, <code>last_updated</code>, <code>maintainer</code>, and <code>load:</code> where the context-loading design uses it),
-  lives in its folder by the directory map, and appears in that folder&rsquo;s generated <code>index.md</code> and in the registry. The
-  version gate stamps versions at push, and the promotion rules decide what becomes a context file. The database
-  only indexes them: their frontmatter becomes columns for search and slicing, and <code>ws validate</code> checks it on load,
-  which adds a check without changing a convention.</li>
-<li><strong>They load into Postgres one way:</strong> <code>recall</code> and the assembler check file times and hashes in the caller&rsquo;s
-  definition folders before they answer, about a second for everything, and load what changed.</li>
-<li><strong>A nightly reconcile</strong> loads every definition into a scratch database and compares it with the live one; any
-  difference is a critical finding.</li>
+<li><strong>In database mode,</strong> each operation writes the row inside a transaction, then writes the file, under the same lock.
+  Field updates change only the fields named, so two writers changing different fields of one lesson never undo each
+  other.</li>
+<li><strong>current-state entries change one at a time, inside the lock.</strong> Each <code>ws state</code> operation re-reads the section,
+  skips a duplicate, and applies today&rsquo;s prune, caps and pins in the same write, as <code>regen_current_state.py</code> does now.
+  Two debriefs that finish together therefore both keep their notes.</li>
+<li><strong><code>ws import</code> loads a diff.</strong> It compares the files with the database and writes only changed rows, each with a
+  write-log line, so the lost-write check and the history see every import. Before the cutover it runs nightly, after
+  the nightly template pass; after a rollback, <code>ws mode postgres</code> uses it to load into the existing database, keeping
+  the history.</li>
+<li><strong>Each write-log line names the mode it was written in.</strong> A files-mode write has no history row of its own; it is
+  paired with the import line that later loaded it.</li>
+<li><strong>Health shows where it is read.</strong> <code>ws status</code> runs at the start of every <code>ws</code> command and in the nightly audit, and
+  a problem becomes a finding that the everpresent pane shows. No start hook is used.</li>
 </ul>
-<h4>The database is critical, so it is protected</h4>
+<p>Writers of recent events and current-state that step 2 moves onto <code>ws</code>:</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Writer</th>
+<th>Writes today</th>
+<th>Through <code>ws</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Debrief helper A</td>
+<td>Day&rsquo;s facts and residue</td>
+<td><code>ws short-term add</code></td>
+</tr>
+<tr>
+<td>Debrief, verify and promote</td>
+<td>Appends to the day&rsquo;s facts</td>
+<td><code>ws short-term add</code></td>
+</tr>
+<tr>
+<td>Debrief preflight (<code>preflight.sh</code>)</td>
+<td>Creates day-file stubs</td>
+<td><code>ws short-term add</code></td>
+</tr>
+<tr>
+<td>Dream skill (team-lib and my-lib copies)</td>
+<td>Moves residue to the archive</td>
+<td><code>ws short-term archive</code></td>
+</tr>
+<tr>
+<td>Debrief helper B, renderer</td>
+<td>current-state sections</td>
+<td><code>ws state</code> operations</td>
+</tr>
+<tr>
+<td>Debrief helper C</td>
+<td>Session-log line</td>
+<td><code>ws log add</code></td>
+</tr>
+<tr>
+<td><code>new-game</code> skill</td>
+<td>Session-log line</td>
+<td><code>ws log add</code></td>
+</tr>
+<tr>
+<td><code>create-etsy-toolkit-product</code> skill and its wake protocol</td>
+<td>Appends to a lesson, session-log line</td>
+<td><code>ws memory append</code>, <code>ws log add</code></td>
+</tr>
+<tr>
+<td>Rotation by hand</td>
+<td><code>session-log-archive.md</code>, <code>current-state-archive.md</code></td>
+<td><code>ws log archive</code>, <code>ws state archive</code></td>
+</tr>
+<tr>
+<td><code>dream_journal.py</code> write, decay</td>
+<td>Journal entries, archive</td>
+<td><code>ws journal add</code>, <code>archive</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The dream skill has two copies, declared divergent on purpose, in team-lib and in my-lib; step 2 moves both.</p>
+<h3>The memory files, the reconcile function and the backups</h3>
+<ul>
+<li><strong>The memory files</strong> stay in today&rsquo;s folders with today&rsquo;s names: Rowan&rsquo;s lessons in <code>agents/rowan-anicca/memory/</code>,
+  a project&rsquo;s in its own <code>memory/</code>. <code>project_memory.sh</code> already resolves a project&rsquo;s main checkout, so a lesson
+  written in a worktree lands where the project&rsquo;s index is read.</li>
+<li><strong>Commits:</strong> the debrief commits what its session wrote (the <code>ws</code> log, its own edits and the git-status net), and
+  the nightly tick commits its own outputs.</li>
+<li><strong>The reconcile function</strong> (<code>ws reconcile</code>) compares each record file (lessons, day files, the session log,
+  dream-journal entries, section files) with the
+  hash of its last export. A file that differs is first loaded as a proposed change, with a finding naming the file
+  and the difference; only then is it restored from the record. <code>ws</code> calls the same function before it rewrites a
+  file, and the nightly check calls it for every record file. A planted shell edit, a planted <code>git revert</code> and a
+  planted queued write each test it, and a planted change to <code>MEMORY.md</code> must be left alone.</li>
+<li><strong>While the database is down:</strong> <code>ws</code> writes the file at once and holds the write in a local queue, with the file&rsquo;s
+  new hash. When the database returns, one loader drains the queue in order, and the reconcile function recognises
+  those files by their hash as <code>ws</code>&rsquo;s own.</li>
+<li><strong>The lost-write check:</strong> every night, each database-mode line of <code>ws</code>&rsquo;s write log must have its history row, each
+  files-mode line its import line, and each history row its log line. Planted faults: a deleted history row, a
+  dropped queue entry, and a files-mode write made during a rehearsed rollback.</li>
+<li><strong>The nightly table dump:</strong> the history, links and facts tables are dumped as sorted text files to the same private
+  repo, so a diff shows which rows changed.</li>
+<li><strong>The local backup:</strong> a nightly <code>pg_dump</code> of the whole database to a git-ignored folder, kept for 30 days.</li>
+<li><strong>The restore drill:</strong> once a week, the dream cycle restores the last backup into a scratch database and compares it
+  with the live one. A failed drill is a critical finding.</li>
+</ul>
+<p>The options considered for backing up the database through GitHub:</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it stores</th>
+<th>Shows changes as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory files (chosen)</td>
+<td>One file per memory</td>
+<td>Per-lesson diffs</td>
+</tr>
+<tr>
+<td>Table dump (chosen)</td>
+<td>Sorted rows per table</td>
+<td>Per-row diffs</td>
+</tr>
+<tr>
+<td>Continuous change-log archive</td>
+<td>Physical change log</td>
+<td>Not readable</td>
+</tr>
+<tr>
+<td>Logical change stream</td>
+<td>Row changes as JSON</td>
+<td>Per-change records</td>
+</tr>
+<tr>
+<td>Dolt or Doltgres</td>
+<td>A versioned database</td>
+<td>Database diffs</td>
+</tr>
+<tr>
+<td>Neon</td>
+<td>A hosted database</td>
+<td>Branch comparisons</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The continuous change-log archive</strong> (pgBackRest or WAL-G) stores Postgres&rsquo;s write-ahead log: byte changes to data
+  pages, kept so a crash or restore can replay them to any second. It is built for recovery, not reading.</li>
+<li><strong>The logical change stream</strong> is Postgres&rsquo;s readable view of the same log: logical decoding, with a plugin such as
+  <code>wal2json</code>, turns each change into a row-level insert, update or delete. It is how replication tools and audit
+  pipelines see changes. For one machine, the history table gives the same answers with less machinery.</li>
+<li><strong>Dolt and Doltgres</strong> version the database itself, like git. Doltgres reached 1.0 in August 2026, had a data-loss
+  post-mortem, and has no confirmed pgvector support; it is worth revisiting in 2027.</li>
+<li><strong>Neon</strong> handles backups and branching on its servers, and needs the network for every read. It is the path if
+  someone else comes to share this memory: <code>ws</code> points at it by changing its database address.</li>
+</ul>
+<h3>The database is protected and private</h3>
 <ul>
 <li><strong>It starts by itself.</strong> On this machine Postgres is the native Arch package, run as a systemd service that starts
-  at boot. On a template install that uses Docker, a restart policy does the same. Session start runs <code>ws status</code>,
-  which warns in the first message if the database is down or the spool is not empty.</li>
-<li><strong>Backups:</strong> a nightly <code>pg_dump</code> to a git-ignored folder, kept for 30 days, beside the git export.</li>
-<li><strong>A restore drill:</strong> once a week the dream cycle restores the last dump into a scratch database and compares it with
-  the live one. A failed drill is a critical finding.</li>
-<li><strong>Nothing is lost while it is down:</strong> writes spool with their export files, reads fall back to the export, and the
-  assembler says which it used.</li>
-<li><strong>A machine with no database runs <code>memory_mode: files</code>,</strong> today&rsquo;s behaviour: <code>ws</code> writes and validates the files
-  directly, with no spool and no warning. <code>ws setup</code> says plainly which mode the machine is in.</li>
-<li><strong>Scripted failure tests</strong> in step 2.2&rsquo;s gate, each of which must pass and must fail when broken: the database down
-  during a write, a restore from dump, a hand edit to an export file, a definition changed in a worktree, and a
-  migration rolled back.</li>
-</ul>
-<h4>Hosted Postgres later</h4>
-<p>If someone else comes to share this memory, <code>ws</code> points at one hosted Postgres (Neon offers PG18, pgvector and branches)
-by changing its database address.</p>
-<h3>Everyone gets it with one command</h3>
-<ul>
-<li><strong>Setup:</strong> <code>ws setup</code> starts Postgres 18 with pgvector in Docker by default, or uses a native install, creates the
-  database, imports any existing memory files once, loads the definitions, and runs a health check. It extends the memory install and verify scripts that
-  team-lib already ships to teammates, and it sets up any agent&rsquo;s home, not only Rowan&rsquo;s.</li>
-<li><strong>Prerequisites:</strong> Docker or Postgres 18, Python, and Java 17 for the ontology reasoner (needed only where
-  ontology checks run). The embedding model is optional; without it, search is full text only.</li>
-<li><strong>Security:</strong> Postgres listens on <code>127.0.0.1</code> only (<code>listen_addresses</code> for a native install, the published port
-  for Docker), and the health check fails if the port answers on any
-  other address. The database password lives in the secrets file, and the nightly dump goes
-  to a git-ignored folder, never into a repository.</li>
-<li><strong>One database per machine,</strong> with scope on every row, so L1 can query across scopes and <code>recall</code> filters
-  everyone else to their own.</li>
-<li><strong>The template</strong> (the published ai-workspace reference) ships <code>ws setup</code> and an empty schema, so a new user&rsquo;s first
-  debrief writes into it.</li>
+  at boot. A Docker install uses a restart policy.</li>
+<li><strong>Routine upgrades cannot stop it.</strong> Step 1 adds <code>postgresql</code>, <code>postgresql-libs</code> and <code>pgvector</code> to pacman&rsquo;s
+  <code>IgnorePkg</code> list, after checking that holding them back blocks no other package. A major-version upgrade follows a
+  runbook (<code>pg_upgrade</code>, then pgvector rebuilt), rehearsed first on the restore drill&rsquo;s copy.</li>
+<li><strong>Security:</strong> Postgres listens on its local socket only (<code>listen_addresses</code> empty), and the health check fails if
+  any network port answers. Connections use the operating system&rsquo;s user (peer authentication), so no password is
+  stored. The nightly backup goes to a git-ignored folder.</li>
+<li><strong>Install on this machine:</strong> Rowan runs the install, the database setup and the service. The Python database driver
+  is the Arch package <code>python-psycopg</code>, because <code>ws</code>, the search, the brief builder and the guard all run on the system
+  Python. LinkML runs only in the template build step, in its own environment. If auto mode blocks a step, Rowan asks
+  you to switch auto mode off while it runs.</li>
 </ul>
 <h3>Files mode and database mode are both permanent choices</h3>
-<p>Each person running the workspace chooses a memory mode and can keep it for good. Both are supported, documented and
-tested on every change.</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
@@ -906,235 +1536,234 @@ tested on every change.</p>
 <td><code>ws</code>, validated</td>
 </tr>
 <tr>
+<td>Memory files</td>
+<td>The record</td>
+<td>Rendered copy, committed</td>
+</tr>
+<tr>
+<td>Readers</td>
+<td>Files</td>
+<td>Files</td>
+</tr>
+<tr>
 <td>Install</td>
 <td>Nothing extra</td>
 <td>Postgres with pgvector</td>
 </tr>
 <tr>
 <td>Search</td>
-<td>Keyword (grep)</td>
-<td>Keyword, semantic, links</td>
+<td>Words (<code>search_memory.py</code>)</td>
+<td>Words, meaning, links</td>
+</tr>
+<tr>
+<td>Templates</td>
+<td>Enforced by <code>ws</code></td>
+<td>Enforced by <code>ws</code></td>
 </tr>
 <tr>
 <td>Time questions</td>
 <td>Git history</td>
-<td>Valid time and history</td>
+<td>History table, dated facts</td>
 </tr>
 <tr>
 <td>Ontology checks</td>
 <td>Yes</td>
 <td>Yes</td>
 </tr>
-<tr>
-<td>Subagent slices</td>
-<td>From files</td>
-<td>From the database</td>
-</tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong><code>ws</code> is the one interface in both modes.</strong> In files mode it validates and writes the typed files directly; in
-  database mode it writes Postgres and the export. Skills, the debrief and the dream wake call <code>ws</code> and never need to
-  know the mode.</li>
-<li><strong>Switching is one command, either way.</strong> <code>ws mode postgres</code> imports the files and passes the first-day check;
-  <code>ws mode files</code> runs a full export and switches back. The step 2.5 cutover and its rollback are this command,
-  so the rollback gets exercised in ordinary use.</li>
-<li><strong>Both modes run in every test.</strong> Each merge to team-lib runs the memory test suites and the clean-container
-  install in files mode and in database mode.</li>
-<li><strong>Files mode is the default</strong> for a fresh install, so a new user needs nothing beyond the workspace itself.</li>
+<li><strong><code>ws</code> is the one interface in both modes.</strong> Skills, the debrief and the dream wake call <code>ws</code> and never need to know
+  the mode.</li>
+<li><strong>Switching is one command, either way.</strong> <code>ws mode files</code> drains the holding queue, runs the reconcile function, and
+  stops writing the database; the files already hold everything, in the file forms above. <code>ws mode postgres</code> loads
+  the files into the existing database as a diff with <code>ws import</code>, keeping the history, and passes the round-trip
+  check.</li>
+<li><strong>Both modes run in every test.</strong> Each merge to team-lib runs the memory test suites and the clean-container install
+  in both modes.</li>
 </ul>
 <h3>Teammates and the public repo keep today&rsquo;s behaviour</h3>
-<p>Most of the memory system lives in team-lib, which teammates pull, and <code>publish_public_reference.py</code> publishes
-team-lib to the public repository when run with <code>--apply</code>. So the build is isolated from both until it has proved
-itself.</p>
 <ul>
-<li><strong><code>memory_mode: files</code> is the default everywhere.</strong> Files mode runs today&rsquo;s code paths unchanged. Only this machine
-  sets <code>memory_mode: postgres</code>, in its own configuration, never in a team-lib default.</li>
-<li><strong>New code is new modules.</strong> <code>ws</code>, the Postgres layer and the export are new files. Existing scripts (rerank, the
-  memory linter, the dream cycle, current-state, the install scripts, the debrief skill) gain a branch on the mode,
-  and their files-mode behaviour does not change.</li>
-<li><strong>Built on a team-lib branch</strong> (<code>feat/knowledge-layer</code>), merged one step at a time. Each merge needs Jaime&rsquo;s
-  go-ahead, as every team-lib push does, and must first pass three checks:</li>
-<li>the existing memory test suites in files mode (<code>test_memory_ranking.py</code>, <code>test_memory_self_check.py</code>,
-    <code>verify_memory_install.py</code>);</li>
-<li>a fresh clone of team-lib installed in a clean container in files mode, the workspace&rsquo;s existing pristine-container
-    test;</li>
-<li>a git tag on main before the merge, so reverting it restores the previous state.</li>
-<li><strong>The public repository waits for step 2.7.</strong> Until then the publisher&rsquo;s exclude list keeps the new modules out, and
-  a dry run is checked before any <code>--apply</code>. After step 2.7&rsquo;s fresh-install gate, they publish with files mode still
-  the default and setup documented.</li>
-<li><strong>Personal pieces stay personal.</strong> The redirect hook, this machine&rsquo;s database settings and Rowan&rsquo;s memory paths are
-  installed by <code>ws setup</code> on this machine only, through the existing personal-layer configuration.</li>
+<li><strong>Files mode is the default everywhere.</strong> Only this machine sets database mode, in its own configuration.</li>
+<li><strong>New code is new modules.</strong> The Postgres layer, the import and the export are new files behind <code>ws</code>. Existing
+  readers keep their files-mode code.</li>
+<li><strong>Built on a team-lib branch</strong> (<code>feat/knowledge-layer</code>), merged one step at a time. Each merge first passes the
+  memory test suites in both modes, a fresh clone installed in a clean container, and a git tag on main beforehand.</li>
+<li><strong>The public repository waits for step 7.</strong> The publisher&rsquo;s exclude list keeps the new modules out until then.</li>
+<li><strong>Personal pieces stay personal.</strong> This machine&rsquo;s database settings and Rowan&rsquo;s memory paths are installed by
+  <code>ws setup</code> on this machine only.</li>
 </ul>
-<h3>Each step ships behind a switch with a one-step rollback</h3>
-<p>Each step ships behind a mode switch in <code>ws</code> configuration, and every switch has a one-command rollback that has been
-rehearsed before it is needed.</p>
+<h3>Step details</h3>
+<ul>
+<li><strong>Step 0, probes and baseline.</strong> Probes, each with a negative control, in auto mode with Sonnet and Haiku, and in
+  the dream wake&rsquo;s mode (<code>claude -p</code> from cron with <code>--dangerously-skip-permissions</code>):</li>
+<li><code>ws</code> and <code>psql</code> through Bash under the auto-mode classifier;</li>
+<li><code>sudo -n</code> for the install, the service and the <code>IgnorePkg</code> change;</li>
+<li><code>python-psycopg</code> imported by the system Python from <code>ws</code>, the search and the guard, and LinkML in its own
+    environment for the template build;</li>
+<li>the guard&rsquo;s refusal leads the agent to <code>ws</code>, not to a shell write around it, in both modes of use;</li>
+<li>how much of <code>MEMORY.md</code> Claude Code loads, and at what size it stops;</li>
+<li>the embedding candidates&rsquo; speed on this machine&rsquo;s CPU: the whole corpus, one query, and one query in a fresh
+    process including loading the model. If a fresh process misses the speed limit, step 0 decides between a model
+    that loads fast and a resident embedding service with its own boot unit and health check, through a planning pass;</li>
+<li>Postgres 18&rsquo;s <code>WITHOUT OVERLAPS</code> with an open lower bound, and the unique-constraint alternative;</li>
+<li>the schema-diff tool on one change;</li>
+<li>the cost of any model helper run with <code>claude -p</code> inside the workspace, where each call loads about 26,000 tokens
+    of rules.</li>
+</ul>
+<p>Baseline: deterministic replays of the recorded queries (274 agent queries, 57 recall-eval queries, the 35 repeat
+  misses, the 15 August questions) against the current <code>search_memory.py</code>, and <code>recall_eval.py</code> four runs per arm,
+  scored by cell: not searched, searched and missed, found and not opened, opened and applied. The query sets are split
+  in half here, once, for fitting and judging. Today&rsquo;s search speed in a fresh process is recorded as the limit&rsquo;s base.
+- <strong>Step 1, install, templates and file fixes.</strong> Install, <code>initdb</code>, the service, <code>IgnorePkg</code>, peer authentication and
+  the socket-only check. The LinkML schema covers every census field, the record kinds, the memory templates and the
+  file forms; the generated rules file feeds <code>memory_validate.py</code>, whose self-check still passes. <code>ws</code> learns to
+  render a lesson from its template. Step 1 starts after the file-memory thread has merged the six frontmatter
+  readers into one parse function in <code>memory_validate.py</code> and repaired the lessons on which the old readers
+  disagreed. That thread builds its repair list by running the readers&rsquo; comparison over every lesson, which also
+  catches the two summaries with escaped arrows (<code>feedback_never-write-to-samsara.md</code>,
+  <code>feedback_resume-commands-in-slash-format-never-terminal.md</code>). The 109 lessons with no <code>aka:</code> list are all
+  superseded, and the validator exempts superseded lessons.
+  - <strong>The rewrite.</strong> Every lesson is rewritten once to its template by <code>ws</code>. A per-file test compares the one parse
+    function&rsquo;s view of the lesson before and after, and fails on any difference. Five random cases are checked before
+    each batch.
+  - <strong>Commits, one per kind of change:</strong> template order and quoting; comments moved into the body; the 110 replacement
+    statuses normalised (91 <code>superseded_by_&lt;target&gt;</code>, 18 <code>superseded-promoted</code>, 1 <code>superseded_in_part</code>); leftover
+    fields the template review drops. Pending memory changes from other sessions are committed first. Since the
+    memory lock does not stop an agent&rsquo;s direct edit, each staged file&rsquo;s parsed view is compared with the committed
+    version&rsquo;s just before each commit, and any file whose values changed is left out of that commit.
+  - <strong>The dream skill</strong> changes its promotion line in both copies.
+  - <strong>Gate:</strong> every lesson renders from its fields to its exact file, and a planted reordered field fails. At a fixed
+    clock, <code>MEMORY.md</code>, current-state, the key-lesson files and the word ranking of every replay query come out
+    identical before and after the rewrite, and a planted field swallowed into another field&rsquo;s text fails it.
+- <strong>Step 2, finish <code>ws</code> in files mode.</strong> <code>ws short-term add</code> and <code>archive</code>, <code>ws log add</code>, <code>ws journal add</code> and
+  <code>archive</code>, the <code>ws state</code> operations, the section files, the read-only renderer, and every writer in the table
+  above moved. The guard and the writer gate cover every memory record kind, not only lessons. Gate: the renderer
+  generates current-state entirely and matches today&rsquo;s file at a fixed date; a planted dropped section fails; two
+  <code>ws state add-note</code> calls run at the same moment both survive, and so do two <code>ws log add</code> calls; the writer gate,
+  regenerated by search, finds no direct writer of any memory record file; the memory test suites pass.
+- <strong>Step 3, database beside the files.</strong> The diff import with its log lines, run nightly; the export; the history
+  trigger; the read-history copy; the nightly table dump and backup; and the restore drill. Gate: every exported file
+  equals its source byte for byte, and a planted dropped column fails it; database scores equal <code>memory_score</code> over
+  the access table; a nightly import writes one log line per changed row; the inventory, regenerated by search, shows
+  every reader still served; a restore from backup and a migration rolled back each pass and fail as designed.
+- <strong>Step 4, search, in shadow.</strong> As described in &ldquo;What <code>search_memory.py</code> does&rdquo;; live searches stay on files. Gate:
+  word ranking identical in both modes on every replay query with inputs fixed; the merged search, on the held-out half and four recall-eval runs, finds every
+  lesson today&rsquo;s finds and more of the searched-but-missed cases; speed within the limit in a fresh process; the MCP
+  wrapper returns the command&rsquo;s list.
+- <strong>Step 5, cutover.</strong> After Effort 1 closes. <code>ws mode postgres</code> turns on database writes and database search
+  together, the guard refusing direct writes to lessons, recent events and current-state sections, the holding queue,
+  the reconcile function and the lost-write check. Gate: a round trip from database to files to a fresh database gives
+  an identical database, and a planted dropped link fails it; a rehearsed <code>ws mode files</code> on a copy leaves every
+  memory file byte-identical, and a planted undrained queued write fails it; a rehearsed rollback, one lesson edit in
+  files mode and a return show that edit in the history; each failure test passes and fails as designed: the
+  database down during a write, a hand edit, a shell edit, a <code>git revert</code>; then two weeks with the lost-write check
+  clean.
+- <strong>Step 6, history and Graphiti&rsquo;s capabilities.</strong> <code>ws fact set</code> and dated facts, contradiction closing,
+  <code>supersedes</code> and <code>becomes</code> links from the replacement fields, <code>same_as</code> links and synonyms for people and
+  organizations, sessions as sources, dream-wake cluster summaries, and central context over time (see &ldquo;Central context
+  over time&rdquo;), after its planning pass. Gate: point-in-time queries return the expected answer on a set of test facts;
+  a contradicting write closes the old version and links the two; a round trip through <code>ws mode files</code> and back keeps
+  every link and end date; &ldquo;what did rule X say on date D, and what changed it&rdquo; returns the right version and its
+  source for a set of test rules, and a planted out-of-order commit date fails it.
+- <strong>Step 7, template and install guides.</strong> <code>ws setup</code>, the empty schema, and guides for Windows (Docker Desktop, or the
+  native installer with pgvector), macOS (Postgres.app, Homebrew or Docker Desktop) and Linux (distribution packages).
+  Gate: a fresh Windows machine and a fresh Mac each install both modes and write a first memory from the guides alone.</p>
+<h3>Graphiti&rsquo;s capabilities, rebuilt in Postgres</h3>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
+<th>Graphiti does</th>
+<th>We build</th>
 <th>Step</th>
-<th>Switch</th>
-<th>Rollback restores</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>2.2 to 2.4</td>
-<td>Database beside files; read hook writes events</td>
-<td>Read hook back to frontmatter</td>
+<td>Two time axes</td>
+<td>History table plus dated facts</td>
+<td>3, 6</td>
 </tr>
 <tr>
-<td>2.5</td>
-<td><code>memory_mode: postgres</code></td>
-<td><code>memory_mode: files</code></td>
+<td>Close a contradicted fact</td>
+<td>Close the old version on write</td>
+<td>6</td>
 </tr>
 <tr>
-<td>3.4</td>
-<td>Term capture on</td>
-<td>Capture off; proposals kept</td>
+<td>One entity, many names</td>
+<td><code>same_as</code> links, synonyms</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Hybrid search</td>
+<td>Words, meaning, links, merged</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Community summaries</td>
+<td>Dream-wake cluster records</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Episodes</td>
+<td>Sessions as sources</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Facts change over time</td>
+<td>Central context over time</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Tool server</td>
+<td>MCP wrapper for search</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Memory from conversations</td>
+<td>Proposals from transcripts</td>
+<td>Backlog</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Until cutover, nothing depends on the database.</strong> Steps 2.2 to 2.4 add it beside today&rsquo;s files, which stay the
-  record. The one changed writer is the read hook, which logs events instead of rewriting frontmatter; rerank adds
-  those events to the frontmatter values, so ranking stays live, and rollback switches the hook back.</li>
-<li><strong>The cutover is reversible because the export is current.</strong> <code>ws</code> refreshes each record&rsquo;s export file on every
-  write, so the files are never more than one write behind. <code>ws rollback</code> first runs a full export, links, end dates and the
-  day&rsquo;s policy fields included, and drains the spool to it. Then it sets <code>memory_mode: files</code>, switches the assembler,
-  rerank, current-state and the dream wake back to the files, turns off the redirect hook, and restores the debrief&rsquo;s
-  file-writing instructions and postflight&rsquo;s commit list, which stay in the repository beside the new ones until the
-  two-week gate passes. The pre-merge check on <code>memory/</code> stays on in both modes.</li>
-<li><strong>Going forward again</strong> after a rollback reruns the one-time import, since writes made in files mode never reached
-  the database, and passes step 2.5&rsquo;s first-day gate again.</li>
-<li><strong>Every step starts from a git tag and a database dump,</strong> so code and data return to a known point together.</li>
-<li><strong>The rollback is rehearsed.</strong> Step 2.5&rsquo;s gate includes running <code>ws rollback</code> on a copy and checking that
-  <code>MEMORY.md</code>, current-state, a sample of assembler slices and every record&rsquo;s links come back identical.</li>
-<li><strong>No point of no return during the two-week gate.</strong> The old file paths are deleted only after it passes.</li>
+<li><strong>Contradiction.</strong> When <code>ws fact set</code> writes a fact whose subject and predicate match a current fact with a
+  different value, it closes the old version&rsquo;s valid time and links the two. For prose lessons, the dream wake finds
+  conflicting pairs and proposes a <code>superseded_by:</code> for Jaime.</li>
+<li><strong>Entity resolution.</strong> A person or organization record lists its names (&ldquo;David&rdquo;, &ldquo;David Roberts&rdquo;, &ldquo;DR&rdquo;). The dream
+  wake proposes <code>same_as</code> links where names and meanings nearly match.</li>
+<li><strong>Memory from conversations</strong> is the backlog item <code>my-lib/backlog/261201-automatic-memory-from-transcripts.md</code>: a
+  model reads each session&rsquo;s transcript and proposes lessons, dated facts and links through <code>ws</code>, accepted before
+  they count. Its design starts in step 6.</li>
 </ul>
-<h4>Step details</h4>
+<h3>Central context over time</h3>
+<p>The goal is a temporally accurate memory of central context: an agent can know that rule X said one thing, that a
+change on date Y turned it into X′, and what caused the change. Memory and, in Effort 3, ontology combine to give that
+answer.</p>
 <ul>
-<li><strong>Step 2.1, install and memory schema.</strong> Install Postgres 18 and pgvector here from the Arch packages
-  (<code>sudo pacman -S postgresql pgvector</code>, which Jaime runs). Write the LinkML meta-schema&rsquo;s memory part: memory kinds,
-  relations, scopes and time. Run the validator on every existing memory, read-only. Gate: the validator runs on every
-  memory file with every exception listed; that list is the migration&rsquo;s to-do list.</li>
-<li><strong>Step 2.2, database beside the files.</strong> Build the one-time
-  import of every memory file, the export, the definitions loader, the spool, backups, the restore drill, the
-  pre-merge check on <code>memory/</code>, and the main-checkout fix to <code>project_memory.sh</code>. The read
-  hook stops rewriting frontmatter here and writes events instead, and rerank adds the events to the frontmatter
-  values, so ranking stays live while the files under test stop changing. Probe the
-  schema-diff tool, and whether the redirect hook&rsquo;s refusal overrides <code>allow_memory_writes</code> and leads the model to
-  <code>ws</code> rather than a Bash heredoc. Gate:
-  importing the files and exporting them again reproduces them exactly, after normalization and leaving out the
-  policy fields, the restore drill
-  passes, and every failure scenario passes and fails as designed.</li>
-<li><strong>Step 2.3, search.</strong> Full text, pgvector, edge expansion and fused ranking behind a scoped <code>recall</code> command, with its
-  definition freshness check. First pull the in-the-moment sentence for each of the 35 recorded misses from its
-  transcript, and add negative controls (sentences where no memory should surface). Fix the comparison first: grep
-  means the August baseline&rsquo;s method (keyword grep over bodies), and <code>recall</code> is scored alone, top three, on the same
-  35 sentences and 15 questions. Gate: <code>recall</code> finds more of the 35 than that grep, with no more false surfacings on
-  the controls, and answers at least the 15 the baseline did.</li>
-<li><strong>Step 2.4, cue triggers.</strong> The three lens fixes, a <code>cue:</code> line on situation memories, and a claim-moment check that matches
-  a draft reply&rsquo;s verification sentences against cues and surfaces at most three memories. The Stop hook receives the
-  reply&rsquo;s text and can block it, so Claude continues and amends the reply (checked 2026-11-28). In an interactive
-  session the draft has usually been shown by then, so the check appends a correction; step 2.4 tests whether the
-  <code>MessageDisplay</code> hook, which runs while text streams, can catch it earlier. Gate: on replay, more
-  of the 35 surface at their moment, with false surfacings at most one per session on average across the replay set.</li>
-<li><strong>Step 2.5, cutover.</strong> <code>ws</code> becomes the only writer of memory records. The session debrief&rsquo;s instructions and its
-  postflight step are rewritten to write through <code>ws</code> (Subagent A and B by field update, the commit list from <code>ws</code>),
-  and the redirect hook and the events table start here. The assembler, rerank, current-state and the dream wake read
-  the database. Gate: on the first day, <code>MEMORY.md</code>, current-state and a sample of assembler slices match what the
-  files produced the day before, and a rehearsed <code>ws rollback</code> returns them identical. Then two weeks with no lost
-  write, every spooled write loaded, the nightly export matching the database, and the restore drill passing.</li>
-<li><strong>Step 2.6, history and Graphiti&rsquo;s other capabilities.</strong> The history table and its trigger, valid time on
-  structured facts, contradiction closing, <code>supersedes</code> edges for the 93 superseded memories, <code>same_as</code> edges and
-  synonyms for people and organizations, sessions as sources, and dream-wake cluster records. Gate: point-in-time
-  queries return the expected answer on a set of test facts, a contradicting write closes the old version and links
-  the two, and the rollback export carries every link and <code>valid_to</code>.</li>
-<li><strong>Step 2.7, the template and install guides.</strong> <code>ws setup</code>, the empty schema, and guides in the public repository for choosing a
-  mode and installing database mode on Windows (Docker Desktop, or the native PostgreSQL installer with pgvector),
-  macOS (Postgres.app or Homebrew, or Docker Desktop) and Linux (the distribution&rsquo;s packages). Gate: a fresh Windows
-  machine and a fresh Mac each install in both modes and write a first memory by following the guides alone.</li>
-<li><strong>Effort 3&rsquo;s steps</strong> take over the rest of v0.5&rsquo;s phase list. Step 3.1 is v0.5&rsquo;s phase 1 tool work: the version
-  gate stamps <code>last_updated_on</code> in ontology files, and the index and registry builders read <code>summary</code> from
-  <code>annotations:</code>, tested on the Sedgwick schema. Steps 3.4 and 3.5 are v0.5&rsquo;s phase 6: term capture in the debrief,
-  cluster proposals in the dream wake and Jaime&rsquo;s acceptance, gated on 70% accepted over a month, with rejection
-  reasons feeding the capture prompt.</li>
+<li><strong>Git stays the record.</strong> Every change to central context is already a commit with a date, an author, a message
+  and, for agent work, a <code>Claude-Session</code> trailer naming the session that made it. Nothing is written to central
+  context through the database.</li>
+<li><strong>The database keeps a read-only copy of its history.</strong> Each night it loads the new commits for the central-context
+  folders (the rules source, identity, skills, context files, and ontologies from Effort 3). For each changed file it
+  stores the version&rsquo;s date, commit, message, session and text.</li>
+<li><strong>Versions are kept per section, not only per file.</strong> A rules file holds many rules, so each version is also split
+  by heading, and &ldquo;rule X&rdquo; is the section that states it. In Effort 3, an ontology term or rule has its own ID, and its
+  versions are tracked at that level.</li>
+<li><strong>Each change links to its cause.</strong> A version links to the session that made it, and through it to that
+  session&rsquo;s memories. The <code>Claude-Session</code> commit trailer is on only 12 to 18% of commits since 11/01, so the link
+  comes mainly from the session transcripts, which record each <code>git commit</code> a session ran; the trailer confirms it
+  where present. A lesson&rsquo;s <code>promoted_to:</code> links to the version where it became a rule, and a ruling recorded as a
+  memory links to the change it ordered.</li>
+<li><strong>Agents ask it with its own query.</strong> &ldquo;What did the rule say on 1 August&rdquo; and &ldquo;when and why did it change&rdquo; are
+  history queries over central context, beside the memory history. Central-context versions are kept out of
+  <code>search_memory.py</code>&rsquo;s rows, so lesson ranking keeps its parity; when search shows them, they come in a separate result
+  block, each marked with the dates it held.</li>
+<li><strong>It gets a planning pass in step 6</strong> before it is built, since it is new scope: which folders count, how sections
+  are named stably across renames, how far back the first load goes, and how transcripts are matched to commits. Its
+  gate is checked on a random sample of real rule changes.</li>
 </ul>
-<p>The pieces built this month fold in. The context-loading assembler moves from files to the database at step 2.5, with
-the export as its fallback. The nightly memory linter&rsquo;s checks become <code>ws validate</code> plus the export check. The LinkML
-trial&rsquo;s check script becomes CI for project ontologies.</p>
-<h4>Every kind of subagent gets the right slice</h4>
-<p>Identity reaches subagents from files, as the context-loading design builds it. Memory slices, ontology terms and
-<code>recall</code> now come from the database, and each has a rule so a subagent never gets another project&rsquo;s rows, stale rows
-or nothing.</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Subagent</th>
-<th>Memory slice</th>
-<th>Ontology</th>
-<th><code>recall</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Agent tool, Rowan home</td>
-<td>Inherited full index plus slice</td>
-<td>Domain folders it loads</td>
-<td>Core scope</td>
-</tr>
-<tr>
-<td>Agent tool, project</td>
-<td>Slice plus project index</td>
-<td>Project&rsquo;s domains</td>
-<td>Core plus project</td>
-</tr>
-<tr>
-<td><code>claude -p</code> child</td>
-<td>Assembler slice</td>
-<td>Its domains</td>
-<td>Core plus its project</td>
-</tr>
-<tr>
-<td>Long-run worker</td>
-<td>Brief slot</td>
-<td>Its domains</td>
-<td>Core plus its project</td>
-</tr>
-<tr>
-<td>Debrief helpers</td>
-<td>Read and write</td>
-<td>Propose at step 3.4</td>
-<td>Not needed</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>The assembler reads the database,</strong> and falls back to the export files when the database is down, saying so in
-  the assembly record. It also supplies the project memory index in both memory modes, from step 2.2 on, which replaces
-  the <code>@memory/MEMORY.md</code> import in each personal project&rsquo;s <code>CLAUDE.md</code>, so a worktree never loads the stale copy
-  frozen on its branch, and a rollback never has to restore the import. Every worktree
-  sees the same memory, and a lesson learned on one branch reaches the whole project at once.</li>
-<li><strong>Memory is never stale.</strong> <code>ws</code> writes the database first, or the spool and the export file together when the
-  database is down, so a lesson the parent wrote ten seconds before a spawn is visible to every reader.</li>
-<li><strong>Definitions are checked for freshness.</strong> Before <code>recall</code> answers, it compares file times and hashes in the
-  caller&rsquo;s definition folders (ontologies, domain context, team-repo memory) with the database and loads what
-  changed. In a worktree, that worktree&rsquo;s own definition files win over the main checkout&rsquo;s.</li>
-<li><strong><code>recall</code> is scoped to the caller.</strong> By default it searches core plus the caller&rsquo;s project and the ontologies that
-  project imports. Only L1 may pass <code>--all</code>. Each call&rsquo;s scope is logged beside the assembly record, so the audit
-  that checks for cross-project leaks sees <code>recall</code> too.</li>
-<li><strong>When the database is down,</strong> <code>recall</code> falls back to grep over the export files in the same scope and says so.</li>
-<li><strong><code>recall</code> ships as a command run through Bash, with an MCP wrapper.</strong> Agent-tool subagents see the parent&rsquo;s MCP
-  tools (checked 2026-11-28). A <code>claude -p</code> child that loads only project settings does not see user-level MCP
-  servers, so long-run workers use the command, or get the server passed with <code>--mcp-config</code>.</li>
-<li><strong>Subagents do not write.</strong> A subagent returns term candidates in its report and the parent proposes them. The
-  debrief&rsquo;s helpers are the one exception, as today, and write through <code>ws</code>. <code>ws term propose</code> drops a proposal
-  identical to one already open, so parallel workers cannot flood the review page.</li>
-<li><strong>Long-run workers get no session-start hook,</strong> so their brief builder runs <code>ws status</code> itself.</li>
-</ul>
-<h3>Claude Code behaviours the plan relies on, checked</h3>
-<p>Checked on Claude Code 2.1.332 on 2026-11-28.</p>
+<h3>Claude Code and platform behaviours the plan relies on</h3>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
@@ -1145,41 +1774,73 @@ or nothing.</p>
 <tbody>
 <tr>
 <td>Agent subagents see MCP tools</td>
-<td>Yes, all 322</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>claude -p</code>, project settings only</td>
+<td><code>claude -p</code> with project settings only</td>
 <td>No user-level MCP servers</td>
 </tr>
 <tr>
-<td>SubagentStart injects context</td>
-<td>Yes, marker received</td>
-</tr>
-<tr>
-<td>Stop hook gets the reply text</td>
-<td>Yes, <code>last_assistant_message</code></td>
-</tr>
-<tr>
-<td>Stop hook can make Claude amend</td>
-<td>Yes, one extra pass</td>
-</tr>
-<tr>
 <td>Memory writes use the Write tool</td>
-<td>Yes, hooks see them</td>
+<td>Yes; hooks see them</td>
+</tr>
+<tr>
+<td>Hook context over about 10,000 characters</td>
+<td>Cut to a short preview</td>
+</tr>
+<tr>
+<td>A hook rewriting an Agent brief, auto mode</td>
+<td>Refused</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code> content</td>
+<td>Delivered as a user message</td>
+</tr>
+<tr>
+<td>A skill fires</td>
+<td>Only when its description matches the task</td>
+</tr>
+<tr>
+<td>Explore, Plan, web-fetch subagents</td>
+<td>Load no <code>CLAUDE.md</code></td>
+</tr>
+<tr>
+<td><code>--setting-sources project,local</code></td>
+<td>Drops user skills</td>
+</tr>
+<tr>
+<td><code>claude -p</code> inside the workspace</td>
+<td>About 26,000 tokens of rules per call</td>
+</tr>
+<tr>
+<td>SubagentStart hook input</td>
+<td>No prompt text</td>
+</tr>
+<tr>
+<td>Subagents and the parent</td>
+<td>Share one session ID</td>
+</tr>
+<tr>
+<td>Restoring a file&rsquo;s modified time</td>
+<td>Disables the stale-write check</td>
+</tr>
+<tr>
+<td>Live sessions and hook scripts</td>
+<td>Hooks fixed at session start</td>
+</tr>
+<tr>
+<td>System Python</td>
+<td>3.14, managed by the OS; use Arch packages</td>
 </tr>
 </tbody>
 </table></div>
-<ul>
-<li><strong>Probes:</strong> <code>my-lib/runtime/.tmp/261128-platform-probe/</code> holds the hook scripts and logs.</li>
-<li><strong>Auto-memory&rsquo;s write path is undocumented.</strong> The probe shows a memory write passing through the Write tool in this
-  setup, where the workspace rules direct the path. It is worth re-checking after Claude Code updates.</li>
-</ul>
+<p>Step 0 re-probes every row Effort 2 uses, and again after each Claude Code upgrade.</p>
 <h2>Reference, Effort 3: ontologies</h2>
 <h3>Memory records link to the ontology terms they use</h3>
 <h4>Each kind of knowledge has its own record</h4>
 <ul>
-<li><strong>A memory record</strong> is dated experience with its Why: a lesson, a workstream, a reference, a person, a ruling. It
-  can be superseded, and it is ranked by use.</li>
+<li><strong>A memory record</strong> is dated experience with its Why: a recent event, a lesson, a workstream, a reference, a
+  person, a ruling. It can be superseded, and lessons are ranked by use.</li>
 <li><strong>An ontology term</strong> is a class, a relation, a controlled value or a rule. A charge kind is a term, and so is &ldquo;an
   837P is only for each client&rsquo;s transport&rdquo;. A term has a definition, a source and an acceptance by Jaime.</li>
 </ul>
@@ -1189,7 +1850,7 @@ or nothing.</p>
   about the term Contract (Memorial) and the term Included miles.</li>
 <li><strong><code>evidenced_by</code>:</strong> every term and rule names the memories, documents or contract clauses that support it.</li>
 <li><strong><code>becomes</code>:</strong> a lesson that proves to hold turns into a rule. The memory stays, marked superseded, pointing to the
-  rule. The context-loading design&rsquo;s promotion path is recorded as this link.</li>
+  rule.</li>
 </ul>
 <p>With those links, &ldquo;what do we know about Memorial&rsquo;s mileage&rdquo; returns the contract term, the rule, and every lesson
 that touched it, each with its date.</p>
@@ -1200,7 +1861,7 @@ that touched it, each with its date.</p>
 <th>Scope</th>
 <th>Memory (Postgres)</th>
 <th>Definitions (git)</th>
-<th>Export and files in</th>
+<th>Files in</th>
 </tr>
 </thead>
 <tbody>
@@ -1225,57 +1886,23 @@ that touched it, each with its date.</p>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Core</strong> is an agent&rsquo;s cross-project experience (Rowan&rsquo;s today, any agent&rsquo;s on another machine), plus the
-  workspace&rsquo;s own ontology: functions, domains, memory kinds and the meta-schema itself.</li>
+<li><strong>Core</strong> is an agent&rsquo;s cross-project experience, plus the workspace&rsquo;s own ontology: functions, domains, memory kinds
+  and the meta-schema itself.</li>
 <li><strong>Team</strong> holds ontologies more than one project uses: billing and claims concepts, people and organizations,
-  mappings to standard code sets such as FHIR and X12. Team scope holds ontologies and central domain context; it holds no lessons.</li>
+  mappings to standard code sets such as FHIR and X12. It holds no lessons.</li>
 <li><strong>Project</strong> holds what is true only there. RideCare&rsquo;s billing ontology lives in ridecare-main; Deckwright&rsquo;s card
   ontology lives in deckwright.</li>
 </ul>
-<p>Scope comes from where a record belongs, as the context-loading design says: a project&rsquo;s lessons export to that
-project&rsquo;s <code>memory/</code> folder, and core lessons to the agent&rsquo;s. An ontology lives inside its domain&rsquo;s context folder
-(<code>context/domains/&lt;domain&gt;/ontology/</code>), in the project or in team-lib, so its domain is known without a tag and the
-domain&rsquo;s generated <code>index.md</code> lists it. No scope or domain tag is written by hand. Team repositories shared with other people (ridecare-main, team-lib) keep
-their project memory as files, which the database reads one way, because git is how people share them. A project ontology imports the
-universal ones it uses, and a project term moves to team scope when a second project needs it.</p>
-<p>The levels slice exactly as the context-loading design specifies:</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Pool</th>
-<th>L1</th>
-<th>L2 in Rowan&rsquo;s homes</th>
-<th>L2 in a project</th>
-<th>L3</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Core memory</td>
-<td>All</td>
-<td>All</td>
-<td>Project&rsquo;s domains, importance 8+</td>
-<td>Function and domains, importance 8+</td>
-</tr>
-<tr>
-<td>Project memory</td>
-<td>Any, on demand</td>
-<td>None</td>
-<td>All</td>
-<td>All</td>
-</tr>
-<tr>
-<td>Ontology</td>
-<td>All</td>
-<td>Core and team</td>
-<td>Project plus its imports</td>
-<td>Its domain folders</td>
-</tr>
-</tbody>
-</table></div>
+<p>Scope comes from where a record belongs: a project&rsquo;s lessons go to that project&rsquo;s <code>memory/</code> folder, and core lessons
+to the agent&rsquo;s. An ontology lives in its domain&rsquo;s context folder (<code>context/domains/&lt;domain&gt;/ontology/</code>), in the
+project or in team-lib, so its domain is known without a tag and the domain&rsquo;s generated <code>index.md</code> lists it. Team
+repositories shared with other people keep their project memory as files, which the database reads one way. A project
+ontology imports the universal ones it uses, and a project term moves to team scope when a second project needs it.</p>
+<p>The database holds only a read-only index of terms, loaded from the ontology files in git, so terms stay
+definitions under git review. Sessions find ontology terms the way they find lessons: through the domain catalog and the domain&rsquo;s <code>index.md</code> that
+the rules files already import, and through search, which covers terms once they exist.</p>
 <h4>Ontology joins the existing promotion paths</h4>
-<p>The context-loading design sends a lesson that proves to hold to one of five homes. Ontology becomes a sixth, for
-knowledge that is structured.</p>
+<p>A lesson that proves to hold moves to one of these homes. Ontology is the new one, for knowledge that is structured.</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
@@ -1289,6 +1916,10 @@ knowledge that is structured.</p>
 <td>A skill, or a directive that orchestrates skills</td>
 </tr>
 <tr>
+<td>About one tool, skill or domain</td>
+<td>That tool, skill or domain (automatic)</td>
+</tr>
+<tr>
 <td>Prose true about a domain</td>
 <td>A domain context file</td>
 </tr>
@@ -1297,27 +1928,22 @@ knowledge that is structured.</p>
 <td>The domain&rsquo;s ontology</td>
 </tr>
 <tr>
-<td>A situational rule</td>
-<td>A Rowan lens</td>
-</tr>
-<tr>
 <td>A rule for one project</td>
-<td>The project lens</td>
+<td>The project lens (Jaime approves)</td>
 </tr>
 <tr>
 <td>A rule for every project</td>
-<td>The shared core</td>
+<td>The shared core (Jaime approves)</td>
 </tr>
 </tbody>
 </table></div>
-<p>Domain context files and lenses cite ontology terms by ID instead of restating them. When a lens and a term
-disagree, the term is the definition, and the nightly lint reports the lens.</p>
+<p>Domain context files and skills cite ontology terms by ID instead of restating them. When a context file and a term
+disagree, the term is the definition, and the nightly lint reports the file.</p>
 <h3>Ontologies grow as work happens, the way memories do</h3>
 <h4>Terms enter as proposals with a source</h4>
 <ul>
-<li><strong>During work,</strong> the session that meets a new term or rule records it through the write command as <code>proposed</code>
-  (subagents return it to their parent instead), with
-  the clause, file or conversation it came from.</li>
+<li><strong>During work,</strong> the session that meets a new term or rule records it through <code>ws</code> as <code>proposed</code> (subagents return
+  it to their parent instead), with the clause, file or conversation it came from.</li>
 <li><strong>At the debrief,</strong> the session&rsquo;s lessons are written as today. Term candidates the session used but never recorded
   are proposed alongside them.</li>
 <li><strong>At bootstrap,</strong> a project&rsquo;s first ontology is drafted from what already exists: LinkML&rsquo;s schema-automator infers
@@ -1334,7 +1960,6 @@ disagree, the term is the definition, and the nightly lint reports the lens.</p>
   against it.</li>
 </ul>
 <h4>Ontology files: one folder per domain, with frontmatter</h4>
-<p>Each domain&rsquo;s ontology lives in its domain context folder, in the project or in team-lib:</p>
 <p><code>context/domains/billing/
   index.md                    generated; lists the ontology
   ontology/
@@ -1346,18 +1971,12 @@ disagree, the term is the definition, and the nightly lint reports the lens.</p>
 <li><strong>The schema file</strong> is LinkML YAML. Concepts are classes, properties and relations are slots, controlled values are
   enums with short codes (<code>EDI_837P</code>) and a readable description, and rules are LinkML rules. It imports the
   universal ontologies it uses from team-lib.</li>
-<li><strong>Frontmatter discipline holds, mapped into LinkML.</strong> LinkML rejects unknown top-level keys, which was tested on
-  2026-11-29: <code>template</code>, <code>summary</code> and <code>maintainer</code> at the top level fail validation. So the schema carries
+<li><strong>Frontmatter discipline holds, mapped into LinkML.</strong> LinkML rejects unknown top-level keys, so the schema carries
   LinkML&rsquo;s own <code>id</code>, <code>title</code>, <code>description</code>, <code>version</code>, <code>created_on</code>, <code>last_updated_on</code> and <code>status</code>, and our
   remaining fields (<code>template: ontology</code>, <code>summary</code>, <code>maintainer</code>) under its <code>annotations:</code> block, which validates.</li>
-<li><strong>Data and example files</strong> carry the same fields in a <code>meta:</code> block that the meta-schema defines, so the frontmatter
-  is itself typed and checked.</li>
+<li><strong>Data and example files</strong> carry the same fields in a <code>meta:</code> block that the meta-schema defines.</li>
 <li><strong><code>ws validate</code> requires them,</strong> and the index and registry builders read them, so an ontology appears in its
   domain&rsquo;s <code>index.md</code> like every other file.</li>
-<li><strong>Memory records keep their frontmatter in the export files,</strong> now generated from typed columns, so every field is
-  present and valid by construction. The export also writes each record&rsquo;s outgoing links (<code>about</code>, <code>supersedes</code>,
-  <code>becomes</code>, <code>same_as</code>) and its <code>valid_to</code> into its frontmatter, so the files can stand alone after a rollback. The
-  history table stays in the database and in the nightly dumps; the committed exports keep a daily copy in git.</li>
 </ul>
 <h4>Narrow ontologies, per decision domain</h4>
 <p>A universal ontology of everything fails, because meaning depends on the decision being made. Each ontology covers
@@ -1365,33 +1984,44 @@ one decision domain (billing, scheduling, card valuation), and universal ontolog
 share.</p>
 <h2>The evidence behind the plan</h2>
 <ul>
-<li><strong>The memory audit</strong> measured 1,318 memories, 8% visible in the index, 65% never opened, and no structured
-  supersession. Grep finds a memory only when the query shares its words. Today&rsquo;s fixes found 16 broken YAML
-  frontmatters, 72 missing summaries, a symlink loop, and 89 files with no creation date. A validated write path
-  prevents all of these.</li>
+<li><strong>Independent review against the live code</strong> (12/01): <code>my-lib/runtime/.tmp/261201-effort2-plan/ponytail-review-v07-1.md</code>
+  to <code>-4.md</code>.</li>
+<li><strong>The memory reader and writer inventory</strong> (12/01) found 56 readers and writers of memory files, eleven of them
+  editing lesson files in place. Effort 1 then moved every program writer onto <code>ws</code>.
+  <code>my-lib/runtime/.tmp/261201-effort2-plan/readers-writers.md</code>;
+  <code>my-lib/runtime/.tmp/261201-phase2/261201-for-effort2-what-changed.md</code>.</li>
+<li><strong>The Effort 1 retrospective</strong> (12/01) traced Effort 1&rsquo;s rework to probes run outside the conditions of use,
+  recall measured after the design, missed readers, checks that could not fail, scope added mid-build, and standing
+  principles not checked at design time. <code>my-lib/runtime/.tmp/261201-effort2-plan/effort1-retro.md</code>.</li>
+<li><strong>The recall eval</strong> (12/01) found that most misses are searches never run, that a search that runs usually finds the
+  lesson, and that every agent that opened a lesson applied it. <code>my-lib/runtime/.tmp/261201-recall-eval/RESULTS.md</code>.</li>
+<li><strong>The memory audit</strong> (11/28) found 16 broken YAML frontmatters, 72 missing summaries, a symlink loop and 89 files
+  with no creation date. A validated write path prevents all of these.</li>
 <li><strong>The ontology assessment</strong> recommended LinkML compiled to Postgres, JSON Schema, OWL and SHACL, and tested that
   chain on the Sedgwick contract: every check passed and caught its planted error.</li>
 <li><strong>The database research</strong> found Postgres the only candidate built for many concurrent writers, with temporal
-  constraints native in PG18, pgvector for vectors, and the widest use among agent-memory systems (Letta, Mem0,
-  Cognee&rsquo;s single-Postgres mode). Dolt has native diffs but beta vectors; Doltgres reached 1.0 in August and is worth
-  revisiting in 2027.</li>
+  constraints native in PG18, pgvector for vectors, and the widest use among agent-memory systems.</li>
 <li><strong>Supersession is the open problem StateMemBench (arXiv 2608.19652) measured:</strong> most memory systems return a
-  replaced fact. Valid-time columns and <code>supersedes</code> edges record each replacement explicitly.</li>
+  replaced fact. Valid-time columns and <code>supersedes</code> links record each replacement explicitly.</li>
 </ul>
 <h2>Sources</h2>
 <ul>
-<li><a href="https://prez.prgn.ai/drafts/261128-memory-system-audit">Memory audit, draft v0.2</a></li>
-<li><a href="https://prez.prgn.ai/drafts/261128-ontology-documentation-assessment">Ontology assessment, draft v0.3</a></li>
-<li><a href="https://prez.prgn.ai/drafts/261128-context-loading-design">Context-loading design, v0.3.2</a></li>
-<li><a href="https://prez.prgn.ai/drafts/261126-project-foundation-plan">Project foundation plan, v0.4</a></li>
+<li>Context-loading design: https://prez.prgn.ai/drafts/261128-context-loading-design</li>
+<li>Memory audit, draft v0.2: https://prez.prgn.ai/drafts/261128-memory-system-audit</li>
+<li>Ontology assessment, draft v0.3: https://prez.prgn.ai/drafts/261128-ontology-documentation-assessment</li>
+<li>Project foundation plan, v0.4: https://prez.prgn.ai/drafts/261126-project-foundation-plan</li>
+<li>Hookless loading decisions and build plan: <code>my-lib/runtime/deliverables/261201-hookless-loading-decisions.md</code>,
+  <code>my-lib/runtime/deliverables/261201-hookless-build-plan.md</code></li>
 <li>Memory system roadmap: <code>my-lib/backlog/260712-memory-system-framework.md</code></li>
-<li>Original substrate plan: <code>my-lib/backlog/260403-memory-infrastructure-v2.md</code></li>
+<li>Memory architecture (tiers): <code>agents/rowan-anicca/memory/project_memory-architecture-layers.md</code></li>
 <li>Recall baseline: <code>my-lib/backlog/260808-recall-failure-baseline.md</code></li>
-<li><a href="https://postgresql.org/about/news/postgresql-18-released-3142/">PostgreSQL 18 release</a></li>
-<li><a href="https://neon.com/postgresql/18/temporal-constraints">PG18 temporal constraints</a></li>
-<li><a href="https://dolthub.com/blog/2026-08-06-doltgres-1-0/">Doltgres 1.0</a></li>
-<li><a href="https://arxiv.org/abs/2608.19652">StateMemBench</a></li>
-<li><a href="https://linkml.io/linkml/generators/index.html">LinkML generators</a></li>
+<li>Transcript capture backlog item: <code>my-lib/backlog/261201-automatic-memory-from-transcripts.md</code></li>
+<li>PostgreSQL 18 release: https://postgresql.org/about/news/postgresql-18-released-3142/</li>
+<li>PG18 temporal constraints: https://neon.com/postgresql/18/temporal-constraints</li>
+<li>PostgreSQL logical decoding: https://www.postgresql.org/docs/current/logicaldecoding.html</li>
+<li>Doltgres 1.0: https://dolthub.com/blog/2026-08-06-doltgres-1-0/</li>
+<li>StateMemBench: https://arxiv.org/abs/2608.19652</li>
+<li>LinkML generators: https://linkml.io/linkml/generators/index.html</li>
 </ul>
 </article>
 

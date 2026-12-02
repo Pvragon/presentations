@@ -1,162 +1,319 @@
 ---
 template: plan
-version: 0.6.1
-summary: "AI workspace knowledge plan, built in three efforts done in order. Effort 1 finishes context loading on today's files, so every session and subagent gets the right slice, and closes the project foundation. Effort 2 moves memory into Postgres 18 with search, history, valid time and Graphiti's other capabilities, behind a one-command switch back to files. Effort 3 adds LinkML ontologies linked to memory, with Jaime accepting every term."
+version: 0.7.5
+summary: "AI workspace knowledge plan, built in three efforts done in order. Effort 1 (context loading, plus one writer and one flat schema for memory files) is built and in its close-out watch. Effort 2 makes Postgres 18 the record of memory behind the existing ws command, keeps every memory file, built from one template per kind, as the copy agents and every reader use, and adds search by meaning and links behind search_memory.py, a history of every change, dated facts and typed links. Effort 3 adds LinkML ontologies linked to memory, with Jaime accepting every term."
 created: 2026-11-28
 last_updated: 2026-12-01
 maintainer: rowan-anicca
-status: draft
+status: reviewed
 ---
 
 # One knowledge layer for the AI workspace, built in three efforts
 
-**As built (2026-12-01).** The context assembler this plan mentions was built on 2026-11-30 and retired on 2026-12-01, with the start hooks it relied on. No hook now loads context. Identity, rules, domain catalogs and each domain's key lessons load through `CLAUDE.md` files and imports, and subagents are briefed by the `brief-subagent` skill. Wherever the plan says "assembler", read those routes. The step that moves the assembler to the database is open: what moves is the memory search and the key-lesson files that the routes above use. Current design: https://prez.prgn.ai/drafts/261128-context-loading-design.
+## Terms
 
-## We build three things in order, finishing each before the next
+- **Memory:** the records kept in a memory folder: recent events, lessons, current-state's sections, the session
+  log and the dream journal, with their archives. Memories are data, and in database mode they live in Postgres. A
+  memory folder also holds generated files (`MEMORY.md`, `MEMORY-archive.md`, `current-state.md`, `indexes/`,
+  `seeded.yaml`) and backups; those are built from memories and are not memories themselves.
+- **Lesson:** one kind of memory, the lasting topic file (`feedback_`, `project_`, `reference_`, `user_`, `process_`).
+- **Central context:** everything an agent loads that is not memory: the rules files, identity, skills, context
+  files and, in Effort 3, ontologies. Central context is definitions, and its record is git.
 
-The plan splits into three efforts. Each one is built, checked and closed before the next one starts, because each
-depends on the one before it.
+## The three efforts, and where each stands
 
-| Effort | What it gives | Done when |
+The plan builds three things in order. Each is built, checked and closed before the next one switches anything over,
+because each depends on the one before it.
+
+| Effort | What it gives | Status |
 |---|---|---|
-| 1. Context everywhere | The right slice per session | Re-test matches design |
-| 2. Memory in a database | Search, history, dates | Two weeks, nothing lost |
-| 3. Ontologies | Checked terms and rules | Most terms accepted |
+| 1. Context everywhere | The right context per start | Built; close-out watch |
+| 2. Memory in a database | Search, history, dates | Next |
+| 3. Ontologies | Checked terms and rules | After Effort 2 |
 
-- **Effort 1 finishes the work of 11/26 to 11/28.** The project foundation gave every project the shared rules and
-  its own memory. The context-loading design then said what each session and subagent should load. Effort 1 builds
-  that design on today's files and closes out the foundation.
-- **Effort 2 moves memory into Postgres.** Memory gains search by meaning, a record of when each fact changed, and
-  the other things Graphiti does. Effort 1's assembler then reads the database instead of the files.
-- **Effort 3 adds ontologies.** Each domain gets a checked file that says what its things are and which rules hold,
-  and memories link to those terms. It needs Effort 2's database for the links and the search.
+- **Effort 1** gave every thread and subagent the rules, identity and memory it needs, on today's files. It also gave
+  memory files one writer, one flat frontmatter layout and a read-history table. It closes after seven clean nightly
+  audits and its last open workstreams.
+- **Effort 2** makes Postgres the record of memory. `ws`, the workspace command, stays the only writer and gains a
+  database behind it. Search learns to find a lesson by meaning and along its links, behind the command agents
+  already use. Memory gains a history of every change, dates for when a fact held, and typed links.
+- **Effort 3** adds ontologies: a checked file per domain that says what its things are and which rules hold, with
+  memories linked to those terms.
+- **Effort 2's first five steps (0 to 4) can run while Effort 1 finishes its watch.** They add a database beside the
+  files and change nothing that Effort 1's checks measure. The cutover (step 5) waits until Effort 1 has closed.
 
-## Effort 1: Every session and subagent gets the context it needs
+## Effort 1 as built
 
-### Today the wrong things load in the wrong places
+Effort 1 loads context without start hooks. Threads load through `CLAUDE.md` files and `@` imports. Subagents load
+through a brief that a skill writes. Lessons are found by search. The full design is the context-loading design
+(https://prez.prgn.ai/drafts/261128-context-loading-design).
 
-The context-loading design (https://prez.prgn.ai/drafts/261128-context-loading-design) measured what each kind of
-session loads today. Three gaps matter most:
+| What | How it reaches a session |
+|---|---|
+| Shared rules, personal layer | `CLAUDE.md` chain and imports |
+| The recall rule | Rules files; system prompt at launch |
+| Identity | One `@` import for every start |
+| "Who I am" | Output style; judging briefs |
+| Domain catalogs | Imported by the rules files |
+| A domain's key lessons | Generated file, imported per project |
+| A project's lessons | `@memory/MEMORY.md` import |
+| Rowan's index | Claude Code's memory, Rowan's homes |
+| Any lesson | `search_memory.py`, then open the file |
+| Subagent context | `brief-subagent` skill |
 
-- **Rowan's whole memory index loads in every project.** It arrives through about 5,961 links into Claude Code's own
-  memory feature, while the projects' own lessons stay nearly empty.
-- **Subagents and long-run workers get no domain knowledge.** Roles and domains exist only inside the long-run
-  harness, and there is no store of domain knowledge for anyone to draw on.
-- **Some sessions miss the shared rules.** The nightly dream wake loads no shared core, and a worktree can load it
-  twice or load my-lib's copy instead.
+Effort 1 also changed how memory files are written and ranked:
 
-### Effort 1 is built in eight steps, on today's files
+| What | Built |
+|---|---|
+| One writer | `ws` (`team-lib/executions/ws.py`) |
+| One set of checks | `memory_validate.py` |
+| Write guard | Checks every lesson write |
+| Write log | `runtime/state/memory-writes.jsonl` |
+| Writer gate | Nightly; no writer outside `ws` |
+| Read history | `runtime/state/memory-access.json` |
+| Frontmatter | One flat layout |
 
-The step-by-step build sheet is `my-lib/runtime/deliverables/261129-effort1-build-sheet.md`.
+- **`ws` is the workspace command:** the AI workspace's general command-line tool, whose subcommands name what they
+  act on. Today it runs in files mode with `ws memory add`, `update`, `append`, `supersede` and `body`, and
+  `ws validate`; the `memory_edit` library call combines several changes in one write. Each write takes a lock,
+  re-reads the file, validates, and replaces it in one step, keeping every byte it did not change. Twelve program
+  writers moved onto it, each with a test that a field it does not own survives.
+- **Read history left the files.** Lesson files no longer change when they are read. A nightly fold reads every
+  lesson read, edit and write from the session transcripts and updates one table, with the same two-strength rules
+  the old read hook used. Eval runs no longer count as reads.
+- **The frontmatter is flat.** Fields that sat only in a nested `metadata:` block moved to the top level; only `type`
+  stays nested, for Claude Code's own template. Lessons carry no `version:`.
+- **Agents may still edit lessons directly** with Edit and Write. The guard checks each such write and refuses only a
+  problem the write adds. Refusing direct edits waits for Effort 2's cutover.
 
-1. **Test the eight Claude Code behaviours the design relies on.** Four of them have been seen only as names inside
-   Claude Code's program and never run. Each test has a control that must fail. Each behaviour has a fallback in
-   case it does not work.
-2. **Build the assembler.** The assembler is one script that decides what each session or subagent loads. It
-   decides by level, by the project, by the job and by the subject. It writes a daily record of what it gave each
-   one, so the audit can check it. A subagent's memory comes in layers: a short pointer to what exists and how to
-   search it, the best-matching memories as one line each, and full files only when its task needs them.
-3. **Create the domain folders and the list of jobs.** A domain is a folder of context files about one subject, with
-   a generated index. The first ones are billing, third-party data and brand design in team-lib, Magic: The Gathering
-   in my-lib, Echo1 in ridecare-main, and mahjong in mahjong-card-db. The six jobs (plan, build, review, decide,
-   audit, generic) become the tags for memories. Subject files move out of `context/indexed/` into their folders,
-   and every reference to them is rewritten. A one-time pass then tags every existing memory with its job and
-   domains, checked on a random sample before it is applied, since only 33 of 1,323 carry tags today.
-4. **Teach the memory writers the new tags.** The debrief tags each new memory with its job and its domains. The
-   memory write hook refuses a new memory whose tags name no real job or folder.
-5. **Wire it in.** Session start and subagent start call the assembler. The long-run harness is wired in its own
-   rebuild, which waits for this work. Claude Code's
-   own memory feature is turned off in projects and workers, so Rowan's whole index stops loading there. The
-   current identity hook retires in the same step.
-6. **Extend the nightly audit.** It compares what actually loaded with the daily record. It flags untagged memories
-   and projects that have sessions but no lessons. Each check has a test case that must fail.
-7. **Re-run the measurements.** The eight situations the design measured are run again, plus a subagent given a job,
-   an expertise and a domain. Any situation that loads something the design does not say is a fault to fix.
-8. **Close out the project foundation.** The 11/27 build ledger left these calls for you, and step 8 rechecks each
-   one before asking:
-   - push or pull request for seven team repos whose adoption waits on a branch (aon-rfp-rag, buylist,
-     create-etsy-toolkit-product, hackyourwords, prgn-play, ping and words), plus bidscout, which sits 61 commits
-     behind its origin;
-   - whether to adopt the published template mirror, ai-workspace-reference;
-   - one unpushed one-mahjong commit;
-   - how plain `claude -p` children stop loading the "Who I am" section of the output style.
+Effort 1 hands Effort 2 six things it must keep working:
 
-### Effort 1 is done when the re-test matches the design
-
-- Every situation in step 7 loads what the design says, and the nightly audit confirms it each night.
-- Each foundation item in step 8 is decided or done. The foundation's two-week acceptance window, which began on
-  11/27, has closed with no open fault.
-- Nothing in Effort 1 needs a database. Memory stays in today's files.
+- **The search.** `search_memory.py` ranks lessons for a task and prints each one's path and full summary. The recall
+  rule runs it at the start of every task, and the brief skill and the recall eval call its `corpus()` and `rank()`
+  functions directly. Both the command line and those two functions are the fixed seam.
+- **`ws` and its checks.** Every program writes memory through `ws`, and `memory_validate.py` is the one set of
+  checks. Effort 2 puts the database behind the same operations.
+- **The read-history table and its fold.** `memory-access.json` holds each lesson's read count and strength, and
+  `iter_access_events()` in `memory_access.py` yields one record per lesson read or write.
+- **The lesson format.** One file per lesson, a `summary:` in the form "When you <situation>, <do this>, because
+  <reason>", an `aka:` list of everyday words, `functions:` and `domains:` tags, a `**Why:**` line, and
+  `promoted_to:` when the lesson became a tool's behaviour.
+- **Two ways to reach a lesson.** The `MEMORY.md` index loads at the start of Rowan's sessions and lists lessons
+  ranked by use and recency. Search finds any lesson on demand, cold ones included. Both stay as they are.
+- **The standing recall eval.** `recall_eval.py` measures whether agents search, find, open and apply the right
+  lesson. It is the yardstick for Effort 2's search.
 
 ## Effort 2: Memory moves into a database with search and history
 
-### Grep cannot find a memory by meaning or by date
+### What Effort 2 adds
 
-- **Search works only on shared words.** The memory audit counted 1,318 memories. Only 8% are visible in the index,
-  and 65% have never been opened. Grep finds a memory only when the question uses the memory's own words.
-- **Memories go unused when they are needed.** There are 35 recorded repeat misses where the memory existed, but no
-  search ran at the moment it was needed.
-- **Nothing records when a fact stopped being true.** A replaced lesson is marked "SUPERSEDED" in its summary text,
-  93 times so far. Nothing can answer "what did we believe in August".
-- **Hand-written files break.** The audit found 16 broken frontmatter blocks, 72 missing summaries and 89 files with
-  no creation date.
+Effort 2 makes each search find more, and gives memory a sense of time. It does not make an agent decide to search;
+the rules and skills own that.
 
-### Memory moves into Postgres, and git keeps a copy
+- **Search by meaning.** `search_memory.py` ranks by words, with `aka:` lists to widen them. A lesson phrased
+  differently from the task is missed, even when the search runs. Effort 2 adds search by meaning and along the links
+  between lessons.
+- **When a fact stopped being true.** Nothing answers "what did we believe in August", and a replaced lesson is
+  recorded three different ways today. Effort 2 adds a history of every change, one way to record a replacement, and
+  dates for when a structured fact held.
+- **Recent events as their own kind.** Short-term facts and residue are dated files that nothing treats differently
+  from lessons, and two skills and a script still write them outside `ws`. Effort 2 makes them a separate kind of record, written
+  only through `ws`, and records which lessons the dream wake drew from them.
+- **current-state from records.** Its Blockers, Decisions and Notes sections live only in the file today. Effort 2
+  gives them files of their own, written through `ws`, so the whole of current-state is generated.
+- **A template for every memory kind.** Lessons, recent-event day files and current-state sections each get a
+  template that fixes their fields, order and sections, and `ws` writes every file from it.
+- **A database record.** After the cutover, every write lands in Postgres first, inside a transaction, with the file
+  written right after. The database keeps the history; the files stay what every reader reads.
 
-- **Memory moves into Postgres 18 on this machine.** Postgres is a database built for many writers at once. It has
-  search by meaning (the pgvector extension) and dates built in.
-- **One command, `ws`, writes every memory.** It checks each write before saving it and stamps the date, so the
-  broken-file faults above cannot happen again.
-- **Every memory is still a file in git.** `ws` also writes each memory as a markdown file in today's folders, and
-  the nightly job commits them. Diffs, backups and a readable copy all stay.
-- **Ontologies, context files, lenses and identity stay files.** They are definitions you review in git. The
-  database only indexes them for search.
-- **Files mode stays a permanent choice.** Anyone can keep memory in files, with `ws` still the one command. Files
-  mode is the default for a new install.
+### The design in brief
 
-### Effort 2 is built in seven steps
+- **`ws` stays the one writer, in both modes.** Effort 2 adds commands for recent events and current-state, and a
+  database behind every operation.
+- **In database mode, Postgres 18 holds the record.** In files mode, the files hold it. Files mode stays a permanent
+  choice, and it is the default for a new install and for teammates.
+- **Every memory file follows a template for its kind.** A template fixes a kind's fields, their order, their
+  formats and its body sections. Step 1 writes the templates for the memory kinds and rewrites every lesson once to
+  match. From then on `ws` writes each lesson file from its fields in template order, in both modes. The database
+  stores the fields as columns and the body as text, so exporting a lesson gives back its file exactly, and a lost
+  field shows as a changed file.
+- **Every reader keeps reading the files, in both modes.** `ws` writes the file right after each database write, so
+  the files are always current. The index, current-state, the key-lesson files, the dream wake and agents read them as
+  today. Only what files cannot do comes from the database: search by meaning and links, history and dated facts.
+- **`search_memory.py` keeps its command line, its output and its one ranker.** Database search is built and judged
+  in shadow, beside the live file search, until the cutover. `ws mode postgres` then switches database writes and
+  database search on together, so search never reads a database that lags the files.
+- **Read history stays where Effort 1 put it.** `memory-access.json`, written by the nightly fold, remains the one
+  store of read counts in both modes; the database loads a copy for its queries.
 
-1. **Install Postgres and write the memory schema.** Install Postgres 18 and pgvector from the Arch packages. Write
-   the memory schema in LinkML: the kinds of memory, their fields, the links between them and their dates. LinkML
-   generates the database tables and the checks `ws` runs. Run those checks over every existing memory without
-   changing anything. The list of files that fail becomes the migration's to-do list.
-2. **Run the database beside the files.** Build the one-time import, the export back to files, a holding queue for
-   writes made while the database is down, nightly backups and a weekly restore test. The files stay the record.
-   This step passes when importing and then exporting reproduces the files exactly, and a restore from backup works.
-3. **Build search.** A `recall` command searches by words, by meaning and along the links between memories, then
-   merges the three rankings. The model that turns text into meaning vectors is picked from independent benchmarks
-   of models that run on this machine, then confirmed on our own misses. This step passes when `recall` finds more
-   of the 35 misses than grep does, with no more false alarms, and still answers the 15 questions of the August test.
-4. **Surface memories at the moment of a claim.** Each memory about a situation gets a `cue:` line. Before a reply
-   goes out, a check matches its claims against the cues and shows at most three memories. This step passes when
-   more of the 35 misses surface at their moment, with at most one false alarm per session on average.
-5. **Switch the record to the database.** `ws` becomes the only writer of memory, and the debrief writes through it.
-   A hook refuses direct edits to memory files. The index, current-state, the dream wake and the assembler read the
-   database. This step passes when their output on day one matches what the files produced the day before, and two
-   weeks then pass with no lost write.
-6. **Add history and the rest of what Graphiti does.** A history table keeps every change. Structured facts, such as
-   a contract's mileage rate, carry the dates they were true, and a new value closes the old one. A replaced lesson
-   points to the one that replaced it. One person's different names (David, David Roberts, DR) link to one record,
-   and the dream wake writes summaries of clusters of related memories. This step passes when "what did we believe
-   on a date" returns the right answer for a set of test facts, and a contradicting write closes the old version.
-7. **Write install guides for other people.** `ws setup` and guides for Windows, macOS and Linux, in both modes. This
-   step passes when a fresh Windows machine and a fresh Mac each install both modes and write a first memory, using
-   only the guides.
+### Memory tiers, and three questions about time
 
-### Every step can be undone with one command
+The memory architecture's tiers carry into the database unchanged.
 
-- **Until step 5, nothing depends on the database.** The files stay the record, and the database runs beside them.
-- **Switching back is one command.** `ws mode files` writes every memory out to files and points every reader back at
-  them. It is rehearsed on a copy before step 5. It is also the command anyone uses to choose files mode.
-- **Every step starts from a git tag and a database backup,** and the old file paths stay until step 5's two weeks
-  have passed.
-- **Teammates and the public repo see nothing until step 7.** The work happens on a team-lib branch and merges one
-  step at a time, with your "push". Files mode stays the default everywhere except this machine.
+| Tier | What it holds | Where it lives |
+|---|---|---|
+| T1, recent events | Day files, session log, dream journal | Database (record) |
+| T2, lasting lessons | Lesson files | Database (record) |
+| T3, situational knowledge | Skills, domain files, project lenses | Files in git |
+| T4, always-on rules | Rules files, identity | Files in git |
+
+- **T1 and T2 are different kinds of record.** A recent event is keyed by its date and its session, keeps today's
+  form (a block per session in the day's file, a line per session in the session log, an entry per wake in the dream
+  journal), and is only appended to or archived. A lesson is keyed by its file
+  name, refined in place, and ranked by use. When the dream wake turns recent events into a lesson, a
+  `consolidated_from` link on the lesson records which session blocks it came from.
+- **T1 is not searched in Effort 2.** Recent events are read by date at cold start and by the dream wake, as today.
+  Search covers lessons, the T2 tier.
+- **T3 and T4 stay files.** They are definitions reviewed in git, with their own writers. Nothing that writes memory
+  can write them, which is the architecture's rule that the tiers stay independent.
+- **"When" is three separate questions:**
+
+| Question | Answers it | Applies to |
+|---|---|---|
+| When did it happen? | Date and session keys | T1 |
+| How reachable is it now? | Two-strength score | T2 ranking |
+| Is it still true? | Valid time, history | Structured facts |
+
+- **The three stay apart.** Ranking never uses validity. Search never hides a lesson for being cold; only a lesson
+  marked replaced drops out of default results, as today.
+
+### What stays the same
+
+- **For agents:** the search command and its output, the recall rule, the brief skill, the `MEMORY.md` index at the
+  same paths in the same format, the `@memory/MEMORY.md` imports, `ws` and its operations, and opening a lesson with
+  the Read tool.
+- **For lessons:** file names stay the lesson's ID, so the rules and context files that cite a lesson by name and the
+  `[[links]]` in 858 lessons keep working. Every value survives the one-time rewrite to the lesson template; only
+  field order and quoting change.
+- **For readers:** every program that reads memory files keeps reading the files, in both modes.
+- **For teammates:** team repos such as ridecare-main keep project memory as files in git, which the database reads
+  one way. Team-lib and the public repo run files mode until step 7 ships the guides.
+- **For ranking:** the two-strength score, the importance floor, the Hot, Critical, New and Cold bands, the birth
+  grace and the pins keep their formulas and their inputs.
+
+### The memory files stay accurate
+
+The files are what every reader reads, so they must always match the record.
+
+- **`ws` writes the file from the record, every time.** A lesson file is rendered from its fields in template order
+  plus its body; a recent-event day file and a current-state section file are stored as their exact text. So the
+  export is the file.
+- **New data gets a place in the file.** Typed links, dated facts, the T1 session blocks and the current-state
+  sections each have a defined form in the files (see "File forms for the new data"). So `ws mode files` loses
+  nothing, and `ws mode postgres` can rebuild the database from the files.
+- **Before the cutover, direct edits stay allowed.** The guard checks agents' direct Edit and Write on lessons and
+  refuses only a problem the write adds. It never refuses a lesson for being out of template order; the nightly pass
+  puts it back in order.
+- **After the cutover, only `ws` writes memory files.** The guard switches from checking agents' direct Edit and Write
+  on lessons to refusing them, and adds recent events and current-state. Its message names the `ws` command to use.
+  Step 0 first probes that agents follow it, in auto mode and in the dream wake's mode.
+- **One reconcile function handles any record file that differs from its last export.** Its scope is the memory
+  record kinds only: lessons, recent-event day files, the session log, dream-journal entries and current-state
+  section files. Generated files (the index, the key-lesson files, current-state itself) are outside it. It loads
+  the difference as a proposed change and files a finding first, and only then restores the file from the record.
+  `ws` and the nightly check both call it, so a hand edit, a shell write or a `git revert` is captured before it is
+  repaired. In files mode, the same nightly pass puts a directly edited lesson back into template form through `ws`,
+  keeping every value.
+- **Writes held while the database is down carry the file's new hash,** so `ws` recognises them as its own when the
+  database returns.
+
+### Effort 2 is built in eight steps
+
+0. **Probe the platform and measure today's search.** Test every channel Effort 2 relies on, in auto mode, in the
+   dream wake's mode, at real sizes and from every kind of start. Run the recorded search replays and the recall eval
+   against today's `search_memory.py` so the new search has a measured number to beat.
+1. **Install Postgres, write the templates and rewrite the lessons.** Install Postgres 18 and pgvector from the Arch
+   packages, hold them back from routine upgrades, and run them as a service. Write the memory schema in LinkML, with
+   T1 and T2 as separate kinds, a template for each memory kind, and a file form for each new kind of data. Rewrite
+   every lesson once to its template, and give the 110 lessons that record a replacement in a nonstandard `status:`
+   the one encoding the database loads. This starts after the file-memory thread's repairs.
+2. **Finish `ws` in files mode.** Add commands for recent events and current-state. Move every writer of recent
+   events and current-state onto them, including the skills and scripts that still write short-term files directly.
+   The current-state renderer then only reads, and generates the whole file.
+3. **Run the database beside the files.** Import every memory and export it back; the files must come back byte for
+   byte. Start the history table, the read-history copy, the nightly backups and the weekly restore drill. Until the
+   cutover the files stay the record, and a nightly import brings the database up to date with them.
+4. **Build database search behind `search_memory.py`, in shadow.** First show that `corpus()` reading from Postgres
+   gives the identical word ranking. Then add search by meaning (embeddings from a local model, stored with pgvector)
+   and one step along each lesson's links, and merge the rankings. Live searches keep using the files; the database
+   search runs beside them on recorded queries and is judged there.
+5. **Switch the record to the database.** `ws mode postgres` makes Postgres the record: every write lands in the
+   database first, then in the file, and live search moves to the database in the same switch. The guard starts
+   refusing direct edits, the holding queue and the reconcile function start, and the lost-write check runs nightly.
+   A rehearsed `ws mode files` switches back. This step waits until Effort 1 has closed.
+6. **Add the rest of what Graphiti does.** Structured facts carry the dates they were true, and a new value closes
+   the old one. Replaced lessons link to what replaced them. One person or company with several names links to one
+   record. Sessions are recorded as the sources of what was learned in them. The dream wake summarises clusters of
+   related lessons. Central context gets a memory of its own changes, so an agent knows that a rule said one thing,
+   then changed on a given date, and why. The design for building memory from transcripts starts here.
+7. **Write install guides for other people.** `ws setup` and guides for Windows, macOS and Linux in both modes,
+   tested on a fresh Windows machine and a fresh Mac.
+
+### Each step's gate, and how it is undone
+
+Every gate includes a planted fault that the check must catch. A step is done only when its gate's output is saved
+beside the plan.
+
+| Step | Passes when | Planted fault it must catch | Undo |
+|---|---|---|---|
+| 0 | Every probe recorded | A probe against a broken setup | Nothing to undo |
+| 1 | Readers see no change | A swallowed field | Fixes are git commits |
+| 2 | current-state fully generated | A hand section dropped | Revert the step's commits |
+| 3 | Export equals files | One dropped column | Turn the database off |
+| 4 | Parity, then more found | A ranking change | Nothing live to undo |
+| 5 | Round trip loses nothing | A dropped link | `ws mode files` |
+| 6 | Date queries answer right | A contradicting write | Switch the features off |
+| 7 | Fresh installs work | A missing prerequisite | Not published |
 
 ### Effort 2 is done when two weeks pass with nothing lost
 
-- Step 5's two weeks pass with no lost write, every held write loaded, and the nightly export matching the database.
-- The weekly restore test passes every week, and steps 6 and 7 pass their tests.
+- Two weeks after the cutover pass with the lost-write check clean every night: every line in `ws`'s write log has
+  its history row, and every history row has its log line.
+- Every held write has loaded, and the reconcile function has nothing left to repair.
+- The weekly restore drill passes every week.
+- Search finds at least every lesson today's search finds, and more of the searched-but-missed cases, at a speed
+  agents can afford at every task.
+- Steps 6 and 7 pass their gates.
+
+### How Effort 2 is run
+
+These practices come from what went wrong in Effort 1, where most rework traced to six causes.
+
+- **Probe in the conditions of use.** Effort 1's probes showed that hooks fire, but not that they deliver at real
+  size or in auto mode; both limits surfaced in live use and retired the hook design. Step 0 probes in auto mode, in
+  the dream wake's mode, at real sizes, from every kind of start, and again after each Claude Code upgrade.
+- **Measure the outcome before freezing the design.** Effort 1 measured recall only after building. Step 0 measures
+  today's search first, and step 4 is judged on that number.
+- **Treat the reader and writer inventory as a gate.** Effort 1's plan named four memory readers; there were 56
+  readers and writers. Steps 3 and 5 regenerate the inventory by search and check every entry by running it, beside
+  the nightly writer gate.
+- **Give every check a planted fault, and freeze what it depends on.** Three Effort 1 bugs passed their self-checks
+  and failed in live use. Each gate here must catch a planted fault. A gate that compares generated files holds the
+  clock, the read-history table and the working folder fixed, because the index and current-state depend on all
+  three.
+- **Fit on one set, judge on another.** Any weight fitted from recorded queries is fitted on one half and judged on
+  the other half plus live recall-eval runs.
+- **Check the design against standing principles before each step:** no arbitrary caps, no manual policing, no
+  settings workarounds for design gaps, a static `CLAUDE.md` chain, no start hooks for context, one implementation per
+  capability, today's behaviour unchanged for anyone who does not opt in, and no command handed to Jaime to type.
+- **New scope gets a planning pass first.** Scope added mid-build reopened finished work in Effort 1. Anything new
+  goes through a short planning pass before it joins a step.
+- **Keep sources and evidence in git.** Each eval run writes to its own folder, and the noise between repeated runs (up to 9 of 48) is stated beside every comparison.
+
+### What Effort 2 leaves out
+
+Effort 2 holds only what the database memory system needs in order to work (Jaime, 12/01). A defect in today's
+file-based memory goes to the file-memory thread (session 261128-ontology-tools-assessment-7) and is fixed there,
+even when Effort 2 finds it. Effort 2's steps then start from the repaired files.
+
+| Left out | Where it goes |
+|---|---|
+| Fixes to today's file-based memory | File-memory thread |
+| Memory built from transcripts | Backlog, first after Effort 2 |
+| Searching recent events (T1) | Later, if needed |
+| Team-repo memory in the database | Stays files |
+| Templates for non-memory files | Own workstream |
+| Echo1 | Out of scope |
 
 ## Effort 3: The workspace gains ontologies
 
@@ -166,12 +323,12 @@ The step-by-step build sheet is `my-lib/runtime/deliverables/261129-effort1-buil
   a charge or a claim is, which values are allowed, which rules hold, and which contract clause says so.
 - **Each ontology is written in LinkML.** It is one YAML file of classes, fields, allowed values and rules. From it,
   LinkML generates the checks, the documentation, and the formal OWL and SHACL files that the checking tools test.
-- **Sedgwick County's 2026 contract terms passed every check as LinkML data,** with each charge quoting its clause. A test file with an invented charge kind and an 837P billed
-  per vehicle trip was refused, with both errors named.
+- **Sedgwick County's 2026 contract terms passed every check as LinkML data,** with each charge quoting its clause. A
+  test file with an invented charge kind and an 837P billed per vehicle trip was refused, with both errors named.
 - **LinkML is the only option that met every need at once.** It is plain text in git, and it holds meanings and
   rules as well as types. It still produces the formal checks, so nobody writes OWL by hand.
 - **Each ontology covers one decision domain,** such as billing, scheduling or card valuation. It lives in that
-  domain's folder from Effort 1.
+  domain's folder.
 
 ### Effort 3 is built in five steps
 
@@ -205,15 +362,30 @@ The step-by-step build sheet is `my-lib/runtime/deliverables/261129-effort1-buil
 | Decision | Ruling |
 |---|---|
 | Build order | Three efforts, in order (11/29) |
-| Record | Memory in Postgres, definitions in git |
+| Record | Memory in Postgres, definitions in git (11/29) |
 | Memory mode | Files or database, permanent choice |
+| `ws` | The workspace command; one writer (12/01) |
+| Files-mode search | `search_memory.py`, permanent (12/01) |
+| Search interface | Command line and `corpus()`, `rank()` |
+| Memory files | Kept; every reader reads them |
+| Templates | Every file kind has one (12/01) |
+| Two surfaces | Start index and search, unchanged (12/01) |
+| Direct lesson edits | Checked until cutover, then refused (12/01) |
+| Lesson versions | None (12/01) |
+| Read history | `memory-access.json`, both modes |
+| Database search | Shadow until cutover, then live |
+| Context loading | No start hooks; briefs and imports (12/01) |
+| Cues | Frontmatter feeding search, never hooks (12/01) |
 | This machine | Native Postgres 18.6, pgvector 0.8.7 |
 | Template Postgres | Docker, native optional |
 | Schema language | LinkML, from Effort 2 (11/29) |
 | Team scope | Ontologies and central context |
 | Embedding model | Best by research, confirmed locally |
 | Term review | Jaime reviews every term |
-| Graphiti | Capabilities rebuilt in Postgres |
+| Graphiti | Capabilities rebuilt in Postgres (11/28) |
+| Transcript capture | After Effort 2, first in line (12/01) |
+| Memories in the database | All memory kinds, session log and journal included (12/01) |
+| Central context over time | Read-only history in the database, step 6 (12/01) |
 | Rollback | One command, rehearsed |
 | Team-lib, public repo | Files mode by default |
 | Echo1 | Out of scope |
@@ -221,452 +393,568 @@ The step-by-step build sheet is `my-lib/runtime/deliverables/261129-effort1-buil
 
 ## Risks to watch
 
-- **Effort 1: a session or subagent gets the wrong slice.** The daily record of what loaded, the nightly audit and the
-  step 7 re-test catch it. Each Claude Code behaviour that fails its test has a fallback.
-- **Effort 2: the database fails.** Postgres starts at boot, writes wait in the holding queue, readers fall back to
-  the files, and the nightly backup and weekly restore test protect the data.
-- **Effort 2: writes go around `ws`.** The hook refuses the edits it can see, and the nightly export check catches
-  the rest.
-- **Effort 2: a schema change breaks the data.** You read every change, and it is rehearsed on a restored copy first.
-- **Effort 2: breaking what already works.** Ranking, the dream cycle and current-state have months of tuning
-  behind them. Step 5 passes only if their output from the database matches their output from the files.
+- **A write made outside `ws` is lost.** The guard refuses the direct writes it can see after the cutover, the
+  reconcile function captures any other change as a proposal before restoring the file, and the nightly lost-write
+  check matches the write log against the history.
+- **current-state loses its hand-written sections.** Step 2 gives them files of their own, and its gate plants a
+  dropped section.
+- **Search gets better on paper and slower in use.** Search runs at every task and takes under a second today. Loading
+  an embedding model in every new process can take seconds. Step 0 measures it, and step 4 fails a search that
+  misses the speed limit.
+- **Search changes are hard to measure.** Repeated runs of an unchanged recall eval move by up to 9 of 48. Step 4 is
+  judged on deterministic replays of recorded queries first, and on the eval only with four or more runs.
+- **A system upgrade stops the database.** Arch moves Postgres to a new major version in a routine update, and the
+  old data folder will not start under it. Step 1 holds the packages back, and a rehearsed runbook does each major
+  upgrade on purpose.
+- **The database fails.** Postgres starts at boot, writes wait in the holding queue, readers use the files, and the
+  nightly backup and weekly restore drill protect the data.
+- **A schema change breaks the data.** You read every change, and it is rehearsed on a restored copy first.
+- **Breaking what already works.** Ranking, the dream cycle, current-state and the recall eval keep their code and
+  read the same files in both modes.
 - **Effort 3: building more ontology than we use.** Ontologies stay narrow, terms come only from real work, and you
   accept every one.
 
-## Reference, Effort 1: context loading
+## Reference, Effort 1: context loading and memory writes
 
-"Step 2.3" below means Effort 2, step 3. Effort 1's full design is its own document,
-the context-loading design (https://prez.prgn.ai/drafts/261128-context-loading-design, source
-`my-lib/runtime/deliverables/261128-context-loading-design.md`).
-
-- **The design's build order** is the eight steps above, with step 8 added for the foundation close-out. The
-  measured facts behind it are in `my-lib/runtime/.tmp/261128-context-design/FACTS.md`.
-- **Already checked on 2026-11-28** (Claude Code 2.1.332): Agent-tool subagents see MCP tools, and the SubagentStart
-  hook's `additionalContext` reaches the subagent. Step 1 still runs every probe, because a check of one setup
-  does not prove the others.
-- **Effort 2 changes one thing here.** At step 2.5 the assembler moves from reading files to reading the database,
-  with the export files as its fallback. The slice rules stay the same.
+- **Design and build records.** The design page is https://prez.prgn.ai/drafts/261128-context-loading-design. The
+  decision record is `my-lib/runtime/deliverables/261201-hookless-loading-decisions.md`, and the build plan with its
+  open workstreams is `my-lib/runtime/deliverables/261201-hookless-build-plan.md`. The memory changes are described in
+  `my-lib/runtime/.tmp/261201-phase2/261201-for-effort2-what-changed.md`.
+- **What closes Effort 1:** seven consecutive clean nightly audits, the hookless build plan's "Done when" (every start
+  loads what it needs once, the standing recall eval meets its targets, the nightly audit runs clean), and the design
+  page describing the system as built.
+- **What Effort 1 retired:** the context assembler's hook modes (`assemble_context.py` is now shared helpers), the
+  start hooks that loaded context, the level resolver, the lens injector and its lenses (moved into skills, domain
+  files and rules), job inference, and the read hook (now a stub until older sessions end).
+- **The retrospective** behind "How Effort 2 is run" is `my-lib/runtime/.tmp/261201-effort2-plan/effort1-retro.md`.
 
 ## Reference, Effort 2: memory in Postgres
 
 ### This is the substrate step the memory roadmap planned
 
-The memory system has a roadmap, `backlog/260712-memory-system-framework.md`, which splits the system into three
-layers. Two of them are built; this plan delivers the third.
+The memory roadmap, `my-lib/backlog/260712-memory-system-framework.md`, splits the memory system into three layers.
 
 - **Policy** (what stays warm and what fades) is built: the two-strength score, spaced reinforcement, the importance
-  floor and the bounded index.
-- **Scheduler** (the nightly sleep) is built: the dream cycle at 3:47 AM, the deterministic linters, consolidation
-  of short-term residue, meditation and the dream journal.
-- **Substrate** (where facts live and how they are queried) is still markdown and grep. The roadmap planned Graphiti
-  here (items G-1 to G-6) for semantic search, temporal validity, typed relations and shared multi-agent access.
-  This plan delivers the same capabilities on Postgres.
+  floor and the bounded index, computed from the read-history table.
+- **Scheduler** (the nightly sleep) is built: the dream cycle, the deterministic linters, consolidation of
+  short-term residue, meditation, the dream journal, lesson promotion and the findings wakes.
+- **Substrate** (where facts live and how they are queried) is still markdown files, written by `ws` and ranked by
+  `search_memory.py`. This plan delivers the substrate on Postgres.
 
-The roadmap also recorded a correction this plan keeps. Temporal validity (a fact stopped being true) and decay (a
-fact is still true but hard to reach) are different axes. The database adds validity; the two-strength decay policy
-stays, running on the database instead of on frontmatter.
-
-The project work of 11/26 to 11/28 belongs to the same system. The foundation build gave 22 projects their own
-memory folders and lessons, and the context-loading design gave each instantiation a slice of memory by level,
-function and domain. Both extended the memory system into project work that it had been missing. This plan gives
-that extension its substrate and adds each project's ontology beside its memory.
-
-### Everything the memory system does today carries over
-
-| Capability | Today | In the knowledge layer |
-|---|---|---|
-| Tiers T0 to T4 | Files and lenses | T1, T2 in Postgres; T3, T4 files |
-| Short-term facts, residue | Dated files | Records with a 7-day window |
-| Two-strength ranking | Frontmatter fields | Events table, same formula |
-| Importance floor | Frontmatter | Column |
-| Hot index, archive | Generated MEMORY.md | Generated from the database |
-| Read reinforcement | Read hook | Same hook, appends an event |
-| Workstream lifecycle | T2 fields, current-state | Columns; same render |
-| Dream linters | memory_self_check | Constraints plus export check |
-| Consolidation, meditation | Dream wake | Same, reading the database |
-| Lenses (T3) | Hook-matched files | Unchanged |
-| People layer | Person memories | Person records, linked |
-| Project memory | Project folders | Project scope, exported there |
-| Level slicing | Planned assembler | Assembler reads the database |
-| Promotion paths | By approval | Same, recorded as links |
-| Dream journal, meditations | Files | Unchanged files |
-| Transcripts, cold archive | Extracted files | Sources records point to |
-| `[[links]]` between memories | Untyped, repaired nightly | Typed edges |
-| Near-duplicate detection | Slug overlap | Plus embedding similarity |
-| New band, pin, spacing | Rerank rules | Same rules |
-| Reinforcement on edit and write | Hook on Read, Edit, Write | Same hook, event log |
-| `functions:`, `domains:` tags | Write-hook check | Columns, checked by `ws` |
-| 93 "SUPERSEDED" markers | Summary text | `supersedes` edges |
-| Live-session skip in the dream | File times | Last write in the database |
-| Install and verify scripts | team-lib executions | Extended for Postgres |
-
-Lenses, identity and the always-on rules (T3 and T4) stay as files: they are definitions, loaded by trigger or
-always. Memory (T1 and T2) moves to Postgres, so three behaviours change. Reads append to an events table instead of
-rewriting each file's frontmatter. Writes go through `ws`. The memory files become a generated export, current
-within moments of each write and committed nightly.
-
-### The roadmap's open items map onto the steps
+The roadmap's correction stands: temporal validity (a fact stopped being true) and decay (a fact is true but hard to
+reach) are different axes. The read-history table is the decay axis; the database adds validity beside it.
 
 | Roadmap item | What it asked for | Step |
 |---|---|---|
-| G-1 | A substrate that beats grep | 2.2, 2.3 |
-| G-2 | Writes into the new substrate | 2.5 |
-| G-3 | Policy ported onto it | 2.5 |
-| G-4 | Query tool during sessions | 2.3 |
-| G-5 | Shared memory across agents | 2.5 |
-| G-6 | Database-backed consolidation | 2.6 |
-| P-2 | Tune the policy constants | After 2.5 |
-| Discovery vs orientation | Separate recall from the index | 2.3 |
-| In-the-moment capture | Capture rules as they occur | 3.4 |
-| Recall in the moment | Cue triggers at the claim | 2.4 |
-| Entity resolution (from 260403) | One entity, many names | 2.6 |
-| Transcript ingestion (G-2) | Memory built from transcripts | Later |
+| G-1 | A substrate that beats grep | 3, 4 |
+| G-2 | Writes into the new substrate | 3, 5 |
+| G-3 | Policy ported onto it | Kept on the access table |
+| G-4 | Query tool during sessions | 4 |
+| G-5 | Shared memory across agents | 5 |
+| G-6 | Database-backed consolidation | 6 |
+| P-2 | Tune the policy constants | After 5 |
+| Discovery vs orientation | Two surfaces, separate rules | Kept |
+| Entity resolution | One entity, many names | 6 |
+| Transcript ingestion | Memory built from transcripts | Backlog |
 
-Two measurements from that work set the bar for step 2.3:
+### Everything the memory system does today carries over
 
-- **The August recall baseline** answered 15 blind questions phrased in Jaime's words: 14 on a natural pass, 15
-  on an exhaustive one. Body grep found all 15, and the auto-loaded index helped on one. Search must match that
-  and cost less.
-- **The 35 recorded repeat misses** are the harder test, because in each one no memory search
-  ran at the moment the memory was needed.
+Readers keep reading files in both modes.
 
-### Postgres carries every capability in one place
-
-#### The data model
-
-- **Records:** one table per kind of thing (memory, term, rule, source), each with `scope`, `status`, provenance and
-  full text. Memory rows are keyed by scope and record ID. Definition rows are keyed by repository and path, and load
-  from each repository's main checkout.
-- **Relations:** one typed edges table (`about`, `evidenced_by`, `becomes`, `supersedes`, `is_a`, `instance_of`,
-  `same_as`), queried with recursive SQL. Apache AGE can add a graph query language later if plain SQL proves clumsy.
-- **Valid time:** structured facts (terms, values, rules, such as a contract's mileage rate) carry when they were
-  true. PG18 enforces that two versions of one fact never overlap (`WITHOUT OVERLAPS`, with the `btree_gist`
-  extension). A fact is identified by its subject and predicate. Where the start date is unknown it stays empty, and
-  no date is invented for existing memories.
-- **Recorded time:** a trigger copies every changed memory row into a history table, so "what did we believe in
-  August" is a query. The nightly export commits add a daily copy of that history to git.
-- **Prose memories** version through `supersedes` links, the way lessons are replaced today.
-- **Access state:** the read hook appends to a local event file under `~/.local/state/` in a few milliseconds and
-  never waits on the database. A background loader moves the events into an events table, and the two-strength score
-  is computed there. The nightly export writes each memory's policy fields, so the export alone can still rank.
-- **Search:** a full-text column and embedding columns on every record. Long files are split into chunks before
-  embedding, and each embedding records its model and version, so a model change triggers a re-embed of only what
-  it covers.
-
-#### Graphiti's capabilities, rebuilt in Postgres
-
-| Graphiti does | We build | Step |
+| Capability | Today | In database mode |
 |---|---|---|
-| Bi-temporal edges | Valid time plus history table | 2.6 |
-| Invalidate on contradiction | Close the old version on write | 2.6 |
-| Entity resolution | `same_as` edges, synonyms | 2.6 |
-| Hybrid search | Full text, vectors, edges, fused | 2.3 |
-| Community summaries | Dream-wake cluster records | 2.6 |
-| Episodes | Sessions as sources | 2.6 |
-| MCP server | `ws` as an MCP tool | 2.3 |
-| LLM extraction from chat | Later, as proposals | Later |
+| Lesson search | `search_memory.py` over files | Same ranker; Postgres rows after cutover |
+| Subagent briefs | `build_subagent_brief.py` | Same; via `corpus()`, `rank()` |
+| Recall eval | Calls `corpus()`, `rank()` | Same |
+| Recall rule | Rules files, launch prompt | Same |
+| Domain key lessons | Generated from files | Same |
+| Project lesson index | `@memory/MEMORY.md` | Same |
+| Rowan's index | `MEMORY.md` via the alias | Same |
+| current-state | Rendered plus hand-written | Rendered, read-only, from sections |
+| Writes | `ws`, files mode | `ws`, database then file |
+| Checks | `memory_validate.py` | Same; field rules from the schema |
+| Write guard | Checks direct lesson edits | Refuses direct memory writes |
+| Write log | `memory-writes.jsonl` | Same, matched to history nightly |
+| Writer gate | Nightly, no writer outside `ws` | Same |
+| Read history | Access table, nightly fold | Same; database holds a copy |
+| Two-strength ranking | From the access table | Same |
+| Bands, pins, birth grace | Rerank rules | Same |
+| Workstream lifecycle | Fields, sweep through `ws` | Same |
+| Short-term facts, residue | Dated files, two direct writers | T1 records through `ws` |
+| Session log | File, debrief appends | T1 record through `ws` |
+| Dream journal | Files | T1 records through `ws` |
+| Central context | Files in git, git history | Same, plus its history in the database |
+| Dream linters | `memory_self_check.py` | Same, plus reconcile on record files |
+| Nightly audit | File and git checks | Same, plus database checks |
+| `[[links]]` | Untyped, in the body | Same; also typed links |
+| Replaced lessons | Three encodings | One encoding, two link types |
+| Project memory | Project folders | Project scope, same folders |
+| Team-repo memory | Files in git | Files; read from disk |
 
-- **Contradiction.** When `ws` writes a structured fact whose subject and predicate match a current fact with a
-  different value, it closes the old version's valid time and links the two. For prose lessons, the dream wake looks
-  for conflicting pairs and proposes a `supersedes` link for Jaime.
-- **Entity resolution.** A term lists its synonyms ("David", "David Roberts", "DR"). The dream wake proposes `same_as`
-  links where embeddings and names nearly match, and Jaime accepts them.
-- **Hybrid search.** One query ranks by full text and by vectors, expands one hop along typed edges, and fuses the
-  rankings by reciprocal rank (each result scores by its position in each list).
+### What `search_memory.py` does, and how database mode keeps it
 
-#### Semantic search is built and tuned on our own misses
+`search_memory.py` is the one memory search. Every capability below carries into database mode.
 
-A local embedding model keeps memory text on the machine, since memory holds client details. Step 2.3 picks it from
-the research first: the best-ranked retrieval models on public benchmarks (such as the MTEB retrieval leaderboard)
-that run on this machine's CPU, with independent results preferred over vendor claims. Our own replay set then
-confirms the choice on our data.
-The fusion weights between keyword and semantic ranking come from the same test. Without a model, search falls back
-to full text alone.
+- **Input:** free text, plus optional `--function`, `--domain`, `--memory-dir` and `--top`. `--memory-dir` adds a
+  project's lessons to Rowan's and never replaces them.
+- **Words:** common words and task boilerplate are dropped, and each word is reduced to a simple stem.
+- **Weight by rarity:** each word is weighted by how rare it is across memory, so a named tool or site outweighs a
+  common word. A stem found in more than a quarter of memories is too common to rank on.
+- **Weight by field:** a hit in the file name, summary or `aka:` list counts 3, in tags 2, and in the body 1, with the
+  body capped so a long file does not win by length. Each field's weight is also scaled by how rare the word is in
+  that field.
+- **Coverage:** matching several distinct task words in the name or summary adds a bonus.
+- **Length:** a long summary is scaled down slightly, so length alone does not match many words.
+- **Job and domain:** they lift a score by 8% and 12%; they never outrank the task words.
+- **Project name:** the current project's folder name is weighted no higher than the weakest other query word, and
+  the output says so.
+- **Replaced lessons** are left out.
+- **Output:** each result's file path and full summary. The list keeps every result scoring at least 40% of the best,
+  between 5 and 25 lines; `--top N` prints a fixed number, and briefs use 15. The "if no result fits, search again
+  with the system's own name" line is always printed.
+- **Ties** break by the ranking score, then by name, so the same inputs give the same order.
+- **Rules freshness:** in a team repo, it prints a one-line notice when the repo's copy of the shared rules is behind.
+- **Self-check:** `--self-check` covers ranking, the project-name damping, `--memory-dir` adding, and the freshness
+  notice, each with a negative control.
 
-#### One schema generates the rest
+In database mode, the command line, the flags, the output and the Python ranker stay identical. Behind them:
 
-The LinkML meta-schema generates the Postgres tables, the JSON Schema the write command validates, the per-kind
-documentation, and the OWL and SHACL for the ontology checks. Each project ontology is its own LinkML schema,
-importing the universal ones. A schema change is a numbered SQL migration. A schema-diff tool (such as `pg-schema-diff`) compares
-the Postgres schemas LinkML generates before and after the change and drafts it, since LinkML itself generates tables,
-not migrations. Jaime reads it, and it is rehearsed on a copy restored from the last dump before `ws migrate` applies
-it. Step 2.2 probes the diff tool.
+1. **One switch, in `corpus()`.** After the cutover, `corpus()` returns the same row dictionaries from Postgres that it
+   builds from files today, including each lesson's read-history values; it reads each file's time with `stat()`, as
+   today. `rank()` stays the one ranker for both modes. Before the cutover, the database path runs only in shadow
+   replays. Briefs, the recall eval and the replay tool call the same two functions, so they change
+   mode with it. The database adds no full-text column, because Postgres stems words differently.
+2. **Folders outside the record are read from disk.** Rows load only from main checkouts. Every `--memory-dir`
+   folder, a worktree's own memory and a team repo's memory are read from disk at query time, as today.
+3. **Word parity first.** Step 4's first gate replays the recorded agent queries (274) and the recall-eval queries
+   (57) in both modes and requires identical rankings. The replay holds the clock, the read-history table, the
+   working folder and the memory folders fixed. A planted change to one field weight must break the match.
+4. **Meaning.** Each lesson's summary, `aka:` list and body are embedded by a local model; long bodies are split into
+   pieces first. A query is embedded the same way, and the nearest lessons are ranked.
+5. **Links.** The best results pull in the lessons they link to, one step out, at a lower rank.
+6. **Merging.** The three rankings merge by reciprocal rank: each lesson scores by its position in each list. The
+   merge weights and the score cut are fitted on half of the recorded queries, by the same replay method that set
+   today's 40% cut, and judged on the other half plus live recall-eval runs.
+7. **The result paths are the memory files,** so agents open lessons exactly as today, and the fold records the read.
+8. **Without the model or the database,** search falls back to the word ranking, then to the files-mode code, and says
+   which it used.
+9. **An MCP wrapper** offers the same search to sessions that prefer a tool. It is built and gated in step 4: a query
+   through the wrapper returns the same list as the command.
 
-#### One write command; nothing writes records around it
+Step 4 passes when, on the held-out half and four runs of the recall eval, the merged search finds every lesson
+today's search finds, finds more of the searched-but-missed cases, and stays within the speed limit set in step 0.
+Today's search takes about 0.8 seconds in a fresh process.
 
-`ws` is the write command and MCP tool: `ws memory add`, `ws memory update`, `ws term propose`, `ws term accept`,
-`ws relate`. Each write validates against the schema and scans for secrets and health data. It stamps the creation
-time itself, which closes today's fault class: broken YAML, missing summaries and missing creation dates.
+### File forms for the new data
 
-- **Field updates, not whole records.** `ws memory update` sets only the named fields, as a column update, so two
-  writers changing different fields of one record (the debrief's helpers do this today) never undo each other.
-- **The export follows each write.** After the row commits, `ws` refreshes that record's export file. Before it
-  overwrites a file, it compares the file's hash with the hash of its own last export; if they differ, someone edited
-  the file by hand, so `ws` keeps the file and raises a finding instead of overwriting it. The export also skips a
-  file that already holds a newer version of the row, so two refreshes can never land out of order.
-- **If the database is down,** `ws` appends the write to a local spool and writes the export file at the same time, so
-  the fallback readers and the debrief's own checks see the lesson at once.
-- **Writes stay in order.** While the spool holds anything, new writes join it instead of going to the database. One
-  drainer loads it, in order, under a lock, when the database is back. Session start warns while anything waits.
-- **Record files only.** The redirect hook refuses Write and Edit calls on memory record files (`<type>_*.md` and
-  `short-term/`) with a message to use `ws`. It exempts everything else in the folder: `dream-journal/`,
-  `session-log.md`, `MEMORY*.md`, `current-state*.md` and backup files. The probe on 2026-11-28 showed memory writes
-  pass through the Write tool, so the hook sees them.
-- **Writes the hook cannot see** (a script through Bash, a hand edit) are caught by the hash check above and by the
-  nightly export check, which covers record files only and offers to load each edit it finds.
-- **Team repositories keep files as memory's record.** In a team repo such as ridecare-main, `ws memory add` writes
-  the file, the definitions loader reads it into the database, and the redirect hook exempts that folder.
-- **One function validates everywhere:** `ws validate` is called by `ws`, by the definitions loader and by the nightly
-  check, so the checks cannot drift apart.
+Every new kind of data has a place in the files, so a database built from the files equals the one that wrote them.
+Readers ignore keys they do not know.
 
-### Data lives in Postgres; definitions live in git
+| Data | Where in the files |
+|---|---|
+| Typed links | `links:` list in a lesson's frontmatter |
+| Replaced lesson | `status: superseded`, `superseded_by:` |
+| Became a tool's behaviour | `promoted_to:` (a path) |
+| Retired target | `retired_target:` (a name) |
+| Dated facts | `facts:` list in a lesson's frontmatter |
+| Recent events | Day files, one block per session |
+| current-state sections | `memory/state/<section>.md` |
 
-#### Memory is written to Postgres and exported to git
+- **Typed links** are entries of the form `{type, target}`, where the type is one of `about`, `same_as`,
+  `consolidated_from` and, in Effort 3, `evidenced_by`. Today's `[[links]]` stay in the body and load as untyped links.
+- **Replacements** use one encoding, and `status` alone decides whether a lesson is searched. `superseded_by:` names
+  the lesson that replaced it. `promoted_to:` keeps its current meaning: the existing path whose behaviour the lesson
+  became, whatever its status (`lesson_promotion.py` checks that the path exists). A target that is only a name, often
+  a retired rule or lens, goes in `retired_target:`. Step 1 rewrites the 91 lessons with
+  `status: superseded_by_<target>` (61 different values) and the 18 with `status: superseded-promoted`, checked on
+  five random cases per batch, and changes the dream skill's nightly promotion line, which still writes
+  `superseded-promoted`, in both copies. The one lesson with `status: superseded_in_part` stays active, with
+  `superseded_by:` naming the lesson that replaced part of it. Step 6 loads `superseded_by:` as `supersedes` links and
+  `promoted_to:` as `becomes` links.
+- **Dated facts** are entries of the form `{subject, predicate, value, valid_from, valid_to, source}`, kept on the
+  lesson or reference that states them. `ws fact set` checks every memory file for a current version of the same
+  subject and predicate, closes it and adds the new one, in both modes. The nightly linter reports any overlap that
+  reaches disk another way, so a files-mode memory always loads into the database.
+- **The session log** (`session-log.md`, with `session-log-archive.md`) and **the dream journal**
+  (`dream-journal/YYMMDD-<slug>.md`, archived to `dream-journal/_archive/`) keep today's form and are stored as their
+  exact text, like the day files. The session log's lines and the journal's entries are rows derived from them.
+- **Recent events** keep today's form: `short-term/YYMMDD-facts.md` and `YYMMDD-residue.md`, archived to
+  `short-term/_archive/`. The day file itself is the record, stored as its exact text with its header; the session
+  blocks under `## HH:MM — <session>` headings are rows derived from it. 21 of 347 day files do not follow the block
+  form, and they are stored whole like the rest. `ws short-term add` creates the day file from its template when it
+  is missing.
+- **current-state sections** (Blockers, Recent Decisions, Notes) each get a file, changed only by `ws state`
+  operations that add or drop one entry at a time (see "`ws` in database mode"). The renderer only reads: it builds
+  `current-state.md` from the section files and the workstream fields.
 
-- **The export layout is today's.** Core lessons export to `agents/rowan-anicca/memory/`, and a project's lessons to
-  that project's `memory/` folder, as markdown with typed frontmatter. `MEMORY.md` and current-state are generated
-  from the database.
-- **The debrief and the nightly job commit the export,** so git keeps diffs, review, history and a portable copy, as
-  it does today. Personal repositories push as usual; nothing goes to a team repository this way.
-- **The export is never read back in,** except through the nightly check's offer to load a hand edit.
-- **Branches never carry memory.** A pre-merge check refuses a merge that changes a personal project's `memory/`
-  folder, so merging an old branch cannot write stale files over the export. From step 2.2, the debrief's
-  `project_memory.sh` resolves the main checkout (the parent of `git rev-parse --git-common-dir`) instead of the
-  worktree, so in either memory mode a lesson debriefed in a worktree lands where the project index is read.
+### The data model
 
-#### Definitions stay files and load one way
+- **Records:** one table per kind: lessons (T2), recent-event files (T1: day files, the session log and dream-journal
+  entries) with their blocks, lines and entries derived,
+  current-state sections and dated facts, each with scope, status and provenance. A lesson row holds its fields as
+  columns and its body as text, keyed by scope and file name. A day file or section file row holds the file's exact
+  text, keyed by scope and file name; block rows are keyed by date, kind and session.
+- **Columns from frontmatter.** Every field in the census gets a column: `summary`, `aka`, `functions`, `domains`,
+  `type`, `status`, `superseded_by`, `promoted_to`, `importance`, `pin`, `created`, `last_updated`, `last_touched`, the
+  workstream fields (`resolves_when`, `resume_via`, `close_signal`, `dormant_since`) and the current-state fields
+  (`cs_section`, `cs_headline`), plus `retired_target`, `links` and `facts`. Rare fields go into one extra-fields
+  column, rendered after the known fields in name order. Step 1's template review decides the leftovers from older
+  formats (`version` on 371 lessons, `description` on 100, `status_source` on 408). `originSessionId` (on 334
+  lessons) is kept, since it links a lesson to the session that wrote it.
+- **The lesson template.** A lesson file is its frontmatter fields in the template's fixed order, one quoting style,
+  `type` as the only field under `metadata:` (for Claude Code's own memory format), then the body. A date-only
+  value stays date-only, and a date with a time is rendered in a form the ranking's date reader accepts
+  (`2026-09-15T10:35:00Z`). The six YAML comments in
+  lessons today, all about `close_signal`, move into a named body section. `ws` renders every lesson this way, so the
+  file and the row cannot disagree, and the step 3 byte check fails if any field is dropped.
+- **Body sections are checked only on new writes.** 818 lessons have no `**Why:**` line today. The template names the
+  body's sections, and `ws` refuses only a write that removes or breaks one; existing lessons are not failed for a
+  section they never had.
+- **Links:** one table of typed links, loaded from `links:`, from `superseded_by:` and `promoted_to:`, and from the
+  body's `[[links]]`, queried with recursive SQL.
+- **Dated facts:** one table with a date-range column. Postgres 18 refuses two versions of one fact whose ranges
+  overlap (`WITHOUT OVERLAPS`, with the `btree_gist` extension). An unknown start is stored as an open lower bound
+  with a `start_known` flag set false; step 0 probes that this form behaves as intended, against the alternative of a
+  unique constraint that skips unknown ranges. No date is invented for an existing memory.
+- **History:** a trigger copies every changed row into a history table, from step 3 on. "What did this lesson say on a
+  date" and "what changed since" are queries for any time after the import. For earlier dates, the answer comes from
+  the file's git history. For the exact-text kinds (day files, the session log, journal entries, section files),
+  history is recorded on the derived line, block and entry rows, not the whole file: the session log alone is about
+  174 KB and changes at every debrief.
+- **Read history:** `memory-access.json` stays the one store, written by the nightly fold in both modes. The database
+  loads a copy into its own table, outside the history trigger, and computes scores from that copy only. A check
+  confirms they equal `rerank_memory_index.memory_score` over the file. Events after the table's `folded_through` mark
+  feed history queries ("what was read today"), never scores.
+- **Embeddings:** one or more per lesson, each labelled with its model and version, so a model change re-embeds only
+  what it covers.
 
-- **Ontology schemas, domain context, lenses, identity and team-repo memory** are files in git, edited and reviewed
-  there.
-- **Context files keep every standard they have today.** Each file carries its YAML frontmatter (`template`,
-  `version`, `summary`, `created`, `last_updated`, `maintainer`, and `load:` where the context-loading design uses it),
-  lives in its folder by the directory map, and appears in that folder's generated `index.md` and in the registry. The
-  version gate stamps versions at push, and the promotion rules decide what becomes a context file. The database
-  only indexes them: their frontmatter becomes columns for search and slicing, and `ws validate` checks it on load,
-  which adds a check without changing a convention.
-- **They load into Postgres one way:** `recall` and the assembler check file times and hashes in the caller's
-  definition folders before they answer, about a second for everything, and load what changed.
-- **A nightly reconcile** loads every definition into a scratch database and compares it with the live one; any
-  difference is a critical finding.
+### Templates and the schema
 
-#### The database is critical, so it is protected
+**A template exists for every file kind.** Jaime ruled on 12/01 that everything the workspace writes follows a
+standard template: briefs, lessons, recent events, context files, handoffs and every other kind. Today the
+`template:` field carries 138 different names across team-lib and my-lib, while the standards folder holds about six
+template files, so most names label a file without defining it. A template fixes four things for its kind: the
+frontmatter fields, their order and formats, which fields are required, and the body's sections.
+
+- **Effort 2 builds the mechanism and covers memory.** Step 1 defines the templates for lessons (one per type:
+  feedback, project, reference, user and process), recent-event day files and current-state sections, and builds
+  one renderer and one validator that work from any template.
+- **Every other kind is its own workstream,** with its own planning pass: inventory the 138 names, merge them into a
+  small set, write a template for each, and move each kind's writer onto the renderer. Briefs already come from one
+  template (`brief-subagent`), which joins the same registry.
+- **`ws validate` checks a file against the template its kind names,** so a file of another kind is never held to the
+  lesson rules.
+
+The LinkML memory schema defines the record kinds, field names, types, required fields, templates and file forms. A build step
+generates a committed rules file from it, which `memory_validate.py` reads, so the guard, `ws` and the linter enforce
+one definition without importing LinkML. The lists that change with the workspace stay in Python: the valid jobs
+come from `functions.yaml`, and the valid domains from the domain folders. LinkML and its tools run in their own
+environment, never in the system Python and never inside the guard.
+
+The database tables are written by hand, because LinkML's SQL generator knows nothing of pgvector or
+`WITHOUT OVERLAPS`; a test checks the tables against the schema. A schema change is a numbered SQL migration drafted
+by a schema-diff tool (such as `pg-schema-diff`). You read each migration, and it is rehearsed on a copy restored from
+the last backup before `ws migrate` applies it.
+
+Effort 3 adds the ontology kind and its template.
+
+### `ws` in database mode
+
+`ws` keeps every operation it has, and the same validation, lock and write log. Effort 2 adds:
+
+| Operation | What it does |
+|---|---|
+| `ws short-term add` | Adds a session block for the day |
+| `ws short-term archive` | Moves a graduated day file |
+| `ws log add`, `ws log archive` | Adds a line; rotates old lines out |
+| `ws state archive` | Rotates old current-state entries |
+| `ws journal add`, `ws journal archive` | Adds or archives a journal entry |
+| `ws state add-decision`, `add-note` | Adds one entry |
+| `ws state drop-note`, `clear-notes` | Removes entries |
+| `ws state set-blockers` | Replaces the blockers list |
+| `ws fact set` | Closes a fact, adds the new value |
+| `ws link add` | Adds a typed link |
+| `ws reconcile` | Captures, then restores, changed files |
+| `ws import`, `ws export` | Files to database and back |
+| `ws status`, `ws mode` | Health; switch modes |
+| `ws migrate`, `ws setup` | Schema changes; install |
+
+- **In database mode,** each operation writes the row inside a transaction, then writes the file, under the same lock.
+  Field updates change only the fields named, so two writers changing different fields of one lesson never undo each
+  other.
+- **current-state entries change one at a time, inside the lock.** Each `ws state` operation re-reads the section,
+  skips a duplicate, and applies today's prune, caps and pins in the same write, as `regen_current_state.py` does now.
+  Two debriefs that finish together therefore both keep their notes.
+- **`ws import` loads a diff.** It compares the files with the database and writes only changed rows, each with a
+  write-log line, so the lost-write check and the history see every import. Before the cutover it runs nightly, after
+  the nightly template pass; after a rollback, `ws mode postgres` uses it to load into the existing database, keeping
+  the history.
+- **Each write-log line names the mode it was written in.** A files-mode write has no history row of its own; it is
+  paired with the import line that later loaded it.
+- **Health shows where it is read.** `ws status` runs at the start of every `ws` command and in the nightly audit, and
+  a problem becomes a finding that the everpresent pane shows. No start hook is used.
+
+Writers of recent events and current-state that step 2 moves onto `ws`:
+
+| Writer | Writes today | Through `ws` |
+|---|---|---|
+| Debrief helper A | Day's facts and residue | `ws short-term add` |
+| Debrief, verify and promote | Appends to the day's facts | `ws short-term add` |
+| Debrief preflight (`preflight.sh`) | Creates day-file stubs | `ws short-term add` |
+| Dream skill (team-lib and my-lib copies) | Moves residue to the archive | `ws short-term archive` |
+| Debrief helper B, renderer | current-state sections | `ws state` operations |
+| Debrief helper C | Session-log line | `ws log add` |
+| `new-game` skill | Session-log line | `ws log add` |
+| `create-etsy-toolkit-product` skill and its wake protocol | Appends to a lesson, session-log line | `ws memory append`, `ws log add` |
+| Rotation by hand | `session-log-archive.md`, `current-state-archive.md` | `ws log archive`, `ws state archive` |
+| `dream_journal.py` write, decay | Journal entries, archive | `ws journal add`, `archive` |
+
+The dream skill has two copies, declared divergent on purpose, in team-lib and in my-lib; step 2 moves both.
+
+### The memory files, the reconcile function and the backups
+
+- **The memory files** stay in today's folders with today's names: Rowan's lessons in `agents/rowan-anicca/memory/`,
+  a project's in its own `memory/`. `project_memory.sh` already resolves a project's main checkout, so a lesson
+  written in a worktree lands where the project's index is read.
+- **Commits:** the debrief commits what its session wrote (the `ws` log, its own edits and the git-status net), and
+  the nightly tick commits its own outputs.
+- **The reconcile function** (`ws reconcile`) compares each record file (lessons, day files, the session log,
+  dream-journal entries, section files) with the
+  hash of its last export. A file that differs is first loaded as a proposed change, with a finding naming the file
+  and the difference; only then is it restored from the record. `ws` calls the same function before it rewrites a
+  file, and the nightly check calls it for every record file. A planted shell edit, a planted `git revert` and a
+  planted queued write each test it, and a planted change to `MEMORY.md` must be left alone.
+- **While the database is down:** `ws` writes the file at once and holds the write in a local queue, with the file's
+  new hash. When the database returns, one loader drains the queue in order, and the reconcile function recognises
+  those files by their hash as `ws`'s own.
+- **The lost-write check:** every night, each database-mode line of `ws`'s write log must have its history row, each
+  files-mode line its import line, and each history row its log line. Planted faults: a deleted history row, a
+  dropped queue entry, and a files-mode write made during a rehearsed rollback.
+- **The nightly table dump:** the history, links and facts tables are dumped as sorted text files to the same private
+  repo, so a diff shows which rows changed.
+- **The local backup:** a nightly `pg_dump` of the whole database to a git-ignored folder, kept for 30 days.
+- **The restore drill:** once a week, the dream cycle restores the last backup into a scratch database and compares it
+  with the live one. A failed drill is a critical finding.
+
+The options considered for backing up the database through GitHub:
+
+| Option | What it stores | Shows changes as |
+|---|---|---|
+| Memory files (chosen) | One file per memory | Per-lesson diffs |
+| Table dump (chosen) | Sorted rows per table | Per-row diffs |
+| Continuous change-log archive | Physical change log | Not readable |
+| Logical change stream | Row changes as JSON | Per-change records |
+| Dolt or Doltgres | A versioned database | Database diffs |
+| Neon | A hosted database | Branch comparisons |
+
+- **The continuous change-log archive** (pgBackRest or WAL-G) stores Postgres's write-ahead log: byte changes to data
+  pages, kept so a crash or restore can replay them to any second. It is built for recovery, not reading.
+- **The logical change stream** is Postgres's readable view of the same log: logical decoding, with a plugin such as
+  `wal2json`, turns each change into a row-level insert, update or delete. It is how replication tools and audit
+  pipelines see changes. For one machine, the history table gives the same answers with less machinery.
+- **Dolt and Doltgres** version the database itself, like git. Doltgres reached 1.0 in August 2026, had a data-loss
+  post-mortem, and has no confirmed pgvector support; it is worth revisiting in 2027.
+- **Neon** handles backups and branching on its servers, and needs the network for every read. It is the path if
+  someone else comes to share this memory: `ws` points at it by changing its database address.
+
+### The database is protected and private
 
 - **It starts by itself.** On this machine Postgres is the native Arch package, run as a systemd service that starts
-  at boot. On a template install that uses Docker, a restart policy does the same. Session start runs `ws status`,
-  which warns in the first message if the database is down or the spool is not empty.
-- **Backups:** a nightly `pg_dump` to a git-ignored folder, kept for 30 days, beside the git export.
-- **A restore drill:** once a week the dream cycle restores the last dump into a scratch database and compares it with
-  the live one. A failed drill is a critical finding.
-- **Nothing is lost while it is down:** writes spool with their export files, reads fall back to the export, and the
-  assembler says which it used.
-- **A machine with no database runs `memory_mode: files`,** today's behaviour: `ws` writes and validates the files
-  directly, with no spool and no warning. `ws setup` says plainly which mode the machine is in.
-- **Scripted failure tests** in step 2.2's gate, each of which must pass and must fail when broken: the database down
-  during a write, a restore from dump, a hand edit to an export file, a definition changed in a worktree, and a
-  migration rolled back.
-
-#### Hosted Postgres later
-
-If someone else comes to share this memory, `ws` points at one hosted Postgres (Neon offers PG18, pgvector and branches)
-by changing its database address.
-
-### Everyone gets it with one command
-
-- **Setup:** `ws setup` starts Postgres 18 with pgvector in Docker by default, or uses a native install, creates the
-  database, imports any existing memory files once, loads the definitions, and runs a health check. It extends the memory install and verify scripts that
-  team-lib already ships to teammates, and it sets up any agent's home, not only Rowan's.
-- **Prerequisites:** Docker or Postgres 18, Python, and Java 17 for the ontology reasoner (needed only where
-  ontology checks run). The embedding model is optional; without it, search is full text only.
-- **Security:** Postgres listens on `127.0.0.1` only (`listen_addresses` for a native install, the published port
-  for Docker), and the health check fails if the port answers on any
-  other address. The database password lives in the secrets file, and the nightly dump goes
-  to a git-ignored folder, never into a repository.
-- **One database per machine,** with scope on every row, so L1 can query across scopes and `recall` filters
-  everyone else to their own.
-- **The template** (the published ai-workspace reference) ships `ws setup` and an empty schema, so a new user's first
-  debrief writes into it.
+  at boot. A Docker install uses a restart policy.
+- **Routine upgrades cannot stop it.** Step 1 adds `postgresql`, `postgresql-libs` and `pgvector` to pacman's
+  `IgnorePkg` list, after checking that holding them back blocks no other package. A major-version upgrade follows a
+  runbook (`pg_upgrade`, then pgvector rebuilt), rehearsed first on the restore drill's copy.
+- **Security:** Postgres listens on its local socket only (`listen_addresses` empty), and the health check fails if
+  any network port answers. Connections use the operating system's user (peer authentication), so no password is
+  stored. The nightly backup goes to a git-ignored folder.
+- **Install on this machine:** Rowan runs the install, the database setup and the service. The Python database driver
+  is the Arch package `python-psycopg`, because `ws`, the search, the brief builder and the guard all run on the system
+  Python. LinkML runs only in the template build step, in its own environment. If auto mode blocks a step, Rowan asks
+  you to switch auto mode off while it runs.
 
 ### Files mode and database mode are both permanent choices
-
-Each person running the workspace chooses a memory mode and can keep it for good. Both are supported, documented and
-tested on every change.
 
 | Capability | Files mode | Database mode |
 |---|---|---|
 | Memory record | Typed files in git | Postgres |
 | Writes | `ws`, validated | `ws`, validated |
+| Memory files | The record | Rendered copy, committed |
+| Readers | Files | Files |
 | Install | Nothing extra | Postgres with pgvector |
-| Search | Keyword (grep) | Keyword, semantic, links |
-| Time questions | Git history | Valid time and history |
+| Search | Words (`search_memory.py`) | Words, meaning, links |
+| Templates | Enforced by `ws` | Enforced by `ws` |
+| Time questions | Git history | History table, dated facts |
 | Ontology checks | Yes | Yes |
-| Subagent slices | From files | From the database |
 
-- **`ws` is the one interface in both modes.** In files mode it validates and writes the typed files directly; in
-  database mode it writes Postgres and the export. Skills, the debrief and the dream wake call `ws` and never need to
-  know the mode.
-- **Switching is one command, either way.** `ws mode postgres` imports the files and passes the first-day check;
-  `ws mode files` runs a full export and switches back. The step 2.5 cutover and its rollback are this command,
-  so the rollback gets exercised in ordinary use.
-- **Both modes run in every test.** Each merge to team-lib runs the memory test suites and the clean-container
-  install in files mode and in database mode.
-- **Files mode is the default** for a fresh install, so a new user needs nothing beyond the workspace itself.
+- **`ws` is the one interface in both modes.** Skills, the debrief and the dream wake call `ws` and never need to know
+  the mode.
+- **Switching is one command, either way.** `ws mode files` drains the holding queue, runs the reconcile function, and
+  stops writing the database; the files already hold everything, in the file forms above. `ws mode postgres` loads
+  the files into the existing database as a diff with `ws import`, keeping the history, and passes the round-trip
+  check.
+- **Both modes run in every test.** Each merge to team-lib runs the memory test suites and the clean-container install
+  in both modes.
 
 ### Teammates and the public repo keep today's behaviour
 
-Most of the memory system lives in team-lib, which teammates pull, and `publish_public_reference.py` publishes
-team-lib to the public repository when run with `--apply`. So the build is isolated from both until it has proved
-itself.
+- **Files mode is the default everywhere.** Only this machine sets database mode, in its own configuration.
+- **New code is new modules.** The Postgres layer, the import and the export are new files behind `ws`. Existing
+  readers keep their files-mode code.
+- **Built on a team-lib branch** (`feat/knowledge-layer`), merged one step at a time. Each merge first passes the
+  memory test suites in both modes, a fresh clone installed in a clean container, and a git tag on main beforehand.
+- **The public repository waits for step 7.** The publisher's exclude list keeps the new modules out until then.
+- **Personal pieces stay personal.** This machine's database settings and Rowan's memory paths are installed by
+  `ws setup` on this machine only.
 
-- **`memory_mode: files` is the default everywhere.** Files mode runs today's code paths unchanged. Only this machine
-  sets `memory_mode: postgres`, in its own configuration, never in a team-lib default.
-- **New code is new modules.** `ws`, the Postgres layer and the export are new files. Existing scripts (rerank, the
-  memory linter, the dream cycle, current-state, the install scripts, the debrief skill) gain a branch on the mode,
-  and their files-mode behaviour does not change.
-- **Built on a team-lib branch** (`feat/knowledge-layer`), merged one step at a time. Each merge needs Jaime's
-  go-ahead, as every team-lib push does, and must first pass three checks:
-  - the existing memory test suites in files mode (`test_memory_ranking.py`, `test_memory_self_check.py`,
-    `verify_memory_install.py`);
-  - a fresh clone of team-lib installed in a clean container in files mode, the workspace's existing pristine-container
-    test;
-  - a git tag on main before the merge, so reverting it restores the previous state.
-- **The public repository waits for step 2.7.** Until then the publisher's exclude list keeps the new modules out, and
-  a dry run is checked before any `--apply`. After step 2.7's fresh-install gate, they publish with files mode still
-  the default and setup documented.
-- **Personal pieces stay personal.** The redirect hook, this machine's database settings and Rowan's memory paths are
-  installed by `ws setup` on this machine only, through the existing personal-layer configuration.
+### Step details
 
-### Each step ships behind a switch with a one-step rollback
+- **Step 0, probes and baseline.** Probes, each with a negative control, in auto mode with Sonnet and Haiku, and in
+  the dream wake's mode (`claude -p` from cron with `--dangerously-skip-permissions`):
+  - `ws` and `psql` through Bash under the auto-mode classifier;
+  - `sudo -n` for the install, the service and the `IgnorePkg` change;
+  - `python-psycopg` imported by the system Python from `ws`, the search and the guard, and LinkML in its own
+    environment for the template build;
+  - the guard's refusal leads the agent to `ws`, not to a shell write around it, in both modes of use;
+  - how much of `MEMORY.md` Claude Code loads, and at what size it stops;
+  - the embedding candidates' speed on this machine's CPU: the whole corpus, one query, and one query in a fresh
+    process including loading the model. If a fresh process misses the speed limit, step 0 decides between a model
+    that loads fast and a resident embedding service with its own boot unit and health check, through a planning pass;
+  - Postgres 18's `WITHOUT OVERLAPS` with an open lower bound, and the unique-constraint alternative;
+  - the schema-diff tool on one change;
+  - the cost of any model helper run with `claude -p` inside the workspace, where each call loads about 26,000 tokens
+    of rules.
 
-Each step ships behind a mode switch in `ws` configuration, and every switch has a one-command rollback that has been
-rehearsed before it is needed.
+  Baseline: deterministic replays of the recorded queries (274 agent queries, 57 recall-eval queries, the 35 repeat
+  misses, the 15 August questions) against the current `search_memory.py`, and `recall_eval.py` four runs per arm,
+  scored by cell: not searched, searched and missed, found and not opened, opened and applied. The query sets are split
+  in half here, once, for fitting and judging. Today's search speed in a fresh process is recorded as the limit's base.
+- **Step 1, install, templates and file fixes.** Install, `initdb`, the service, `IgnorePkg`, peer authentication and
+  the socket-only check. The LinkML schema covers every census field, the record kinds, the memory templates and the
+  file forms; the generated rules file feeds `memory_validate.py`, whose self-check still passes. `ws` learns to
+  render a lesson from its template. Step 1 starts after the file-memory thread has merged the six frontmatter
+  readers into one parse function in `memory_validate.py` and repaired the lessons on which the old readers
+  disagreed. That thread builds its repair list by running the readers' comparison over every lesson, which also
+  catches the two summaries with escaped arrows (`feedback_never-write-to-samsara.md`,
+  `feedback_resume-commands-in-slash-format-never-terminal.md`). The 109 lessons with no `aka:` list are all
+  superseded, and the validator exempts superseded lessons.
+  - **The rewrite.** Every lesson is rewritten once to its template by `ws`. A per-file test compares the one parse
+    function's view of the lesson before and after, and fails on any difference. Five random cases are checked before
+    each batch.
+  - **Commits, one per kind of change:** template order and quoting; comments moved into the body; the 110 replacement
+    statuses normalised (91 `superseded_by_<target>`, 18 `superseded-promoted`, 1 `superseded_in_part`); leftover
+    fields the template review drops. Pending memory changes from other sessions are committed first. Since the
+    memory lock does not stop an agent's direct edit, each staged file's parsed view is compared with the committed
+    version's just before each commit, and any file whose values changed is left out of that commit.
+  - **The dream skill** changes its promotion line in both copies.
+  - **Gate:** every lesson renders from its fields to its exact file, and a planted reordered field fails. At a fixed
+    clock, `MEMORY.md`, current-state, the key-lesson files and the word ranking of every replay query come out
+    identical before and after the rewrite, and a planted field swallowed into another field's text fails it.
+- **Step 2, finish `ws` in files mode.** `ws short-term add` and `archive`, `ws log add`, `ws journal add` and
+  `archive`, the `ws state` operations, the section files, the read-only renderer, and every writer in the table
+  above moved. The guard and the writer gate cover every memory record kind, not only lessons. Gate: the renderer
+  generates current-state entirely and matches today's file at a fixed date; a planted dropped section fails; two
+  `ws state add-note` calls run at the same moment both survive, and so do two `ws log add` calls; the writer gate,
+  regenerated by search, finds no direct writer of any memory record file; the memory test suites pass.
+- **Step 3, database beside the files.** The diff import with its log lines, run nightly; the export; the history
+  trigger; the read-history copy; the nightly table dump and backup; and the restore drill. Gate: every exported file
+  equals its source byte for byte, and a planted dropped column fails it; database scores equal `memory_score` over
+  the access table; a nightly import writes one log line per changed row; the inventory, regenerated by search, shows
+  every reader still served; a restore from backup and a migration rolled back each pass and fail as designed.
+- **Step 4, search, in shadow.** As described in "What `search_memory.py` does"; live searches stay on files. Gate:
+  word ranking identical in both modes on every replay query with inputs fixed; the merged search, on the held-out half and four recall-eval runs, finds every
+  lesson today's finds and more of the searched-but-missed cases; speed within the limit in a fresh process; the MCP
+  wrapper returns the command's list.
+- **Step 5, cutover.** After Effort 1 closes. `ws mode postgres` turns on database writes and database search
+  together, the guard refusing direct writes to lessons, recent events and current-state sections, the holding queue,
+  the reconcile function and the lost-write check. Gate: a round trip from database to files to a fresh database gives
+  an identical database, and a planted dropped link fails it; a rehearsed `ws mode files` on a copy leaves every
+  memory file byte-identical, and a planted undrained queued write fails it; a rehearsed rollback, one lesson edit in
+  files mode and a return show that edit in the history; each failure test passes and fails as designed: the
+  database down during a write, a hand edit, a shell edit, a `git revert`; then two weeks with the lost-write check
+  clean.
+- **Step 6, history and Graphiti's capabilities.** `ws fact set` and dated facts, contradiction closing,
+  `supersedes` and `becomes` links from the replacement fields, `same_as` links and synonyms for people and
+  organizations, sessions as sources, dream-wake cluster summaries, and central context over time (see "Central context
+  over time"), after its planning pass. Gate: point-in-time queries return the expected answer on a set of test facts;
+  a contradicting write closes the old version and links the two; a round trip through `ws mode files` and back keeps
+  every link and end date; "what did rule X say on date D, and what changed it" returns the right version and its
+  source for a set of test rules, and a planted out-of-order commit date fails it.
+- **Step 7, template and install guides.** `ws setup`, the empty schema, and guides for Windows (Docker Desktop, or the
+  native installer with pgvector), macOS (Postgres.app, Homebrew or Docker Desktop) and Linux (distribution packages).
+  Gate: a fresh Windows machine and a fresh Mac each install both modes and write a first memory from the guides alone.
 
-| Step | Switch | Rollback restores |
+### Graphiti's capabilities, rebuilt in Postgres
+
+| Graphiti does | We build | Step |
 |---|---|---|
-| 2.2 to 2.4 | Database beside files; read hook writes events | Read hook back to frontmatter |
-| 2.5 | `memory_mode: postgres` | `memory_mode: files` |
-| 3.4 | Term capture on | Capture off; proposals kept |
+| Two time axes | History table plus dated facts | 3, 6 |
+| Close a contradicted fact | Close the old version on write | 6 |
+| One entity, many names | `same_as` links, synonyms | 6 |
+| Hybrid search | Words, meaning, links, merged | 4 |
+| Community summaries | Dream-wake cluster records | 6 |
+| Episodes | Sessions as sources | 6 |
+| Facts change over time | Central context over time | 6 |
+| Tool server | MCP wrapper for search | 4 |
+| Memory from conversations | Proposals from transcripts | Backlog |
 
-- **Until cutover, nothing depends on the database.** Steps 2.2 to 2.4 add it beside today's files, which stay the
-  record. The one changed writer is the read hook, which logs events instead of rewriting frontmatter; rerank adds
-  those events to the frontmatter values, so ranking stays live, and rollback switches the hook back.
-- **The cutover is reversible because the export is current.** `ws` refreshes each record's export file on every
-  write, so the files are never more than one write behind. `ws rollback` first runs a full export, links, end dates and the
-  day's policy fields included, and drains the spool to it. Then it sets `memory_mode: files`, switches the assembler,
-  rerank, current-state and the dream wake back to the files, turns off the redirect hook, and restores the debrief's
-  file-writing instructions and postflight's commit list, which stay in the repository beside the new ones until the
-  two-week gate passes. The pre-merge check on `memory/` stays on in both modes.
-- **Going forward again** after a rollback reruns the one-time import, since writes made in files mode never reached
-  the database, and passes step 2.5's first-day gate again.
-- **Every step starts from a git tag and a database dump,** so code and data return to a known point together.
-- **The rollback is rehearsed.** Step 2.5's gate includes running `ws rollback` on a copy and checking that
-  `MEMORY.md`, current-state, a sample of assembler slices and every record's links come back identical.
-- **No point of no return during the two-week gate.** The old file paths are deleted only after it passes.
+- **Contradiction.** When `ws fact set` writes a fact whose subject and predicate match a current fact with a
+  different value, it closes the old version's valid time and links the two. For prose lessons, the dream wake finds
+  conflicting pairs and proposes a `superseded_by:` for Jaime.
+- **Entity resolution.** A person or organization record lists its names ("David", "David Roberts", "DR"). The dream
+  wake proposes `same_as` links where names and meanings nearly match.
+- **Memory from conversations** is the backlog item `my-lib/backlog/261201-automatic-memory-from-transcripts.md`: a
+  model reads each session's transcript and proposes lessons, dated facts and links through `ws`, accepted before
+  they count. Its design starts in step 6.
 
-#### Step details
+### Central context over time
 
-- **Step 2.1, install and memory schema.** Install Postgres 18 and pgvector here from the Arch packages
-  (`sudo pacman -S postgresql pgvector`, which Jaime runs). Write the LinkML meta-schema's memory part: memory kinds,
-  relations, scopes and time. Run the validator on every existing memory, read-only. Gate: the validator runs on every
-  memory file with every exception listed; that list is the migration's to-do list.
-- **Step 2.2, database beside the files.** Build the one-time
-  import of every memory file, the export, the definitions loader, the spool, backups, the restore drill, the
-  pre-merge check on `memory/`, and the main-checkout fix to `project_memory.sh`. The read
-  hook stops rewriting frontmatter here and writes events instead, and rerank adds the events to the frontmatter
-  values, so ranking stays live while the files under test stop changing. Probe the
-  schema-diff tool, and whether the redirect hook's refusal overrides `allow_memory_writes` and leads the model to
-  `ws` rather than a Bash heredoc. Gate:
-  importing the files and exporting them again reproduces them exactly, after normalization and leaving out the
-  policy fields, the restore drill
-  passes, and every failure scenario passes and fails as designed.
-- **Step 2.3, search.** Full text, pgvector, edge expansion and fused ranking behind a scoped `recall` command, with its
-  definition freshness check. First pull the in-the-moment sentence for each of the 35 recorded misses from its
-  transcript, and add negative controls (sentences where no memory should surface). Fix the comparison first: grep
-  means the August baseline's method (keyword grep over bodies), and `recall` is scored alone, top three, on the same
-  35 sentences and 15 questions. Gate: `recall` finds more of the 35 than that grep, with no more false surfacings on
-  the controls, and answers at least the 15 the baseline did.
-- **Step 2.4, cue triggers.** The three lens fixes, a `cue:` line on situation memories, and a claim-moment check that matches
-  a draft reply's verification sentences against cues and surfaces at most three memories. The Stop hook receives the
-  reply's text and can block it, so Claude continues and amends the reply (checked 2026-11-28). In an interactive
-  session the draft has usually been shown by then, so the check appends a correction; step 2.4 tests whether the
-  `MessageDisplay` hook, which runs while text streams, can catch it earlier. Gate: on replay, more
-  of the 35 surface at their moment, with false surfacings at most one per session on average across the replay set.
-- **Step 2.5, cutover.** `ws` becomes the only writer of memory records. The session debrief's instructions and its
-  postflight step are rewritten to write through `ws` (Subagent A and B by field update, the commit list from `ws`),
-  and the redirect hook and the events table start here. The assembler, rerank, current-state and the dream wake read
-  the database. Gate: on the first day, `MEMORY.md`, current-state and a sample of assembler slices match what the
-  files produced the day before, and a rehearsed `ws rollback` returns them identical. Then two weeks with no lost
-  write, every spooled write loaded, the nightly export matching the database, and the restore drill passing.
-- **Step 2.6, history and Graphiti's other capabilities.** The history table and its trigger, valid time on
-  structured facts, contradiction closing, `supersedes` edges for the 93 superseded memories, `same_as` edges and
-  synonyms for people and organizations, sessions as sources, and dream-wake cluster records. Gate: point-in-time
-  queries return the expected answer on a set of test facts, a contradicting write closes the old version and links
-  the two, and the rollback export carries every link and `valid_to`.
-- **Step 2.7, the template and install guides.** `ws setup`, the empty schema, and guides in the public repository for choosing a
-  mode and installing database mode on Windows (Docker Desktop, or the native PostgreSQL installer with pgvector),
-  macOS (Postgres.app or Homebrew, or Docker Desktop) and Linux (the distribution's packages). Gate: a fresh Windows
-  machine and a fresh Mac each install in both modes and write a first memory by following the guides alone.
-- **Effort 3's steps** take over the rest of v0.5's phase list. Step 3.1 is v0.5's phase 1 tool work: the version
-  gate stamps `last_updated_on` in ontology files, and the index and registry builders read `summary` from
-  `annotations:`, tested on the Sedgwick schema. Steps 3.4 and 3.5 are v0.5's phase 6: term capture in the debrief,
-  cluster proposals in the dream wake and Jaime's acceptance, gated on 70% accepted over a month, with rejection
-  reasons feeding the capture prompt.
+The goal is a temporally accurate memory of central context: an agent can know that rule X said one thing, that a
+change on date Y turned it into X′, and what caused the change. Memory and, in Effort 3, ontology combine to give that
+answer.
 
-The pieces built this month fold in. The context-loading assembler moves from files to the database at step 2.5, with
-the export as its fallback. The nightly memory linter's checks become `ws validate` plus the export check. The LinkML
-trial's check script becomes CI for project ontologies.
+- **Git stays the record.** Every change to central context is already a commit with a date, an author, a message
+  and, for agent work, a `Claude-Session` trailer naming the session that made it. Nothing is written to central
+  context through the database.
+- **The database keeps a read-only copy of its history.** Each night it loads the new commits for the central-context
+  folders (the rules source, identity, skills, context files, and ontologies from Effort 3). For each changed file it
+  stores the version's date, commit, message, session and text.
+- **Versions are kept per section, not only per file.** A rules file holds many rules, so each version is also split
+  by heading, and "rule X" is the section that states it. In Effort 3, an ontology term or rule has its own ID, and its
+  versions are tracked at that level.
+- **Each change links to its cause.** A version links to the session that made it, and through it to that
+  session's memories. The `Claude-Session` commit trailer is on only 12 to 18% of commits since 11/01, so the link
+  comes mainly from the session transcripts, which record each `git commit` a session ran; the trailer confirms it
+  where present. A lesson's `promoted_to:` links to the version where it became a rule, and a ruling recorded as a
+  memory links to the change it ordered.
+- **Agents ask it with its own query.** "What did the rule say on 1 August" and "when and why did it change" are
+  history queries over central context, beside the memory history. Central-context versions are kept out of
+  `search_memory.py`'s rows, so lesson ranking keeps its parity; when search shows them, they come in a separate result
+  block, each marked with the dates it held.
+- **It gets a planning pass in step 6** before it is built, since it is new scope: which folders count, how sections
+  are named stably across renames, how far back the first load goes, and how transcripts are matched to commits. Its
+  gate is checked on a random sample of real rule changes.
 
-#### Every kind of subagent gets the right slice
-
-Identity reaches subagents from files, as the context-loading design builds it. Memory slices, ontology terms and
-`recall` now come from the database, and each has a rule so a subagent never gets another project's rows, stale rows
-or nothing.
-
-| Subagent | Memory slice | Ontology | `recall` |
-|---|---|---|---|
-| Agent tool, Rowan home | Inherited full index plus slice | Domain folders it loads | Core scope |
-| Agent tool, project | Slice plus project index | Project's domains | Core plus project |
-| `claude -p` child | Assembler slice | Its domains | Core plus its project |
-| Long-run worker | Brief slot | Its domains | Core plus its project |
-| Debrief helpers | Read and write | Propose at step 3.4 | Not needed |
-
-- **The assembler reads the database,** and falls back to the export files when the database is down, saying so in
-  the assembly record. It also supplies the project memory index in both memory modes, from step 2.2 on, which replaces
-  the `@memory/MEMORY.md` import in each personal project's `CLAUDE.md`, so a worktree never loads the stale copy
-  frozen on its branch, and a rollback never has to restore the import. Every worktree
-  sees the same memory, and a lesson learned on one branch reaches the whole project at once.
-- **Memory is never stale.** `ws` writes the database first, or the spool and the export file together when the
-  database is down, so a lesson the parent wrote ten seconds before a spawn is visible to every reader.
-- **Definitions are checked for freshness.** Before `recall` answers, it compares file times and hashes in the
-  caller's definition folders (ontologies, domain context, team-repo memory) with the database and loads what
-  changed. In a worktree, that worktree's own definition files win over the main checkout's.
-- **`recall` is scoped to the caller.** By default it searches core plus the caller's project and the ontologies that
-  project imports. Only L1 may pass `--all`. Each call's scope is logged beside the assembly record, so the audit
-  that checks for cross-project leaks sees `recall` too.
-- **When the database is down,** `recall` falls back to grep over the export files in the same scope and says so.
-- **`recall` ships as a command run through Bash, with an MCP wrapper.** Agent-tool subagents see the parent's MCP
-  tools (checked 2026-11-28). A `claude -p` child that loads only project settings does not see user-level MCP
-  servers, so long-run workers use the command, or get the server passed with `--mcp-config`.
-- **Subagents do not write.** A subagent returns term candidates in its report and the parent proposes them. The
-  debrief's helpers are the one exception, as today, and write through `ws`. `ws term propose` drops a proposal
-  identical to one already open, so parallel workers cannot flood the review page.
-- **Long-run workers get no session-start hook,** so their brief builder runs `ws status` itself.
-
-### Claude Code behaviours the plan relies on, checked
-
-Checked on Claude Code 2.1.332 on 2026-11-28.
+### Claude Code and platform behaviours the plan relies on
 
 | Behaviour | Result |
 |---|---|
-| Agent subagents see MCP tools | Yes, all 322 |
-| `claude -p`, project settings only | No user-level MCP servers |
-| SubagentStart injects context | Yes, marker received |
-| Stop hook gets the reply text | Yes, `last_assistant_message` |
-| Stop hook can make Claude amend | Yes, one extra pass |
-| Memory writes use the Write tool | Yes, hooks see them |
+| Agent subagents see MCP tools | Yes |
+| `claude -p` with project settings only | No user-level MCP servers |
+| Memory writes use the Write tool | Yes; hooks see them |
+| Hook context over about 10,000 characters | Cut to a short preview |
+| A hook rewriting an Agent brief, auto mode | Refused |
+| `CLAUDE.md` content | Delivered as a user message |
+| A skill fires | Only when its description matches the task |
+| Explore, Plan, web-fetch subagents | Load no `CLAUDE.md` |
+| `--setting-sources project,local` | Drops user skills |
+| `claude -p` inside the workspace | About 26,000 tokens of rules per call |
+| SubagentStart hook input | No prompt text |
+| Subagents and the parent | Share one session ID |
+| Restoring a file's modified time | Disables the stale-write check |
+| Live sessions and hook scripts | Hooks fixed at session start |
+| System Python | 3.14, managed by the OS; use Arch packages |
 
-- **Probes:** `my-lib/runtime/.tmp/261128-platform-probe/` holds the hook scripts and logs.
-- **Auto-memory's write path is undocumented.** The probe shows a memory write passing through the Write tool in this
-  setup, where the workspace rules direct the path. It is worth re-checking after Claude Code updates.
+Step 0 re-probes every row Effort 2 uses, and again after each Claude Code upgrade.
 
 ## Reference, Effort 3: ontologies
 
@@ -674,8 +962,8 @@ Checked on Claude Code 2.1.332 on 2026-11-28.
 
 #### Each kind of knowledge has its own record
 
-- **A memory record** is dated experience with its Why: a lesson, a workstream, a reference, a person, a ruling. It
-  can be superseded, and it is ranked by use.
+- **A memory record** is dated experience with its Why: a recent event, a lesson, a workstream, a reference, a
+  person, a ruling. It can be superseded, and lessons are ranked by use.
 - **An ontology term** is a class, a relation, a controlled value or a rule. A charge kind is a term, and so is "an
   837P is only for each client's transport". A term has a definition, a source and an acceptance by Jaime.
 
@@ -685,65 +973,58 @@ Checked on Claude Code 2.1.332 on 2026-11-28.
   about the term Contract (Memorial) and the term Included miles.
 - **`evidenced_by`:** every term and rule names the memories, documents or contract clauses that support it.
 - **`becomes`:** a lesson that proves to hold turns into a rule. The memory stays, marked superseded, pointing to the
-  rule. The context-loading design's promotion path is recorded as this link.
+  rule.
 
 With those links, "what do we know about Memorial's mileage" returns the contract term, the rule, and every lesson
 that touched it, each with its date.
 
 ### Every project gets its own memory and its own ontology
 
-| Scope | Memory (Postgres) | Definitions (git) | Export and files in |
+| Scope | Memory (Postgres) | Definitions (git) | Files in |
 |---|---|---|---|
 | Core | Agent's lessons | Workspace ontology | agents, my-lib |
 | Team | None | Ontologies, central context | team-lib |
 | Project | Project lessons | Project ontology | the project repo |
 
-- **Core** is an agent's cross-project experience (Rowan's today, any agent's on another machine), plus the
-  workspace's own ontology: functions, domains, memory kinds and the meta-schema itself.
+- **Core** is an agent's cross-project experience, plus the workspace's own ontology: functions, domains, memory kinds
+  and the meta-schema itself.
 - **Team** holds ontologies more than one project uses: billing and claims concepts, people and organizations,
-  mappings to standard code sets such as FHIR and X12. Team scope holds ontologies and central domain context; it holds no lessons.
+  mappings to standard code sets such as FHIR and X12. It holds no lessons.
 - **Project** holds what is true only there. RideCare's billing ontology lives in ridecare-main; Deckwright's card
   ontology lives in deckwright.
 
-Scope comes from where a record belongs, as the context-loading design says: a project's lessons export to that
-project's `memory/` folder, and core lessons to the agent's. An ontology lives inside its domain's context folder
-(`context/domains/<domain>/ontology/`), in the project or in team-lib, so its domain is known without a tag and the
-domain's generated `index.md` lists it. No scope or domain tag is written by hand. Team repositories shared with other people (ridecare-main, team-lib) keep
-their project memory as files, which the database reads one way, because git is how people share them. A project ontology imports the
-universal ones it uses, and a project term moves to team scope when a second project needs it.
+Scope comes from where a record belongs: a project's lessons go to that project's `memory/` folder, and core lessons
+to the agent's. An ontology lives in its domain's context folder (`context/domains/<domain>/ontology/`), in the
+project or in team-lib, so its domain is known without a tag and the domain's generated `index.md` lists it. Team
+repositories shared with other people keep their project memory as files, which the database reads one way. A project
+ontology imports the universal ones it uses, and a project term moves to team scope when a second project needs it.
 
-The levels slice exactly as the context-loading design specifies:
-
-| Pool | L1 | L2 in Rowan's homes | L2 in a project | L3 |
-|---|---|---|---|---|
-| Core memory | All | All | Project's domains, importance 8+ | Function and domains, importance 8+ |
-| Project memory | Any, on demand | None | All | All |
-| Ontology | All | Core and team | Project plus its imports | Its domain folders |
+The database holds only a read-only index of terms, loaded from the ontology files in git, so terms stay
+definitions under git review. Sessions find ontology terms the way they find lessons: through the domain catalog and the domain's `index.md` that
+the rules files already import, and through search, which covers terms once they exist.
 
 #### Ontology joins the existing promotion paths
 
-The context-loading design sends a lesson that proves to hold to one of five homes. Ontology becomes a sixth, for
-knowledge that is structured.
+A lesson that proves to hold moves to one of these homes. Ontology is the new one, for knowledge that is structured.
 
 | The lesson is | It moves to |
 |---|---|
 | A method | A skill, or a directive that orchestrates skills |
+| About one tool, skill or domain | That tool, skill or domain (automatic) |
 | Prose true about a domain | A domain context file |
 | A term, a value or a rule | The domain's ontology |
-| A situational rule | A Rowan lens |
-| A rule for one project | The project lens |
-| A rule for every project | The shared core |
+| A rule for one project | The project lens (Jaime approves) |
+| A rule for every project | The shared core (Jaime approves) |
 
-Domain context files and lenses cite ontology terms by ID instead of restating them. When a lens and a term
-disagree, the term is the definition, and the nightly lint reports the lens.
+Domain context files and skills cite ontology terms by ID instead of restating them. When a context file and a term
+disagree, the term is the definition, and the nightly lint reports the file.
 
 ### Ontologies grow as work happens, the way memories do
 
 #### Terms enter as proposals with a source
 
-- **During work,** the session that meets a new term or rule records it through the write command as `proposed`
-  (subagents return it to their parent instead), with
-  the clause, file or conversation it came from.
+- **During work,** the session that meets a new term or rule records it through `ws` as `proposed` (subagents return
+  it to their parent instead), with the clause, file or conversation it came from.
 - **At the debrief,** the session's lessons are written as today. Term candidates the session used but never recorded
   are proposed alongside them.
 - **At bootstrap,** a project's first ontology is drafted from what already exists: LinkML's schema-automator infers
@@ -761,8 +1042,6 @@ disagree, the term is the definition, and the nightly lint reports the lens.
 
 #### Ontology files: one folder per domain, with frontmatter
 
-Each domain's ontology lives in its domain context folder, in the project or in team-lib:
-
 ```
 context/domains/billing/
   index.md                    generated; lists the ontology
@@ -776,18 +1055,12 @@ context/domains/billing/
 - **The schema file** is LinkML YAML. Concepts are classes, properties and relations are slots, controlled values are
   enums with short codes (`EDI_837P`) and a readable description, and rules are LinkML rules. It imports the
   universal ontologies it uses from team-lib.
-- **Frontmatter discipline holds, mapped into LinkML.** LinkML rejects unknown top-level keys, which was tested on
-  2026-11-29: `template`, `summary` and `maintainer` at the top level fail validation. So the schema carries
+- **Frontmatter discipline holds, mapped into LinkML.** LinkML rejects unknown top-level keys, so the schema carries
   LinkML's own `id`, `title`, `description`, `version`, `created_on`, `last_updated_on` and `status`, and our
   remaining fields (`template: ontology`, `summary`, `maintainer`) under its `annotations:` block, which validates.
-- **Data and example files** carry the same fields in a `meta:` block that the meta-schema defines, so the frontmatter
-  is itself typed and checked.
+- **Data and example files** carry the same fields in a `meta:` block that the meta-schema defines.
 - **`ws validate` requires them,** and the index and registry builders read them, so an ontology appears in its
   domain's `index.md` like every other file.
-- **Memory records keep their frontmatter in the export files,** now generated from typed columns, so every field is
-  present and valid by construction. The export also writes each record's outgoing links (`about`, `supersedes`,
-  `becomes`, `same_as`) and its `valid_to` into its frontmatter, so the files can stand alone after a rollback. The
-  history table stays in the database and in the nightly dumps; the committed exports keep a daily copy in git.
 
 #### Narrow ontologies, per decision domain
 
@@ -797,30 +1070,41 @@ share.
 
 ## The evidence behind the plan
 
-- **The memory audit** measured 1,318 memories, 8% visible in the index, 65% never opened, and no structured
-  supersession. Grep finds a memory only when the query shares its words. Today's fixes found 16 broken YAML
-  frontmatters, 72 missing summaries, a symlink loop, and 89 files with no creation date. A validated write path
-  prevents all of these.
+- **Independent review against the live code** (12/01): `my-lib/runtime/.tmp/261201-effort2-plan/ponytail-review-v07-1.md`
+  to `-4.md`.
+- **The memory reader and writer inventory** (12/01) found 56 readers and writers of memory files, eleven of them
+  editing lesson files in place. Effort 1 then moved every program writer onto `ws`.
+  `my-lib/runtime/.tmp/261201-effort2-plan/readers-writers.md`;
+  `my-lib/runtime/.tmp/261201-phase2/261201-for-effort2-what-changed.md`.
+- **The Effort 1 retrospective** (12/01) traced Effort 1's rework to probes run outside the conditions of use,
+  recall measured after the design, missed readers, checks that could not fail, scope added mid-build, and standing
+  principles not checked at design time. `my-lib/runtime/.tmp/261201-effort2-plan/effort1-retro.md`.
+- **The recall eval** (12/01) found that most misses are searches never run, that a search that runs usually finds the
+  lesson, and that every agent that opened a lesson applied it. `my-lib/runtime/.tmp/261201-recall-eval/RESULTS.md`.
+- **The memory audit** (11/28) found 16 broken YAML frontmatters, 72 missing summaries, a symlink loop and 89 files
+  with no creation date. A validated write path prevents all of these.
 - **The ontology assessment** recommended LinkML compiled to Postgres, JSON Schema, OWL and SHACL, and tested that
   chain on the Sedgwick contract: every check passed and caught its planted error.
 - **The database research** found Postgres the only candidate built for many concurrent writers, with temporal
-  constraints native in PG18, pgvector for vectors, and the widest use among agent-memory systems (Letta, Mem0,
-  Cognee's single-Postgres mode). Dolt has native diffs but beta vectors; Doltgres reached 1.0 in August and is worth
-  revisiting in 2027.
+  constraints native in PG18, pgvector for vectors, and the widest use among agent-memory systems.
 - **Supersession is the open problem StateMemBench (arXiv 2608.19652) measured:** most memory systems return a
-  replaced fact. Valid-time columns and `supersedes` edges record each replacement explicitly.
+  replaced fact. Valid-time columns and `supersedes` links record each replacement explicitly.
 
 ## Sources
 
-- [Memory audit, draft v0.2](https://prez.prgn.ai/drafts/261128-memory-system-audit)
-- [Ontology assessment, draft v0.3](https://prez.prgn.ai/drafts/261128-ontology-documentation-assessment)
-- [Context-loading design, v0.3.2](https://prez.prgn.ai/drafts/261128-context-loading-design)
-- [Project foundation plan, v0.4](https://prez.prgn.ai/drafts/261126-project-foundation-plan)
+- Context-loading design: https://prez.prgn.ai/drafts/261128-context-loading-design
+- Memory audit, draft v0.2: https://prez.prgn.ai/drafts/261128-memory-system-audit
+- Ontology assessment, draft v0.3: https://prez.prgn.ai/drafts/261128-ontology-documentation-assessment
+- Project foundation plan, v0.4: https://prez.prgn.ai/drafts/261126-project-foundation-plan
+- Hookless loading decisions and build plan: `my-lib/runtime/deliverables/261201-hookless-loading-decisions.md`,
+  `my-lib/runtime/deliverables/261201-hookless-build-plan.md`
 - Memory system roadmap: `my-lib/backlog/260712-memory-system-framework.md`
-- Original substrate plan: `my-lib/backlog/260403-memory-infrastructure-v2.md`
+- Memory architecture (tiers): `agents/rowan-anicca/memory/project_memory-architecture-layers.md`
 - Recall baseline: `my-lib/backlog/260808-recall-failure-baseline.md`
-- [PostgreSQL 18 release](https://postgresql.org/about/news/postgresql-18-released-3142/)
-- [PG18 temporal constraints](https://neon.com/postgresql/18/temporal-constraints)
-- [Doltgres 1.0](https://dolthub.com/blog/2026-08-06-doltgres-1-0/)
-- [StateMemBench](https://arxiv.org/abs/2608.19652)
-- [LinkML generators](https://linkml.io/linkml/generators/index.html)
+- Transcript capture backlog item: `my-lib/backlog/261201-automatic-memory-from-transcripts.md`
+- PostgreSQL 18 release: https://postgresql.org/about/news/postgresql-18-released-3142/
+- PG18 temporal constraints: https://neon.com/postgresql/18/temporal-constraints
+- PostgreSQL logical decoding: https://www.postgresql.org/docs/current/logicaldecoding.html
+- Doltgres 1.0: https://dolthub.com/blog/2026-08-06-doltgres-1-0/
+- StateMemBench: https://arxiv.org/abs/2608.19652
+- LinkML generators: https://linkml.io/linkml/generators/index.html
