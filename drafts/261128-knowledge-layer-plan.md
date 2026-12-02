@@ -1,6 +1,6 @@
 ---
 template: plan
-version: 0.7.11
+version: 0.7.12
 summary: "AI workspace knowledge plan, built in three efforts done in order. Effort 1 (context loading, plus one writer and one flat schema for memory files) is built and in its close-out watch. Effort 2 makes Postgres 18 the record of memory behind the existing ws command, keeps every memory file, built from one template per kind, as the copy agents and every reader use, and adds search by meaning and links behind search_memory.py, a history of every change, dated facts and typed links. Effort 3 adds LinkML ontologies linked to memory, with Jaime accepting every term."
 created: 2026-11-28
 last_updated: 2026-12-02
@@ -46,7 +46,7 @@ because each depends on the one before it.
 
 Effort 1 loads context without start hooks. Threads load through `CLAUDE.md` files and `@` imports. Subagents load
 through a brief that a skill writes. Lessons are found by search. The full design is the context-loading design
-(https://prez.prgn.ai/drafts/261128-context-loading-design).
+(https://prez.prgn.ai/pvragon/261128-context-loading-design).
 
 | What | How it reaches a session |
 |---|---|
@@ -85,6 +85,36 @@ Effort 1 also changed how memory files are written and ranked:
   stays nested, for Claude Code's own template. Lessons carry no `version:`.
 - **Agents may still edit lessons directly** with Edit and Write. The guard checks each such write and refuses only a
   problem the write adds. Refusing direct edits waits for Effort 2's cutover.
+
+### Effort 2 work that Effort 1 already did
+
+Commits are in team-lib unless marked "agents" (Rowan's memory
+repo).
+
+| Effort 2 item | Done | Commits |
+|---|---|---|
+| Step 1: one reader for lessons | All readers share one parse | 21a8c4c, 52c683e |
+| Step 1: lessons readers disagreed on | Repaired | agents e1fde486a, 42a558b47 |
+| Step 1: rules the import relies on | In the validator | 21a8c4c, c869dea, f7e9e78, 292b9c9 |
+| Step 1: every lesson checked nightly | `flow.memory-valid` | 934e301 |
+| Step 2: no lesson writer outside `ws` | Every program moved; gate traces targets | 8a5777b, 58cc462, 70641a7, 13e7b1c |
+| Step 3: read history counts real use | Shell reads, renames; upkeep left out | 5f2fabb, 4093fdf |
+| Step 5: guard refuses lost-write paths | Write over a lesson, shell writes | 5f6dd1f, 16126f8 |
+| Commits: debrief commits only its own | Own work in its own commit; other sessions' live files left alone | 8693d7a, 5427b0c, 9ec05fe |
+| Commits: worktree lessons on main | `project_memory.sh` | b1c9601 |
+| Step 6: commits name their session | Hook in every workspace repo | 849a25c, c9f27c6 |
+
+- **Step 1** still installs Postgres, writes the templates and rewrites every lesson to its template. The one reader,
+  the repairs and the rules above are its starting point; the rules now also refuse an impossible date, a summary
+  that is not text, workstream fields outside `project_` lessons, a write that removes a live lesson's `**Why:**`
+  line and a write that adds a link to a missing lesson.
+- **Step 2** still covers recent events and current-state; for lessons, the writer gate already fails on any program
+  write outside `ws`.
+- **Step 5** still turns the guard's check of direct Edits into a refusal. Write over an existing lesson and shell
+  commands that write a lesson are already refused, because each can drop a concurrent `ws` write. Step 0's probe
+  that a refusal leads the agent to `ws` still runs.
+- **Step 6** can rely on the `Claude-Session:` line for commits made from 2026-12-02 on; older commits still need the
+  session transcripts.
 
 Effort 1 hands Effort 2 six things it must keep working:
 
@@ -243,7 +273,7 @@ The files are what every reader reads, so they must always match the record.
    search runs beside them on recorded queries and is judged there.
 5. **Switch the record to the database.** `ws mode postgres` makes Postgres the record: every write lands in the
    database first, then in the file, and live search moves to the database in the same switch. The guard starts
-   refusing direct edits, the holding queue and the reconcile function start, and the lost-write check runs nightly.
+   refusing direct Edits (Write over a lesson and shell writes are refused already), the holding queue and the reconcile function start, and the lost-write check runs nightly.
    A rehearsed `ws mode files` switches back. This step waits until Effort 1 has closed.
 6. **Add the rest of what Graphiti does.** Structured facts carry the dates they were true, and a new value closes
    the old one. Replaced lessons link to what replaced them. One person or company with several names links to one
@@ -429,7 +459,7 @@ even when Effort 2 finds it. Effort 2's steps then start from the repaired files
 
 ## Reference, Effort 1: context loading and memory writes
 
-- **Design and build records.** The design page is https://prez.prgn.ai/drafts/261128-context-loading-design. The
+- **Design and build records.** The design page is https://prez.prgn.ai/pvragon/261128-context-loading-design. The
   decision record is `my-lib/runtime/deliverables/261201-hookless-loading-decisions.md`, and the build plan with its
   open workstreams is `my-lib/runtime/deliverables/261201-hookless-build-plan.md`. The memory changes are described in
   `my-lib/runtime/.tmp/261201-phase2/261201-for-effort2-what-changed.md`.
@@ -950,9 +980,10 @@ answer.
   by heading, and "rule X" is the section that states it. In Effort 3, an ontology term or rule has its own ID, and its
   versions are tracked at that level.
 - **Each change links to its cause.** A version links to the session that made it, and through it to that
-  session's memories. The `Claude-Session` commit trailer is on only 12 to 18% of commits since 11/01, so the link
-  comes mainly from the session transcripts, which record each `git commit` a session ran; the trailer confirms it
-  where present. A lesson's `promoted_to:` links to the version where it became a rule, and a ruling recorded as a
+  session's memories. The `Claude-Session` commit trailer was on only 12 to 18% of commits from 11/01 to 12/01, so
+  for those the link comes mainly from the session transcripts, which record each `git commit` a session ran. Since
+  2026-12-02 a git hook adds the trailer to every commit made in a session, in every workspace repo (team-lib
+  849a25c), so newer commits carry it. A lesson's `promoted_to:` links to the version where it became a rule, and a ruling recorded as a
   memory links to the change it ordered.
 - **Agents ask it with its own query.** "What did the rule say on 1 August" and "when and why did it change" are
   history queries over central context, beside the memory history. Central-context versions are kept out of
@@ -1122,7 +1153,7 @@ share.
 
 ## Sources
 
-- [Context-loading design](https://prez.prgn.ai/drafts/261128-context-loading-design)
+- [Context-loading design](https://prez.prgn.ai/pvragon/261128-context-loading-design)
 - [Memory audit, draft v0.2](https://prez.prgn.ai/drafts/261128-memory-system-audit)
 - [Ontology assessment, draft v0.3](https://prez.prgn.ai/drafts/261128-ontology-documentation-assessment)
 - [Project foundation plan, v0.4](https://prez.prgn.ai/drafts/261126-project-foundation-plan)

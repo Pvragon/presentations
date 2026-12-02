@@ -159,7 +159,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace, built in three efforts</h1>
   
-  <div class="meta"><span>Draft v0.7.9 · Updated 2026-12-02</span></div>
+  <div class="meta"><span>Draft v0.7.12 · Updated 2026-12-02</span></div>
 </header>
 
 <article>
@@ -217,7 +217,7 @@ because each depends on the one before it.</p>
 <h2>Effort 1 as built</h2>
 <p>Effort 1 loads context without start hooks. Threads load through <code>CLAUDE.md</code> files and <code>@</code> imports. Subagents load
 through a brief that a skill writes. Lessons are found by search. The full design is the context-loading design
-(https://prez.prgn.ai/drafts/261128-context-loading-design).</p>
+(https://prez.prgn.ai/pvragon/261128-context-loading-design).</p>
 <div class="table-scroll narrow"><table>
 <thead>
 <tr>
@@ -320,6 +320,83 @@ through a brief that a skill writes. Lessons are found by search. The full desig
   stays nested, for Claude Code&rsquo;s own template. Lessons carry no <code>version:</code>.</li>
 <li><strong>Agents may still edit lessons directly</strong> with Edit and Write. The guard checks each such write and refuses only a
   problem the write adds. Refusing direct edits waits for Effort 2&rsquo;s cutover.</li>
+</ul>
+<h3>Effort 2 work that Effort 1 already did</h3>
+<p>Commits are in team-lib unless marked &ldquo;agents&rdquo; (Rowan&rsquo;s memory
+repo).</p>
+<div class="table-scroll narrow"><table>
+<thead>
+<tr>
+<th>Effort 2 item</th>
+<th>Done</th>
+<th>Commits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 1: one reader for lessons</td>
+<td>All readers share one parse</td>
+<td>21a8c4c, 52c683e</td>
+</tr>
+<tr>
+<td>Step 1: lessons readers disagreed on</td>
+<td>Repaired</td>
+<td>agents e1fde486a, 42a558b47</td>
+</tr>
+<tr>
+<td>Step 1: rules the import relies on</td>
+<td>In the validator</td>
+<td>21a8c4c, c869dea, f7e9e78, 292b9c9</td>
+</tr>
+<tr>
+<td>Step 1: every lesson checked nightly</td>
+<td><code>flow.memory-valid</code></td>
+<td>934e301</td>
+</tr>
+<tr>
+<td>Step 2: no lesson writer outside <code>ws</code></td>
+<td>Every program moved; gate traces targets</td>
+<td>8a5777b, 58cc462, 70641a7, 13e7b1c</td>
+</tr>
+<tr>
+<td>Step 3: read history counts real use</td>
+<td>Shell reads, renames; upkeep left out</td>
+<td>5f2fabb, 4093fdf</td>
+</tr>
+<tr>
+<td>Step 5: guard refuses lost-write paths</td>
+<td>Write over a lesson, shell writes</td>
+<td>5f6dd1f, 16126f8</td>
+</tr>
+<tr>
+<td>Commits: debrief commits only its own</td>
+<td>Own work in its own commit; other sessions&rsquo; live files left alone</td>
+<td>8693d7a, 5427b0c, 9ec05fe</td>
+</tr>
+<tr>
+<td>Commits: worktree lessons on main</td>
+<td><code>project_memory.sh</code></td>
+<td>b1c9601</td>
+</tr>
+<tr>
+<td>Step 6: commits name their session</td>
+<td>Hook in every workspace repo</td>
+<td>849a25c, c9f27c6</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Step 1</strong> still installs Postgres, writes the templates and rewrites every lesson to its template. The one reader,
+  the repairs and the rules above are its starting point; the rules now also refuse an impossible date, a summary
+  that is not text, workstream fields outside <code>project_</code> lessons, a write that removes a live lesson&rsquo;s <code>**Why:**</code>
+  line and a write that adds a link to a missing lesson.</li>
+<li><strong>Step 2</strong> still covers recent events and current-state; for lessons, the writer gate already fails on any program
+  write outside <code>ws</code>.</li>
+<li><strong>Step 5</strong> still turns the guard&rsquo;s check of direct Edits into a refusal. Write over an existing lesson and shell
+  commands that write a lesson are already refused, because each can drop a concurrent <code>ws</code> write. Step 0&rsquo;s probe
+  that a refusal leads the agent to <code>ws</code> still runs.</li>
+<li><strong>Step 6</strong> can rely on the <code>Claude-Session:</code> line for commits made from 2026-12-02 on; older commits still need the
+  session transcripts.</li>
 </ul>
 <p>Effort 1 hands Effort 2 six things it must keep working:</p>
 <ul>
@@ -519,7 +596,7 @@ the rules and skills own that.</p>
    search runs beside them on recorded queries and is judged there.</li>
 <li><strong>Switch the record to the database.</strong> <code>ws mode postgres</code> makes Postgres the record: every write lands in the
    database first, then in the file, and live search moves to the database in the same switch. The guard starts
-   refusing direct edits, the holding queue and the reconcile function start, and the lost-write check runs nightly.
+   refusing direct Edits (Write over a lesson and shell writes are refused already), the holding queue and the reconcile function start, and the lost-write check runs nightly.
    A rehearsed <code>ws mode files</code> switches back. This step waits until Effort 1 has closed.</li>
 <li><strong>Add the rest of what Graphiti does.</strong> Structured facts carry the dates they were true, and a new value closes
    the old one. Replaced lessons link to what replaced them. One person or company with several names links to one
@@ -857,7 +934,7 @@ even when Effort 2 finds it. Effort 2&rsquo;s steps then start from the repaired
 </ul>
 <h2>Reference, Effort 1: context loading and memory writes</h2>
 <ul>
-<li><strong>Design and build records.</strong> The design page is https://prez.prgn.ai/drafts/261128-context-loading-design. The
+<li><strong>Design and build records.</strong> The design page is https://prez.prgn.ai/pvragon/261128-context-loading-design. The
   decision record is <code>my-lib/runtime/deliverables/261201-hookless-loading-decisions.md</code>, and the build plan with its
   open workstreams is <code>my-lib/runtime/deliverables/261201-hookless-build-plan.md</code>. The memory changes are described in
   <code>my-lib/runtime/.tmp/261201-phase2/261201-for-effort2-what-changed.md</code>.</li>
@@ -1770,9 +1847,10 @@ answer.</p>
   by heading, and &ldquo;rule X&rdquo; is the section that states it. In Effort 3, an ontology term or rule has its own ID, and its
   versions are tracked at that level.</li>
 <li><strong>Each change links to its cause.</strong> A version links to the session that made it, and through it to that
-  session&rsquo;s memories. The <code>Claude-Session</code> commit trailer is on only 12 to 18% of commits since 11/01, so the link
-  comes mainly from the session transcripts, which record each <code>git commit</code> a session ran; the trailer confirms it
-  where present. A lesson&rsquo;s <code>promoted_to:</code> links to the version where it became a rule, and a ruling recorded as a
+  session&rsquo;s memories. The <code>Claude-Session</code> commit trailer was on only 12 to 18% of commits from 11/01 to 12/01, so
+  for those the link comes mainly from the session transcripts, which record each <code>git commit</code> a session ran. Since
+  2026-12-02 a git hook adds the trailer to every commit made in a session, in every workspace repo (team-lib
+  849a25c), so newer commits carry it. A lesson&rsquo;s <code>promoted_to:</code> links to the version where it became a rule, and a ruling recorded as a
   memory links to the change it ordered.</li>
 <li><strong>Agents ask it with its own query.</strong> &ldquo;What did the rule say on 1 August&rdquo; and &ldquo;when and why did it change&rdquo; are
   history queries over central context, beside the memory history. Central-context versions are kept out of
@@ -2022,7 +2100,7 @@ share.</p>
 </ul>
 <h2>Sources</h2>
 <ul>
-<li><a href="https://prez.prgn.ai/drafts/261128-context-loading-design">Context-loading design</a></li>
+<li><a href="https://prez.prgn.ai/pvragon/261128-context-loading-design">Context-loading design</a></li>
 <li><a href="https://prez.prgn.ai/drafts/261128-memory-system-audit">Memory audit, draft v0.2</a></li>
 <li><a href="https://prez.prgn.ai/drafts/261128-ontology-documentation-assessment">Ontology assessment, draft v0.3</a></li>
 <li><a href="https://prez.prgn.ai/drafts/261126-project-foundation-plan">Project foundation plan, v0.4</a></li>
