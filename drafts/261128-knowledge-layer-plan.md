@@ -254,16 +254,16 @@ The files are what every reader reads, so they must always match the record.
 Every gate includes a planted fault that the check must catch. A step is done only when its gate's output is saved
 beside the plan.
 
-| Step | Passes when | Planted fault it must catch | Undo |
+| Step | Passes when | Planted fault | Undo |
 |---|---|---|---|
-| 0 | Every probe recorded | A probe against a broken setup | Nothing to undo |
-| 1 | Readers see no change | A swallowed field | Fixes are git commits |
-| 2 | current-state fully generated | A hand section dropped | Revert the step's commits |
-| 3 | Export equals files | One dropped column | Turn the database off |
-| 4 | Parity, then more found | A ranking change | Nothing live to undo |
-| 5 | Round trip loses nothing | A dropped link | `ws mode files` |
-| 6 | Date queries answer right | A contradicting write | Switch the features off |
-| 7 | Fresh installs work | A missing prerequisite | Not published |
+| 0 | Probes recorded | Broken setup | None needed |
+| 1 | Readers unchanged | Swallowed field | Git commits |
+| 2 | Full render | Dropped section | Revert commits |
+| 3 | Export = files | Dropped column | Database off |
+| 4 | Parity, more found | Changed ranking | None live |
+| 5 | Lossless round trip | Dropped link | `ws mode files` |
+| 6 | Dates answer right | Contradiction | Features off |
+| 7 | Fresh installs | Missing prerequisite | Not published |
 
 ### Effort 2 is done when two weeks pass with nothing lost
 
