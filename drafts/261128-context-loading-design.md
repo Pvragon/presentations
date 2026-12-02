@@ -165,7 +165,7 @@ Every agent starts in exactly one of these. A blind judge is the eighth case. It
 
 Claude Code's own auto-memory loads the agent's memory index, `agents/rowan-anicca/memory/MEMORY.md`, at every start whose launch folder is my-lib, `~/ai-workspace` or `agents/rowan-anicca`. It reaches them through links named `~/.claude/projects/<folder>/memory`, which point at the agent's memory folder. Subagents started from those folders receive it too. The index is about 20.7k characters: the Hot, Critical and New tables, roughly 85 rows of one-line lesson summaries. Starts in other folders do not get it.
 
-The design decision was that a start loads where memory lives, how it is tagged and the search line, and never rows. That decision does not hold for those starts. Jaime is deciding what to do about it. Whether the token totals for those starts include this block is not confirmed.
+The design decision was that a start loads where memory lives, how it is tagged and the search line, and never rows. This index is a deliberate exception (Jaime, 2026-12-01). The rule against rows is about topic memory: lessons are found by search when a task needs them. The index is temporal memory. It ranks lessons by recent use, so it carries what the agent needs to know right now, given the work of the last few days, so it keeps loading at those starts. Whether the token totals for those starts include this block is not confirmed.
 
 ### Tokens per start
 
