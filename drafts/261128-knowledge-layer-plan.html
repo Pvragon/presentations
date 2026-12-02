@@ -318,8 +318,9 @@ through a brief that a skill writes. Lessons are found by search. The full desig
   the old read hook used. Eval runs no longer count as reads.</li>
 <li><strong>The frontmatter is flat.</strong> Fields that sat only in a nested <code>metadata:</code> block moved to the top level; only <code>type</code>
   stays nested, for Claude Code&rsquo;s own template. Lessons carry no <code>version:</code>.</li>
-<li><strong>Agents may still edit lessons directly</strong> with Edit and Write. The guard checks each such write and refuses only a
-  problem the write adds. Refusing direct edits waits for Effort 2&rsquo;s cutover.</li>
+<li><strong>Agents may still edit lessons directly</strong> with Edit, and create one with Write. The guard checks each such write
+  and refuses only a problem the write adds. It refuses a Write over an existing lesson and a shell command that writes
+  a lesson, because each can drop a concurrent <code>ws</code> write. Refusing direct Edits waits for Effort 2&rsquo;s cutover.</li>
 </ul>
 <h3>Effort 2 work that Effort 1 already did</h3>
 <p>Commits are in team-lib unless marked &ldquo;agents&rdquo; (Rowan&rsquo;s memory

@@ -83,8 +83,9 @@ Effort 1 also changed how memory files are written and ranked:
   the old read hook used. Eval runs no longer count as reads.
 - **The frontmatter is flat.** Fields that sat only in a nested `metadata:` block moved to the top level; only `type`
   stays nested, for Claude Code's own template. Lessons carry no `version:`.
-- **Agents may still edit lessons directly** with Edit and Write. The guard checks each such write and refuses only a
-  problem the write adds. Refusing direct edits waits for Effort 2's cutover.
+- **Agents may still edit lessons directly** with Edit, and create one with Write. The guard checks each such write
+  and refuses only a problem the write adds. It refuses a Write over an existing lesson and a shell command that writes
+  a lesson, because each can drop a concurrent `ws` write. Refusing direct Edits waits for Effort 2's cutover.
 
 ### Effort 2 work that Effort 1 already did
 
