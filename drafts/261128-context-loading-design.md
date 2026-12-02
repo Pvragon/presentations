@@ -135,7 +135,7 @@ Four rules keep the loading from repeating itself.
 
 - **One home per rule.** The shared core, the personal layer and my-lib's rules are generated renderings of one source. They never overlap, and the builder refuses a rendering that would repeat another.
 - **Static files.** A rules file and its imports change only when a rule changes. Content that changes daily never flows through them.
-- **One exception to the exclusion ban.** Claude Code can exclude a rules file from loading. The workspace allows that in one case. People without the ai-workspace also work in a team repo, so the repo keeps its own copy of the core, or they would get no rules at all. On a machine that has the ai-workspace, the folder walk also reaches `projects/CLAUDE.md` and would load the core a second time. So that machine's settings for the repo exclude `projects/CLAUDE.md`, and the core loads once. An audit reports any other exclusion.
+- **Excluding a rules file: one allowed case.** Claude Code can exclude a rules file from loading. The workspace allows that in one case. People without the ai-workspace also work in a team repo, so the repo keeps its own copy of the core, or they would get no rules at all. On a machine that has the ai-workspace, the folder walk also reaches `projects/CLAUDE.md` and would load the core a second time. So that machine's settings for the repo exclude `projects/CLAUDE.md`, and the core loads once. An audit reports any other exclusion.
 - **Built-in subagent types load no rules files.** Explore, Plan and web-fetch start without any `CLAUDE.md`. When workspace rules matter, use a general-purpose subagent.
 
 ### The seven starting contexts
