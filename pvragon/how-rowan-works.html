@@ -810,6 +810,7 @@
             .controls { bottom: 14px; padding: 0 14px; }
             .btn { padding: 9px 20px; font-size: 0.9rem; }
             .logo-watermark { display: none !important; } /* collides with controls at this size */
+            .flow-row { flex-wrap: wrap; justify-content: center; }
         }
 
         /* PHONE in actual LANDSCAPE — short vertical viewport (~393px),
@@ -951,7 +952,7 @@
                 </div>
                 <div class="memory-item">
                     <i class="fa-solid fa-folder-tree"></i>
-                    <div class="item-text"><strong>No hook adds context</strong> &mdash; the shared rules, the agent's identity and each project's own lens arrive through instruction files and imports that load as the session starts; a subagent gets a brief built by a skill.</div>
+                    <div class="item-text"><strong>Loaded from files</strong> &mdash; rules, identity and project lens arrive through instruction files and imports; a subagent gets a brief from a skill.</div>
                 </div>
             </div>
         </div>
@@ -1020,15 +1021,15 @@
                 </div>
                 <div class="memory-item">
                     <i class="fa-solid fa-table-list"></i>
-                    <div class="item-text"><strong>MEMORY.md index</strong> &mdash; auto-loaded at the start of a session in the workspace folders, but <strong>character-budgeted</strong>: a Hot band plus a Cold band, with the low-relevance tail rolled off to an archive index. Bounded no matter how large the corpus grows.</div>
+                    <div class="item-text"><strong>MEMORY.md index</strong> &mdash; auto-loaded at session start in the workspace folders and <strong>character-budgeted</strong>: Hot and Cold bands, with the tail rolled off to an archive.</div>
                 </div>
                 <div class="memory-item">
                     <i class="fa-solid fa-broom"></i>
-                    <div class="item-text"><strong>Curated, not accumulated</strong> &mdash; wrong facts get corrected in place; everything is git-versioned. Lessons are written through one command, <code>ws</code>, and a guard refuses a write that breaks the shared rules.</div>
+                    <div class="item-text"><strong>Curated in place</strong> &mdash; wrong facts are corrected in place and everything is git-versioned. One command, <code>ws</code>, writes lessons.</div>
                 </div>
                 <div class="memory-item">
                     <i class="fa-solid fa-wave-square"></i>
-                    <div class="item-text"><strong>Ranked by a two-strength model</strong> &mdash; storage strength never decays, retrieval strength does, and the decay rate itself slows with <em>spaced</em> reuse. The read counts live in one table that a nightly job rebuilds from the session transcripts, not in the lessons. Nothing is ever deleted; only how expensive it is to reach.</div>
+                    <div class="item-text"><strong>Ranked by a two-strength model</strong> &mdash; retrieval strength decays and slows with <em>spaced</em> reuse. A nightly job rebuilds the read counts from transcripts. Nothing is deleted; it only gets costlier to reach.</div>
                 </div>
             </div>
         </div>
