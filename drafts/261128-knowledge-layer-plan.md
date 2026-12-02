@@ -226,7 +226,7 @@ The files are what every reader reads, so they must always match the record.
    packages, hold them back from routine upgrades, and run them as a service. Write the memory schema in LinkML, with
    T1 and T2 as separate kinds, a template for each memory kind, and a file form for each new kind of data. Rewrite
    every lesson once to its template, and give the 110 lessons that record a replacement in a nonstandard `status:`
-   the one encoding the database loads. This starts after the file-memory thread's repairs.
+   the one encoding the database loads. This builds on the file-memory thread's repairs, which have landed.
 2. **Finish `ws` in files mode.** Add commands for recent events and current-state. Move every writer of recent
    events and current-state onto them, including the skills and scripts that still write short-term files directly.
    The current-state renderer then only reads, and generates the whole file.
@@ -835,12 +835,13 @@ The options considered for backing up the database through GitHub:
 - **Step 1, install, templates and file fixes.** Install, `initdb`, the service, `IgnorePkg`, peer authentication and
   the socket-only check. The LinkML schema covers every census field, the record kinds, the memory templates and the
   file forms; the generated rules file feeds `memory_validate.py`, whose self-check still passes. `ws` learns to
-  render a lesson from its template. Step 1 starts after the file-memory thread has merged the six frontmatter
-  readers into one parse function in `memory_validate.py` and repaired the lessons on which the old readers
-  disagreed. That thread builds its repair list by running the readers' comparison over every lesson, which also
-  catches the two summaries with escaped arrows (`feedback_never-write-to-samsara.md`,
-  `feedback_resume-commands-in-slash-format-never-terminal.md`). The 109 lessons with no `aka:` list are all
-  superseded, and the validator exempts superseded lessons.
+  render a lesson from its template. Step 1 builds on the file-memory thread's repairs, which have landed. All six
+  frontmatter readers now use one parse function in `memory_validate.py` (team-lib `21a8c4c`). It rejects duplicate
+  keys, nested blocks, list items that are not text, fields hidden in another field's value, and a workstream status
+  outside `project_` lessons. The 21 lessons on which the old readers disagreed are repaired (agents `e1fde486a`).
+  The 8 lessons that carried a workstream status
+  outside `project_` lost it (agents `42a558b47`). The 109 lessons with no `aka:` list are all superseded, and the
+  validator exempts superseded lessons.
   - **The rewrite.** Every lesson is rewritten once to its template by `ws`. A per-file test compares the one parse
     function's view of the lesson before and after, and fails on any difference. Five random cases are checked before
     each batch.
