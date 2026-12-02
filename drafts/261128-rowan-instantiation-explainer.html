@@ -197,8 +197,11 @@ by searching memory. A domain used by one project lives in that project, and mov
 second project needs it.</p>
 <h2>Work threads</h2>
 <p>A thread in my-lib, team-lib, a project or the personal folder loads the rules for that folder, the identity, the
-domain catalogs, the output style, and the key lessons of any domain the project declares. A project also imports its
-own memory index, because it is small. Rowan&rsquo;s full memory index is not loaded at start. Memory is found by search.</p>
+domain catalogs, the output style, and the key lessons of any domain the project declares. Claude Code&rsquo;s auto-memory
+also loads Rowan&rsquo;s memory index (<code>MEMORY.md</code>) at the start of any session in <code>~/ai-workspace</code>, my-lib, agents,
+personal, team-lib or beneath them, subagents included. That index lists topic lessons ranked by recent use, and Jaime
+chose this on purpose: it is one of two surfaces beside search. Projects such as Deckwright and ridecare-main load their
+own memory index instead. A lesson&rsquo;s full text is found by search.</p>
 <p>A persona thread, such as the CFO persona, is an ordinary thread plus the persona&rsquo;s skill.</p>
 <h2>Subagents</h2>
 <p>A subagent starts from a brief its parent builds with the <code>brief-subagent</code> skill. The brief opens with a marker line
@@ -253,8 +256,9 @@ one tool, skill or activity becomes that thing&rsquo;s own behaviour automatical
 </tr>
 </tbody>
 </table></div>
-<p>Every new lesson must carry the jobs and domains it serves and an <code>aka:</code> line of everyday words. A guard on memory
-writes refuses a lesson with a missing tag or an unknown domain.</p>
+<p>Every new lesson must carry the jobs and domains it serves and an <code>aka:</code> line of everyday words. Lessons are written
+with the <code>ws</code> command, and a write guard checks every lesson write, refusing one with a missing tag or an unknown
+domain.</p>
 <h2>Each session loads maps at start and opens files later</h2>
 <div class="table-scroll narrow"><table>
 <thead>
@@ -281,7 +285,7 @@ writes refuses a lesson with a missing tag or an unknown domain.</p>
 <td>Any other domain&rsquo;s key lessons</td>
 </tr>
 <tr>
-<td>The project&rsquo;s memory index, in a project</td>
+<td>Rowan&rsquo;s memory index, or the project&rsquo;s own index</td>
 <td>Any project memory file</td>
 </tr>
 </tbody>

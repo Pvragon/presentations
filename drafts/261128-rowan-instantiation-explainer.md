@@ -65,8 +65,11 @@ second project needs it.
 ## Work threads
 
 A thread in my-lib, team-lib, a project or the personal folder loads the rules for that folder, the identity, the
-domain catalogs, the output style, and the key lessons of any domain the project declares. A project also imports its
-own memory index, because it is small. Rowan's full memory index is not loaded at start. Memory is found by search.
+domain catalogs, the output style, and the key lessons of any domain the project declares. Claude Code's auto-memory
+also loads Rowan's memory index (`MEMORY.md`) at the start of any session in `~/ai-workspace`, my-lib, agents,
+personal, team-lib or beneath them, subagents included. That index lists topic lessons ranked by recent use, and Jaime
+chose this on purpose: it is one of two surfaces beside search. Projects such as Deckwright and ridecare-main load their
+own memory index instead. A lesson's full text is found by search.
 
 A persona thread, such as the CFO persona, is an ordinary thread plus the persona's skill.
 
@@ -122,8 +125,9 @@ one tool, skill or activity becomes that thing's own behaviour automatically. An
 | One project's rule | A line in that project's `PROJECT-T3-LENS.md` |
 | A rule for every project | Part of the shared core |
 
-Every new lesson must carry the jobs and domains it serves and an `aka:` line of everyday words. A guard on memory
-writes refuses a lesson with a missing tag or an unknown domain.
+Every new lesson must carry the jobs and domains it serves and an `aka:` line of everyday words. Lessons are written
+with the `ws` command, and a write guard checks every lesson write, refusing one with a missing tag or an unknown
+domain.
 
 ## Each session loads maps at start and opens files later
 
@@ -133,7 +137,7 @@ writes refuses a lesson with a missing tag or an unknown domain.
 | Identity | Any context file a domain index lists |
 | Both domain catalogs | The full text of any memory, found by search |
 | Key lessons of the project's declared domains | Any other domain's key lessons |
-| The project's memory index, in a project | Any project memory file |
+| Rowan's memory index, or the project's own index | Any project memory file |
 
 Before planning, a rule at the top of the core sends the agent to the `recall-memory` skill, which searches memory and
 opens every lesson that overlaps the task. A domain with 40 files costs 40 short lines at start, and its files open
