@@ -275,14 +275,16 @@ Current measurement, 2026-12-01 (evening), on the finished system. The start arm
 
 Earlier measurements:
 
-| Measure | 2026-12-01 07:00, before the line | 2026-12-01 16:39, line at system level | 2026-12-01 evening, finished system |
+| Measure | 07:00 | 16:39 | Evening |
 |---|---|---|---|
-| All, of 112 | 81 | not run | 99 |
-| First message of a thread, of 48 | 43 | 44 | 44 |
+| All, of 112 | 81 | n/a | 99 |
+| Openers, of 48 | 43 | 44 | 44 |
 | Mid-task, of 48 | 22 | 34 | 39 |
-| Runs that searched memory, of 96 | 76 | 96 | 96 |
-| Runs that opened the lessons they found, of 96 | 47 | 63 | 85 |
-| Runs that applied a lesson without opening it | 27 | 18 | 5 |
+| Searched, of 96 | 76 | 96 | 96 |
+| Opened, of 96 | 47 | 63 | 85 |
+| Applied unopened | 27 | 18 | 5 |
+
+The columns are three runs on 2026-12-01: 07:00 before the system-level line, 16:39 with the line, and the evening run on the finished system. "Opened" counts runs that opened the lessons they found. "Applied unopened" counts runs that applied a lesson without opening it. Openers are first messages of a thread, and the 16:39 run did not cover subagents.
 
 The 07:00 baseline ran three arms (briefed subagents, and starts without the line in two folders); the two later columns run the start arms with the line. The 16:39 study and the evening run use the same start arms: 78 of 96 then, 83 of 96 now. That difference is inside the noise floor, so the finished system holds and probably improved, but the gain is not shown. One signal clears the floor: agents now open the lessons they find in 85 of 96 runs, against 63 of 96.
 
