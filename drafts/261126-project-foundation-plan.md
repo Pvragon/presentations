@@ -10,6 +10,8 @@ status: draft
 
 # Every project runs on the workspace core
 
+**As built (2026-12-01).** This is the plan as written on 2026-11-26; the figures below are historical. Every project now loads the shared core (v3.2.6) plus its own lens: personal projects through `projects/CLAUDE.md`, team repos through an in-repo copy, with no lens hook. The "Use" measure below reads the lesson access fields, which no longer sit in lesson files: they live in the access table `agents/rowan-anicca/runtime/state/memory-access.json`, filled nightly from the session transcripts. Current design: https://prez.prgn.ai/drafts/261128-context-loading-design.
+
 ## Most project work runs without the full core today
 
 **Only 4 of 31 project folders load the full operating core.** Deckwright, the two Mahjong repos and ridecare-main

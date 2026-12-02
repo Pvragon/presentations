@@ -1,7 +1,7 @@
 ---
 template: plan
 version: 1.0.2
-summary: "How an agent in the ai-workspace starts already knowing how to work there, with no start hooks: what each of the seven starts loads and from which files, how identity, domains and memory recall reach it, how a subagent is briefed, what each start costs in tokens, how recall performs, and what still falls short. Written for any reader of the team or public ai-workspace, as a companion to workspace-reference.md section 10b."
+summary: "How an agent in the ai-workspace starts already knowing how to work there, with no hook adding context: what each of the seven starts loads and from which files, how identity, domains and memory recall reach it, how a subagent is briefed, what each start costs in tokens, how recall performs, and what still falls short. Written for any reader of the team or public ai-workspace, as a companion to workspace-reference.md section 10b."
 created: 2026-11-28
 last_updated: 2026-12-01
 maintainer: rowan-anicca
@@ -155,7 +155,7 @@ Every agent starts in exactly one of these. A blind judge is the eighth case. It
 | Always-on session | my-lib | my-lib rules | Yes | Both |
 | Nightly memory session | the agent's folder | Core | Yes | Both |
 
-- **Domain catalogs in a team-repo thread.** The core imports only the team-lib catalog. On a machine with the personal layer, `~/.claude/CLAUDE.md` loads it in every start, and it imports the library catalog, so Jaime's team-repo threads get both. The team repos' current main cores carry no catalog import of their own, so a teammate's machine gets the team-lib catalog only once the core merge lands.
+- **Domain catalogs in a team-repo thread.** The core imports only the team-lib catalog. On a machine with the personal layer, `~/.claude/CLAUDE.md` loads it in every start, and it imports the library catalog, so Jaime's team-repo threads get both. A team repo's in-repo core carries the team-lib catalog inlined, with no import, so a teammate's machine gets it too.
 - **Identity** arrives through one import in the user's `~/.claude/CLAUDE.md`, so any session started under the home folder receives it once, including subagents and script workers. The chat voice arrives through the output style, which threads load.
 - **A script worker started with `--setting-sources project,local`** skips the user's settings, so it gets no output style and no user skills. It still loads the home folder's `CLAUDE.md`, so it keeps the identity, the rules and the personal layer.
 - **The always-on and nightly sessions** each start through a skill that carries that session's own steps. Nothing else is special about them.
@@ -186,7 +186,7 @@ Input tokens in the first request of each start. "Worker, no user settings" is a
 
 - Deckwright and ridecare-main each carry about 8 KB (roughly 2,000 tokens) of domain key-lesson imports.
 - Each domain a project declares adds that domain's key lessons, about 3,000 tokens for a full set of 30.
-- The team-repo thread is the largest for two reasons. Its in-repo core is still an older, longer copy until its rebuild is merged, and it declares three domains (billing, third-party data and echo1), so it imports three sets of key lessons.
+- The team-repo thread is the largest for two reasons. It declares three domains (billing, third-party data and echo1), so it imports three sets of key lessons. The team-repo total of 58,002 does not reflect the lean v3.2.6 copy of ridecare-main's core.
 - The always-on and nightly rows include the text of the skill that starts each session.
 
 ### Identity
@@ -369,5 +369,5 @@ brief goes without the "Who I am" section, and workspace facts name the working 
 - **Mid-thread recall.** A short question asked partway through a thread was the weakest shape in the earlier eval: the matching lesson was applied in 14 of 24 sonnet runs and 8 of 24 haiku runs. The system-level recall line raised mid-task application from 17 to 34 of 48 runs. It reaches only sessions started by the workspace's launch commands, not a bare `claude` or a headless `claude -p` job, and the standing eval has not been rerun with it.
 - **Search misses.** In the latest eval, 4 of 31 misses were a search that ran without listing the lesson, and 6 were a lesson listed but not opened. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project's own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.
 - **Built-in subagent types load no rules files,** and nothing depends on them. A standing rule sends work that needs the rules to a general-purpose subagent, which loads them, and the built-in types are used only for read-only lookups and page fetches.
-- **A team repo's copy of the core can lag** until its rebuild branch is merged, and then lacks the newest rules. An agent working there is told: the memory search prints one line when the repo's copy is older than the current core, and the copy's own rules carry the same check for machines without the search. In testing, all 8 runs told the user.
+- **A team repo's copy of the core can lag** after a rules change until the nightly rebuild's branch is merged, and then lacks the newest rules. An agent working there is told: the memory search prints one line when the repo's copy is older than the current core, and the copy's own rules carry the same check for machines without the search. In testing, all 8 runs told the user.
 - **The listing budget.** The skills list has a fixed character budget. At the 200,000-token window the briefing skill fits with a few hundred characters to spare.

@@ -159,7 +159,7 @@
   </div>
   <h1>How each session gets <span class="accent">its context</span></h1>
   
-  <div class="meta"><span>Version 1.0.1</span><span>Updated 2026-12-01</span></div>
+  <div class="meta"><span>Version 1.0.2</span><span>Updated 2026-12-01</span></div>
 </header>
 
 <article>
@@ -341,7 +341,7 @@ rules load.</p>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Domain catalogs in a team-repo thread.</strong> The core imports only the team-lib catalog. On a machine with the personal layer, <code>~/.claude/CLAUDE.md</code> loads it in every start, and it imports the library catalog, so Jaime&rsquo;s team-repo threads get both. The team repos&rsquo; current main cores carry no catalog import of their own, so a teammate&rsquo;s machine gets the team-lib catalog only once the core merge lands.</li>
+<li><strong>Domain catalogs in a team-repo thread.</strong> The core imports only the team-lib catalog. On a machine with the personal layer, <code>~/.claude/CLAUDE.md</code> loads it in every start, and it imports the library catalog, so Jaime&rsquo;s team-repo threads get both. A team repo&rsquo;s in-repo core carries the team-lib catalog inlined, with no import, so a teammate&rsquo;s machine gets it too.</li>
 <li><strong>Identity</strong> arrives through one import in the user&rsquo;s <code>~/.claude/CLAUDE.md</code>, so any session started under the home folder receives it once, including subagents and script workers. The chat voice arrives through the output style, which threads load.</li>
 <li><strong>A script worker started with <code>--setting-sources project,local</code></strong> skips the user&rsquo;s settings, so it gets no output style and no user skills. It still loads the home folder&rsquo;s <code>CLAUDE.md</code>, so it keeps the identity, the rules and the personal layer.</li>
 <li><strong>The always-on and nightly sessions</strong> each start through a skill that carries that session&rsquo;s own steps. Nothing else is special about them.</li>
@@ -416,7 +416,7 @@ rules load.</p>
 <ul>
 <li>Deckwright and ridecare-main each carry about 8 KB (roughly 2,000 tokens) of domain key-lesson imports.</li>
 <li>Each domain a project declares adds that domain&rsquo;s key lessons, about 3,000 tokens for a full set of 30.</li>
-<li>The team-repo thread is the largest for two reasons. Its in-repo core is still an older, longer copy until its rebuild is merged, and it declares three domains (billing, third-party data and echo1), so it imports three sets of key lessons.</li>
+<li>The team-repo thread is the largest for two reasons. It declares three domains (billing, third-party data and echo1), so it imports three sets of key lessons. The team-repo total of 58,002 does not reflect the lean v3.2.6 copy of ridecare-main&rsquo;s core.</li>
 <li>The always-on and nightly rows include the text of the skill that starts each session.</li>
 </ul>
 <h3>Identity</h3>
@@ -690,7 +690,7 @@ brief goes without the &ldquo;Who I am&rdquo; section, and workspace facts name 
 <li><strong>Mid-thread recall.</strong> A short question asked partway through a thread was the weakest shape in the earlier eval: the matching lesson was applied in 14 of 24 sonnet runs and 8 of 24 haiku runs. The system-level recall line raised mid-task application from 17 to 34 of 48 runs. It reaches only sessions started by the workspace&rsquo;s launch commands, not a bare <code>claude</code> or a headless <code>claude -p</code> job, and the standing eval has not been rerun with it.</li>
 <li><strong>Search misses.</strong> In the latest eval, 4 of 31 misses were a search that ran without listing the lesson, and 6 were a lesson listed but not opened. The search prints every result that scores at least 40% of the best one, never fewer than 5 or more than 25, which reaches the 10th to 17th places where missed lessons ranked in testing. A brief still carries the best 15. The project&rsquo;s own name is down-weighted, and every lesson has a plain summary and an aka: line. Searching by meaning rather than shared words is planned with the database memory search.</li>
 <li><strong>Built-in subagent types load no rules files,</strong> and nothing depends on them. A standing rule sends work that needs the rules to a general-purpose subagent, which loads them, and the built-in types are used only for read-only lookups and page fetches.</li>
-<li><strong>A team repo&rsquo;s copy of the core can lag</strong> until its rebuild branch is merged, and then lacks the newest rules. An agent working there is told: the memory search prints one line when the repo&rsquo;s copy is older than the current core, and the copy&rsquo;s own rules carry the same check for machines without the search. In testing, all 8 runs told the user.</li>
+<li><strong>A team repo&rsquo;s copy of the core can lag</strong> after a rules change until the nightly rebuild&rsquo;s branch is merged, and then lacks the newest rules. An agent working there is told: the memory search prints one line when the repo&rsquo;s copy is older than the current core, and the copy&rsquo;s own rules carry the same check for machines without the search. In testing, all 8 runs told the user.</li>
 <li><strong>The listing budget.</strong> The skills list has a fixed character budget. At the 200,000-token window the briefing skill fits with a few hundred characters to spare.</li>
 </ul>
 </article>

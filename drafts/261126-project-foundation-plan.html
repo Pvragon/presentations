@@ -163,6 +163,7 @@
 </header>
 
 <article>
+<p><strong>As built (2026-12-01).</strong> This is the plan as written on 2026-11-26; the figures below are historical. Every project now loads the shared core (v3.2.6) plus its own lens: personal projects through <code>projects/CLAUDE.md</code>, team repos through an in-repo copy, with no lens hook. The &ldquo;Use&rdquo; measure below reads the lesson access fields, which no longer sit in lesson files: they live in the access table <code>agents/rowan-anicca/runtime/state/memory-access.json</code>, filled nightly from the session transcripts. Current design: https://prez.prgn.ai/drafts/261128-context-loading-design.</p>
 <h2>Most project work runs without the full core today</h2>
 <p class="callout"><strong>Only 4 of 31 project folders load the full operating core.</strong> Deckwright, the two Mahjong repos and ridecare-main
 carry a generated core (version 2.20.1, current). Three long-run projects carry lr5&rsquo;s shorter 11k-character extract.

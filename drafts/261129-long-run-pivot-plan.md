@@ -161,7 +161,7 @@ project, project memory, `new-project` and the audit.
 
 The gate is the workspace changes Jaime named on 11/29:
 
-- **The context-loading build** (design v0.3.2): the probes, the assembler, the function vocabulary and domain
+- **The context-loading build** (design v0.3.2 when written; built as v1.0.2 without the assembler): the probes, the assembler, the function vocabulary and domain
   folders, the memory writers and the wiring into every caller, including long-run's `briefs.py`. The architect,
   builders and checker are instances whose context comes from the assembler, so long-run cannot be built on lr5's own
   context slots.
@@ -263,6 +263,6 @@ the pivot. The context-loading design and the foundation plan need updating to m
 - The round-three assessments: `my-lib/runtime/.tmp/261126-lr5-assessment-rowan-r3.md` and
   `261126-ponytail-lr5-round3.md`.
 - The orchestration rules: `skills/long-run/references/research/261126-orchestration-design-rules.md`.
-- The context-loading design v0.3.2, the knowledge-layer plan v0.5 and the project foundation plan v0.4, all in
+- The context-loading design (v0.3.2 when written, now v1.0.2), the knowledge-layer plan v0.5 and the project foundation plan v0.4, all in
   `my-lib/runtime/deliverables/`.
 - The lr5 module index, `skills/long-run/scripts/lr5/index.md`; line counts are as of 2026-11-29.

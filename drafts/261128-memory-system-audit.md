@@ -56,7 +56,7 @@ Measured on 2026-11-28 from `agents/rowan-anicca/memory/` by
 | Files with structured supersession | 0 |
 | Files tagged with functions or domains | 33 |
 
-The access counts come from a hook that counts file reads, so a memory found by grep and never opened counts as
+The access counts came from a hook that counted file reads (as built, 2026-12-01: that hook is gone; a nightly pass counts reads and edits from the session transcripts into the access table, and one day of use produces 1,392 unique lesson tool calls, 504 of them outside eval runs). A memory found by grep and never opened counts as
 unread. "Never opened" overstates how many memories go unused, though not by enough to change the picture.
 
 Four hygiene faults:
@@ -252,9 +252,7 @@ point in two directions.
   superseded or current) while the files stay where they are. Links use names, so nothing breaks.
 
 The cost is a schema, a validator and a migration of the existing frontmatter, done by script, with relations added
-as the dream wake reads files. The validator is new work: today the `allow_memory_writes` hook only approves memory
-writes and checks nothing. The context-loading design already plans to make it check tags at write time; it would
-check against the schema instead.
+as the dream wake reads files. As built (2026-12-01), the memory write hook (`allow_memory_writes`) validates every lesson write through one shared validation function, and `ws` is the one command that writes lessons. A schema would extend that function.
 
 ## Memory and the ontology path share one pattern
 

@@ -240,7 +240,7 @@ extraction cost.</p>
 </tr>
 </tbody>
 </table></div>
-<p>The access counts come from a hook that counts file reads, so a memory found by grep and never opened counts as
+<p>The access counts came from a hook that counted file reads (as built, 2026-12-01: that hook is gone; a nightly pass counts reads and edits from the session transcripts into the access table, and one day of use produces 1,392 unique lesson tool calls, 504 of them outside eval runs). A memory found by grep and never opened counts as
 unread. &ldquo;Never opened&rdquo; overstates how many memories go unused, though not by enough to change the picture.</p>
 <p>Four hygiene faults:</p>
 <ul>
@@ -479,9 +479,7 @@ point in two directions.</p>
   superseded or current) while the files stay where they are. Links use names, so nothing breaks.</li>
 </ul>
 <p>The cost is a schema, a validator and a migration of the existing frontmatter, done by script, with relations added
-as the dream wake reads files. The validator is new work: today the <code>allow_memory_writes</code> hook only approves memory
-writes and checks nothing. The context-loading design already plans to make it check tags at write time; it would
-check against the schema instead.</p>
+as the dream wake reads files. As built (2026-12-01), the memory write hook (<code>allow_memory_writes</code>) validates every lesson write through one shared validation function, and <code>ws</code> is the one command that writes lessons. A schema would extend that function.</p>
 <h2>Memory and the ontology path share one pattern</h2>
 <p>The ontology assessment from earlier today reaches the same architecture for a different kind of knowledge: plain
 files in git are the record, a typed schema says what fields mean, and everything else is generated and checked.</p>
