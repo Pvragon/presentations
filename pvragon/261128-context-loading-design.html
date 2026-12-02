@@ -159,7 +159,7 @@
   </div>
   <h1>How each session gets <span class="accent">its context</span></h1>
   
-  <div class="meta"><span>Version 1.0.3</span><span>Updated 2026-12-01</span></div>
+  <div class="meta"><span>Version 1.0.4</span><span>Updated 2026-12-01</span></div>
 </header>
 
 <article>
@@ -507,55 +507,12 @@ task&rsquo;s words are in that field. The eval has 16 distinct tasks (6 thread o
 </tbody>
 </table></div>
 <p>Earlier measurements:</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Measure</th>
-<th>07:00</th>
-<th>16:39</th>
-<th>Evening</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>All, of 112</td>
-<td>81</td>
-<td>n/a</td>
-<td>99</td>
-</tr>
-<tr>
-<td>Openers, of 48</td>
-<td>43</td>
-<td>44</td>
-<td>44</td>
-</tr>
-<tr>
-<td>Mid-task, of 48</td>
-<td>22</td>
-<td>34</td>
-<td>39</td>
-</tr>
-<tr>
-<td>Searched, of 96</td>
-<td>76</td>
-<td>96</td>
-<td>96</td>
-</tr>
-<tr>
-<td>Opened, of 96</td>
-<td>47</td>
-<td>63</td>
-<td>85</td>
-</tr>
-<tr>
-<td>Applied unopened</td>
-<td>27</td>
-<td>18</td>
-<td>5</td>
-</tr>
-</tbody>
-</table></div>
-<p>The columns are three runs on 2026-12-01: 07:00 before the system-level line, 16:39 with the line, and the evening run on the finished system. &ldquo;Opened&rdquo; counts runs that opened the lessons they found. &ldquo;Applied unopened&rdquo; counts runs that applied a lesson without opening it. Openers are first messages of a thread, and the 16:39 run did not cover subagents.</p>
+<ul>
+<li><strong>07:00, before the system-level line.</strong> All 81 of 112. Openers 43 of 48. Mid-task 22 of 48. Searched 76 of 96. Opened 47 of 96. Applied unopened 27.</li>
+<li><strong>16:39, with the line.</strong> All not run. Openers 44 of 48. Mid-task 34 of 48. Searched 96 of 96. Opened 63 of 96. Applied unopened 18.</li>
+<li><strong>Evening, finished system.</strong> All 99 of 112. Openers 44 of 48. Mid-task 39 of 48. Searched 96 of 96. Opened 85 of 96. Applied unopened 5.</li>
+</ul>
+<p>These are three runs on 2026-12-01. &ldquo;Opened&rdquo; counts runs that opened the lessons they found. &ldquo;Applied unopened&rdquo; counts runs that applied a lesson without opening it. Openers are first messages of a thread, and the 16:39 run did not cover subagents.</p>
 <p>The 07:00 baseline ran three arms (briefed subagents, and starts without the line in two folders); the two later columns run the start arms with the line. The 16:39 study and the evening run use the same start arms: 78 of 96 then, 83 of 96 now. That difference is inside the noise floor, so the finished system holds and probably improved, but the gain is not shown. One signal clears the floor: agents now open the lessons they find in 85 of 96 runs, against 63 of 96.</p>
 <p>Four of the 13 misses are searches that ran without finding the lesson, 7 are lessons opened but not applied and 2 are lessons found but not opened. Eight of the 13 are one mid-task task, which scores 0 of 8 because two of Jaime&rsquo;s lessons conflict. One says to count mana-making lands as ramp, a later one says never to. The runs that cite the later ruling are scored as misses. It needs a ruling from Jaime, and it is a content question, not a recall miss. Without that task the start arms score 83 of 88.</p>
 <p>The target is 100% for every shape. Recall below 100% is a known gap, carried in the backlog as <code>my-lib/backlog/261201-recall-targets-below-100.md</code>.</p>
