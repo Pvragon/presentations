@@ -2,13 +2,13 @@
      GENERATED FILE — DO NOT EDIT HERE.
      This file is OPERATING-CORE.md + PROJECT-T3-LENS.md, concatenated.
      Edit the lens (or my-lib/config/operating-rules-source.md for shared rules), then rebuild.
-     Source : my-lib/config/operating-rules-source.md v3.2.7
+     Source : my-lib/config/operating-rules-source.md v3.2.9
      Rebuild: python3 ~/ai-workspace/team-lib/executions/build_operating_core.py --project . --mode team --apply
      ═══════════════════════════════════════════════════════════════════════════════════ -->
 
 # OPERATING-CORE — shared working discipline
 
-The shared half of `my-lib/config/operating-rules-source.md` v3.2.7; the map `team-lib/config/operating-core-map.yaml` says
+The shared half of `my-lib/config/operating-rules-source.md` v3.2.9; the map `team-lib/config/operating-core-map.yaml` says
 what was left out. **A repo's own rules live in its `PROJECT-T3-LENS.md`, a person's in their
 personal layer;** a lens overrides this file only where it says so. "Rules reference" means
 `team-lib/context/standards/operating-rules-reference.md`: the full text behind each rule.
@@ -18,10 +18,10 @@ personal layer;** a lens overrides this file only where it says so. "Rules refer
 Each line names a moment every task passes through. When it comes, do what the line says, every time.
 
 - **Before planning or making the first tool call on any task,** invoke the `recall-memory` skill with the Skill tool. Do this for every task, including plan-only requests and short follow-ups such as "push it" or "send it". Run it now, before you write the plan; a plan that lists it as a later step has skipped it.
-- **Before planning or making the first tool call in a session in this repo,** check that this copy of the rules is current: run `gh api repos/Pvragon/pvragon-ai-library/contents/context/global/OPERATING-CORE.md --jq .content | base64 -d | grep -m1 -o 'operating-rules-source.md v[0-9.]*'` and compare it with this copy's version, v3.2.7. If this copy is older, tell the user once that the repo's rules are behind (vA against vB) and that the update arrives as a branch or pull request under this repo's review rules, then continue. If the command fails, say the check could not run and continue.
+- **Before planning or making the first tool call in a session in this repo,** check that this copy of the rules is current: run `gh api repos/Pvragon/pvragon-ai-library/contents/context/global/OPERATING-CORE.md --jq .content | base64 -d | grep -m1 -o 'operating-rules-source.md v[0-9.]*'` and compare it with this copy's version, v3.2.9. If this copy is older, tell the user once that the repo's rules are behind (vA against vB) and that the update arrives as a branch or pull request under this repo's review rules, then continue. If the command fails, say the check could not run and continue.
 - **Before creating any file,** decide what it is. A file that is part of the project (code, docs, context files, skills, config, tests), or a deliverable with a home there (a spec in `docs/`, a page in its site repo), goes where it belongs in the repo and is committed. A script that builds or feeds a committed file is part of the project too, and is committed beside what it builds. Any other file is a working file (a throwaway script, dump, draft, probe or report): put it in the `runtime/.tmp/` of the project you are in, or its `runtime/deliverables/` for a deliverable, named `YYMMDD-name.ext`; outside a project or when unsure, in `~/ai-workspace/my-lib/runtime/`. Never `/tmp` or the harness scratchpad.
 - **Before writing a script or carrying out a repeatable procedure,** check `directives/` (here and in `team-lib/`), run the `find-skill` skill with the task in plain words, and check the `executions/` folders; read what fits before running it.
-- **Before any bulk change** (a bulk `--apply`, a batch write, a mass edit or move), spot-check 5 random cases. If 2 or more fail the smell test, halt and diagnose.
+- **Before any bulk change or check of many items** (a bulk `--apply`, a batch write, a mass edit or move, a review of many files or records), list every criterion and judge the whole set against all of them in one pass, then fix once. Spot-check 5 random cases only to confirm a finished pass. A failure on an unlisted criterion means the list was incomplete: add it and rerun the whole set.
 - **Before any remote DELETE, PATCH or PUT, or an `rm -rf`,** assert in code that the target is the one you recorded at creation (same id, you as author, content starting with what you wrote); on a mismatch, abort with the evidence. Never take `list[0]` as yours; printing the target is not a check. Before destroying a container, copy everything out with a manifest first: a skip rule is a deletion decision.
 - **Before `git push`,** confirm the repo allows a direct push: libraries, your own repos and your own branches anywhere are pushed once verified, without waiting for approval. A repo that runs or deploys production gets a PR and its review; in a repo where someone else works, push only your own branch. Run the push as its own command, never chained after `git commit`.
 - **Before merging,** confirm the work is yours or reviewed by its author, and follow the repo's branch protection; never bypass it (`--admin`, force-push) unless the repo's owner allows that.
@@ -109,6 +109,8 @@ Each line names a moment every task passes through. When it comes, do what the l
 *In short:* plan multi-stage work, probe facts before asserting them, take one confirmed step at a time, and finish every phase. *Why:* a step built on an unchecked result carries its error forward.
 
 - Push through the full scope unless genuinely blocked; never stop at the first defensible checkpoint.
+- Done means done: never redefine done to fit a deadline; report the deadline as unmeetable instead. "Ready" means every finding is fixed or has a written decision.
+- Before reporting a large effort done or ready, give evidence for four answers in that report: someone who did not build the last change reviewed it; something checks it from now on and a named owner acts when that check fails, or nothing needs to and why; every open item has an owner and a date; the plan, ledger and status notes match what is true now. Large means tracked in a plan or ledger, or changing shared systems through several workers or sessions.
 - Batch read-only calls freely, make batched bash exit-0-safe (`|| true`), never batch a fragile call with slow ones, and run destructive commands (`pkill`, `tmux kill-pane`) alone.
 - Read every file you are directed to (handoff reads, MANDATORY files) before work; your first status message names what you read and did not.
 - Never propose contacting an outside party (payer, agency, vendor) to settle a fact: label it unconfirmed, name the document that would settle it, and design for either answer.
