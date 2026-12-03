@@ -159,7 +159,7 @@
   </div>
   <h1>One knowledge layer for the AI workspace, built in three efforts</h1>
   
-  <div class="meta"><span>Draft v0.7.12 · Updated 2026-12-02</span></div>
+  <div class="meta"><span>Draft v0.7.13 · Updated 2026-12-02</span></div>
 </header>
 
 <article>
@@ -193,7 +193,7 @@ because each depends on the one before it.</p>
 <tr>
 <td>2. Memory in a database</td>
 <td>Search, history, dates</td>
-<td>Next</td>
+<td>Paused (12/02)</td>
 </tr>
 <tr>
 <td>3. Ontologies</td>
@@ -213,6 +213,10 @@ because each depends on the one before it.</p>
   memories linked to those terms.</li>
 <li><strong>Effort 2&rsquo;s first five steps (0 to 4) can run while Effort 1 finishes its watch.</strong> They add a database beside the
   files and change nothing that Effort 1&rsquo;s checks measure. The cutover (step 5) waits until Effort 1 has closed.</li>
+<li><strong>Effort 2 is paused (Jaime, 12/02).</strong> Standardizing the form of every file kind, then ontology and logic, come first:
+  the memory corpus is about to change shape (the lesson template, workstream files as short cards), and building the
+  database now would mean migrating it twice. The restructured order and layers are being drafted in session
+  261128-ontology-tools-assessment-8. Effort 2&rsquo;s design below stays as the parked design.</li>
 </ul>
 <h2>Effort 1 as built</h2>
 <p>Effort 1 loads context without start hooks. Threads load through <code>CLAUDE.md</code> files and <code>@</code> imports. Subagents load
@@ -417,6 +421,8 @@ repo).</p>
   lesson. It is the yardstick for Effort 2&rsquo;s search.</li>
 </ul>
 <h2>Effort 2: Memory moves into a database with search and history</h2>
+<p><strong>Paused (Jaime, 12/02).</strong> This section is the parked design. Step 8 (templates for every file kind) moves to the
+standardization effort that now comes first.</p>
 <h3>What Effort 2 adds</h3>
 <p>Effort 2 makes each search find more, and gives memory a sense of time. It does not make an agent decide to search;
 the rules and skills own that.</p>
@@ -610,7 +616,8 @@ the rules and skills own that.</p>
    into a small set of kinds; it is read-only and finishes before step 1 builds the renderer and validator, so they fit
    every kind. Then each kind gets a template and its writers move onto the renderer. Rules files, skills and context
    files are templated before step 6 starts, because central context over time splits them by section. The other
-   kinds are templated beside steps 2 to 7, and none of this holds up the cutover.</li>
+   kinds are templated beside steps 2 to 7, and none of this holds up the cutover. With Effort 2 paused (12/02), this
+   work moves to the standardization effort that now comes first.</li>
 </ol>
 <h3>Each step&rsquo;s gate, and how it is undone</h3>
 <p>Every gate includes a planted fault that the check must catch. A step is done only when its gate&rsquo;s output is saved
@@ -794,7 +801,7 @@ even when Effort 2 finds it. Effort 2&rsquo;s steps then start from the repaired
 <tbody>
 <tr>
 <td>Build order</td>
-<td>Three efforts, in order (11/29)</td>
+<td>In order (11/29); Effort 2 paused (12/02)</td>
 </tr>
 <tr>
 <td>Record</td>

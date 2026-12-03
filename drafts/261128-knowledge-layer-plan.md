@@ -28,7 +28,7 @@ because each depends on the one before it.
 | Effort | What it gives | Status |
 |---|---|---|
 | 1. Context everywhere | The right context per start | Built; close-out watch |
-| 2. Memory in a database | Search, history, dates | Next |
+| 2. Memory in a database | Search, history, dates | Paused (12/02) |
 | 3. Ontologies | Checked terms and rules | After Effort 2 |
 
 - **Effort 1** gave every thread and subagent the rules, identity and memory it needs, on today's files. It also gave
@@ -41,6 +41,10 @@ because each depends on the one before it.
   memories linked to those terms.
 - **Effort 2's first five steps (0 to 4) can run while Effort 1 finishes its watch.** They add a database beside the
   files and change nothing that Effort 1's checks measure. The cutover (step 5) waits until Effort 1 has closed.
+- **Effort 2 is paused (Jaime, 12/02).** Standardizing the form of every file kind, then ontology and logic, come first:
+  the memory corpus is about to change shape (the lesson template, workstream files as short cards), and building the
+  database now would mean migrating it twice. The restructured order and layers are being drafted in session
+  261128-ontology-tools-assessment-8. Effort 2's design below stays as the parked design.
 
 ## Effort 1 as built
 
@@ -135,6 +139,9 @@ Effort 1 hands Effort 2 six things it must keep working:
   lesson. It is the yardstick for Effort 2's search.
 
 ## Effort 2: Memory moves into a database with search and history
+
+**Paused (Jaime, 12/02).** This section is the parked design. Step 8 (templates for every file kind) moves to the
+standardization effort that now comes first.
 
 ### What Effort 2 adds
 
@@ -287,7 +294,8 @@ The files are what every reader reads, so they must always match the record.
    into a small set of kinds; it is read-only and finishes before step 1 builds the renderer and validator, so they fit
    every kind. Then each kind gets a template and its writers move onto the renderer. Rules files, skills and context
    files are templated before step 6 starts, because central context over time splits them by section. The other
-   kinds are templated beside steps 2 to 7, and none of this holds up the cutover.
+   kinds are templated beside steps 2 to 7, and none of this holds up the cutover. With Effort 2 paused (12/02), this
+   work moves to the standardization effort that now comes first.
 
 ### Each step's gate, and how it is undone
 
@@ -405,7 +413,7 @@ even when Effort 2 finds it. Effort 2's steps then start from the repaired files
 
 | Decision | Ruling |
 |---|---|
-| Build order | Three efforts, in order (11/29) |
+| Build order | In order (11/29); Effort 2 paused (12/02) |
 | Record | Memory in Postgres, definitions in git (11/29) |
 | Memory mode | Files or database, permanent choice |
 | `ws` | The workspace command; one writer (12/01) |

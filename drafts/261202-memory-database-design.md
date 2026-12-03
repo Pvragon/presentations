@@ -17,6 +17,9 @@ build order and each step's checks are in the [knowledge-layer plan](https://pre
 and how an agent gets its starting context is in the
 [context-loading design](https://prez.prgn.ai/pvragon/261128-context-loading-design).
 
+**Paused (Jaime, 2026-12-02).** The memory database waits until every file kind has a template and the ontology and
+logic layers are piloted, because the memory corpus is about to change shape.
+
 Today memory runs in files mode, and `ws` has five lesson operations and `validate`. The database, the other `ws`
 operations, the templates and the new search are designed and not yet built.
 
