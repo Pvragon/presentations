@@ -198,7 +198,7 @@ def commander_block(rank, name, prints):
       <p class="detail">{text_with_pips(n['detail'])}</p>
     </div>
   </div>
-  <details class="prints"><summary>All {len(prints)} paper printings · {arts} unique art{'s' if arts != 1 else ''}</summary><div class="gallery">{''.join(gallery)}</div></details>
+  <details class="prints" open><summary>{len(prints)} paper printing{'s' if len(prints) != 1 else ''} · {arts} unique art{'s' if arts != 1 else ''}</summary><div class="gallery">{''.join(gallery)}</div></details>
 </article>"""
 
 
@@ -211,13 +211,14 @@ HUB_SVG = """
   <circle class="hub" cx="380" cy="235" r="96"/>
   <text class="hub-t" x="380" y="215" text-anchor="middle">Life-gain hub</text>
   <text class="hub-s" x="380" y="243" text-anchor="middle">about 12 cards</text>
-  <text class="hub-s" x="380" y="265" text-anchor="middle">7 converters + 2 loop pieces</text>
+  <text class="hub-s" x="380" y="265" text-anchor="middle">7 converters</text>
+  <text class="hub-s" x="380" y="285" text-anchor="middle">2 loop pieces</text>
   <g class="spoke"><rect x="40" y="55" width="220" height="80" rx="10"/><text x="150" y="88" text-anchor="middle" class="sp-t">Creatures entering</text><text x="150" y="114" text-anchor="middle" class="sp-s">42 drain cards · 24 gain life</text></g>
   <g class="spoke"><rect x="500" y="55" width="220" height="80" rx="10"/><text x="610" y="88" text-anchor="middle" class="sp-t">Attacking</text><text x="610" y="114" text-anchor="middle" class="sp-s">37 drain cards · 13 gain life</text></g>
   <g class="spoke"><rect x="270" y="385" width="220" height="80" rx="10"/><text x="380" y="418" text-anchor="middle" class="sp-t">Every-turn clocks</text><text x="380" y="444" text-anchor="middle" class="sp-s">32 drain cards · 13 gain life</text></g>
   <g class="spoke opt"><rect x="20" y="330" width="200" height="80" rx="10"/><text x="120" y="363" text-anchor="middle" class="sp-t">Recursion (option)</text><text x="120" y="389" text-anchor="middle" class="sp-s">46 cards · 24 gain life</text></g>
-  <g class="ring"><rect x="560" y="300" width="180" height="58" rx="10"/><text x="650" y="324" text-anchor="middle" class="sp-t">Amplifiers</text><text x="650" y="345" text-anchor="middle" class="sp-s">4 echo and doubling cards</text></g>
-  <g class="ring"><rect x="560" y="372" width="180" height="58" rx="10"/><text x="650" y="396" text-anchor="middle" class="sp-t">Finishers</text><text x="650" y="417" text-anchor="middle" class="sp-s">loop, halve-and-echo, X drain</text></g>
+  <g class="ring"><rect x="530" y="292" width="215" height="62" rx="10"/><text x="637" y="317" text-anchor="middle" class="sp-t">Amplifiers</text><text x="637" y="340" text-anchor="middle" class="sp-s">4 echo and doubling cards</text></g>
+  <g class="ring"><rect x="530" y="368" width="215" height="62" rx="10"/><text x="637" y="393" text-anchor="middle" class="sp-t">Finishers</text><text x="637" y="416" text-anchor="middle" class="sp-s">loop, halve-echo, X drain</text></g>
 </svg>"""
 
 
@@ -282,7 +283,7 @@ CSS = """
 html,body{margin:0;overflow-x:hidden;max-width:100%}
 img{max-width:100%;height:auto;display:block}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
-.wrap{max-width:1080px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) 64px;display:grid;gap:48px}
+.wrap{max-width:1080px;margin:0 auto;padding:72px max(16px,env(safe-area-inset-left,0px)) 64px;display:grid;gap:48px}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(34px,6vw,58px)} h2{font-size:clamp(24px,3.2vw,31px)} h3{font-size:21px}
 p{margin:0;max-width:72ch}
@@ -364,7 +365,7 @@ def build():
 </div></section>
 <section aria-labelledby="cmdr-h">
   <h2 id="cmdr-h"><span class="sn">1</span> Choosing the commander</h2>
-  <p>Five finalists, ranked by my read of strength and fit. The two value engines draw the most; The Frightful Four fits the play pattern best; Nazar and Tivash need the life-gain hub to work. Whichever four are not chosen can still go in the 99. Open each card's printings to see every paper version and its art.</p>
+  <p>Five finalists, ranked by my read of strength and fit. The two value engines draw the most; The Frightful Four fits the play pattern best; Nazar and Tivash need the life-gain hub to work. Whichever four are not chosen can still go in the 99. Every paper printing of each card is shown under it, with its art and artist.</p>
   {blocks}
   <details class="box"><summary class="eyebrow">Considered and cut, with the reasons</summary><ul class="cut">{cut}</ul></details>
 </section>
