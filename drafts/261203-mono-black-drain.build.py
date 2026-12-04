@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ---
 # template: page-builder
-# version: 0.1.0
+# version: 0.1.1
 # summary: "Builds the draft prez page for Jaime's mono-black full-table drain Commander deck: section 1 the five commander finalists with every paper printing (images embedded), section 2 the hub-and-spoke strategy with card counts. Sections 3-4 are placeholders."
 # created: 2026-12-03
 # last_updated: 2026-12-03
