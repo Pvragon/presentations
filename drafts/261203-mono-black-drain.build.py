@@ -116,19 +116,24 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def pip(sym):
+    """One mana symbol: black pips dark, Phyrexian black as a wider dark pill, the rest grey."""
+    if sym == "B":
+        return '<i class="pip pb">B</i>'
+    if sym in ("B/P", "P/B"):
+        return '<i class="pip pb wide" title="Phyrexian black: B or 2 life">B/P</i>'
+    return f'<i class="pip{" wide" if len(sym) > 1 else ""}">{esc(sym)}</i>'
+
+
 def pips(cost):
-    out = []
-    for sym in re.findall(r"\{([^}]+)\}", cost or ""):
-        cls = "pb" if sym == "B" else ""
-        out.append(f'<i class="pip {cls}">{esc(sym)}</i>')
-    return "".join(out)
+    return "".join(pip(sym) for sym in re.findall(r"\{([^}]+)\}", cost or ""))
 
 
 def text_with_pips(t):
     parts = []
     for line in (t or "").split("\n"):
         line = esc(line)
-        line = re.sub(r"\{([^}]+)\}", lambda m: f'<i class="pip {"pb" if m.group(1) == "B" else ""}">{m.group(1)}</i>', line)
+        line = re.sub(r"\{([^}]+)\}", lambda m: pip(m.group(1)), line)
         parts.append(f"<p>{line}</p>")
     return "".join(parts)
 
@@ -227,7 +232,7 @@ def commander_block(rank, name, prints):
     for p in prints:
         b = f"{slug(name)}-{p['set']}-{slug(p['collector_number'])}"
         gallery.append(
-            f'<figure class="print"><img loading="lazy" src="{image(p["normal"], b + "-normal.jpg")}" '
+            f'<figure class="print"><img src="{image(p["normal"], b + "-normal.jpg")}" '
             f'alt="{esc(name)}, {esc(p["set_name"])} {esc(p["collector_number"])}">'
             f'<figcaption><b>{esc(p["set_name"])}</b> #{esc(p["collector_number"])}<br>'
             f'{esc(p["released_at"])} · {esc(variant(p))}<br><span class="price">{esc(price_text(p))}</span><br><span>Art: {esc(p.get("artist") or "")}</span></figcaption></figure>')
@@ -344,7 +349,7 @@ header,section{display:grid;gap:16px;min-width:0}
 .meta,.note{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .sn{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:6px;background:var(--accent);color:#fff;font-size:.8em;margin-right:.3em}
 .pip{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--pip-ink);background:var(--pip-c);margin-left:2px;vertical-align:middle}
-.pip.pb{background:var(--pip-b)}
+.pip.pb{background:var(--pip-b)} .pip.wide{width:auto;padding:0 5px;border-radius:9px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
 .fig{background:var(--surface);padding:14px 16px;display:grid;gap:2px;align-content:start}
 .fig b{font-family:var(--display);font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
@@ -402,7 +407,7 @@ def excluded_section():
         d = data[name]
         img = image(d["normal"], f"excl-{slug(name)}-normal.jpg")
         tag = '<span class="tag t99">In the 99</span>' if status == "99" else '<span class="tag tout">Out</span>'
-        cards.append(f'<figure class="excl"><img loading="lazy" src="{img}" alt="{esc(d["name"])}">'
+        cards.append(f'<figure class="excl"><img src="{img}" alt="{esc(d["name"])}">'
                      f'<figcaption>{tag}<b>{esc(d["name"].split(" // ")[0])}</b> <span class="cost">{pips(d["mana_cost"])}</span>'
                      f'<span class="why">{text_with_pips(reason)[3:-4]}</span></figcaption></figure>')
     n99 = sum(1 for _, s, _ in EXCLUDED if s == "99")
@@ -455,7 +460,8 @@ def build():
 
 
 def self_check():
-    ok = pips("{3}{B}{B}").count('class="pip pb"') == 2 and pips("{3}{B}").count("pip") == 2
+    ok = pips("{3}{B}{B}").count('class="pip pb"') == 2 and pips("{3}{B}").count("<i") == 2
+    ok &= "wide" in pips("{B/P}") and "wide" not in pips("{4}")
     ok &= slug("Nazar, the Velvet Fang") == "nazar-the-velvet-fang"
     ok &= variant({"set": "dft", "border_color": "borderless", "frame_effects": ["inverted"]}) == "borderless"
     ok &= variant({"set": "c21", "border_color": "black", "frame_effects": ["extendedart"]}) == "extended art"
