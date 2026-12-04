@@ -1,0 +1,363 @@
+{
+ "The Speed Demon": [
+  {
+   "set": "dft",
+   "set_name": "Aetherdrift",
+   "collector_number": "105",
+   "released_at": "2025-02-14",
+   "artist": "Helge C. Balzer",
+   "illustration_id": "ca311196-f5c9-4181-9707-affe6858f756",
+   "frame_effects": [
+    "legendary"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "expansion",
+   "mana_cost": "{3}{B}{B}",
+   "type_line": "Legendary Creature \u2014 Demon",
+   "oracle_text": "Flying, trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nAt the beginning of your end step, you draw X cards and lose X life, where X is your speed.",
+   "power": "5",
+   "toughness": "5",
+   "normal": "https://cards.scryfall.io/normal/front/6/2/62242a80-0444-4a0e-a868-97eabcc77648.jpg?1783907890",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/6/2/62242a80-0444-4a0e-a868-97eabcc77648.jpg?1783907890",
+   "uri": "https://scryfall.com/card/dft/105/the-speed-demon"
+  },
+  {
+   "set": "dft",
+   "set_name": "Aetherdrift",
+   "collector_number": "339",
+   "released_at": "2025-02-14",
+   "artist": "CatDirty",
+   "illustration_id": "6f6f7616-22e9-4f8c-bca6-2bdf1af15a25",
+   "frame_effects": [
+    "legendary",
+    "inverted"
+   ],
+   "border_color": "borderless",
+   "full_art": false,
+   "promo": false,
+   "set_type": "expansion",
+   "mana_cost": "{3}{B}{B}",
+   "type_line": "Legendary Creature \u2014 Demon",
+   "oracle_text": "Flying, trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nAt the beginning of your end step, you draw X cards and lose X life, where X is your speed.",
+   "power": "5",
+   "toughness": "5",
+   "normal": "https://cards.scryfall.io/normal/front/6/c/6c4045e7-6d2c-4ef9-922e-3681fa820c4b.jpg?1783907814",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/6/c/6c4045e7-6d2c-4ef9-922e-3681fa820c4b.jpg?1783907814",
+   "uri": "https://scryfall.com/card/dft/339/the-speed-demon"
+  },
+  {
+   "set": "dft",
+   "set_name": "Aetherdrift",
+   "collector_number": "453",
+   "released_at": "2025-02-14",
+   "artist": "Helge C. Balzer",
+   "illustration_id": "ca311196-f5c9-4181-9707-affe6858f756",
+   "frame_effects": [
+    "legendary",
+    "inverted"
+   ],
+   "border_color": "yellow",
+   "full_art": false,
+   "promo": false,
+   "set_type": "expansion",
+   "mana_cost": "{3}{B}{B}",
+   "type_line": "Legendary Creature \u2014 Demon",
+   "oracle_text": "Flying, trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nAt the beginning of your end step, you draw X cards and lose X life, where X is your speed.",
+   "power": "5",
+   "toughness": "5",
+   "normal": "https://cards.scryfall.io/normal/front/d/a/da8a7c1f-9d05-4a4c-bdf2-cd9ee7ed18a5.jpg?1783907781",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/d/a/da8a7c1f-9d05-4a4c-bdf2-cd9ee7ed18a5.jpg?1783907781",
+   "uri": "https://scryfall.com/card/dft/453/the-speed-demon"
+  },
+  {
+   "set": "dft",
+   "set_name": "Aetherdrift",
+   "collector_number": "538",
+   "released_at": "2025-02-14",
+   "artist": "CatDirty",
+   "illustration_id": "6f6f7616-22e9-4f8c-bca6-2bdf1af15a25",
+   "frame_effects": [
+    "legendary",
+    "inverted"
+   ],
+   "border_color": "borderless",
+   "full_art": false,
+   "promo": false,
+   "set_type": "expansion",
+   "mana_cost": "{3}{B}{B}",
+   "type_line": "Legendary Creature \u2014 Demon",
+   "oracle_text": "Flying, trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nAt the beginning of your end step, you draw X cards and lose X life, where X is your speed.",
+   "power": "5",
+   "toughness": "5",
+   "normal": "https://cards.scryfall.io/normal/front/3/6/36bd51bd-e451-4f1d-af19-bb777ec1a85c.jpg?1783907758",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/3/6/36bd51bd-e451-4f1d-af19-bb777ec1a85c.jpg?1783907758",
+   "uri": "https://scryfall.com/card/dft/538/the-speed-demon"
+  },
+  {
+   "set": "pdft",
+   "set_name": "Aetherdrift Promos",
+   "collector_number": "105p",
+   "released_at": "2025-02-14",
+   "artist": "Helge C. Balzer",
+   "illustration_id": "ca311196-f5c9-4181-9707-affe6858f756",
+   "frame_effects": [
+    "legendary"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": true,
+   "set_type": "promo",
+   "mana_cost": "{3}{B}{B}",
+   "type_line": "Legendary Creature \u2014 Demon",
+   "oracle_text": "Flying, trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nAt the beginning of your end step, you draw X cards and lose X life, where X is your speed.",
+   "power": "5",
+   "toughness": "5",
+   "normal": "https://cards.scryfall.io/normal/front/7/0/70d5cfb8-db30-4610-9dd4-a834f5b68056.jpg?1783907643",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/7/0/70d5cfb8-db30-4610-9dd4-a834f5b68056.jpg?1783907643",
+   "uri": "https://scryfall.com/card/pdft/105p/the-speed-demon"
+  },
+  {
+   "set": "pdft",
+   "set_name": "Aetherdrift Promos",
+   "collector_number": "105s",
+   "released_at": "2025-02-14",
+   "artist": "Helge C. Balzer",
+   "illustration_id": "ca311196-f5c9-4181-9707-affe6858f756",
+   "frame_effects": [
+    "legendary"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": true,
+   "set_type": "promo",
+   "mana_cost": "{3}{B}{B}",
+   "type_line": "Legendary Creature \u2014 Demon",
+   "oracle_text": "Flying, trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nAt the beginning of your end step, you draw X cards and lose X life, where X is your speed.",
+   "power": "5",
+   "toughness": "5",
+   "normal": "https://cards.scryfall.io/normal/front/1/c/1c01f39f-0d69-4d4e-8afe-117b5763352c.jpg?1783907643",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/1/c/1c01f39f-0d69-4d4e-8afe-117b5763352c.jpg?1783907643",
+   "uri": "https://scryfall.com/card/pdft/105s/the-speed-demon"
+  },
+  {
+   "set": "adft",
+   "set_name": "Aetherdrift Art Series",
+   "collector_number": "18",
+   "released_at": "2025-02-14",
+   "artist": "Helge C. Balzer",
+   "illustration_id": null,
+   "frame_effects": null,
+   "border_color": "borderless",
+   "full_art": false,
+   "promo": false,
+   "set_type": "memorabilia",
+   "mana_cost": null,
+   "type_line": "Card // Card",
+   "oracle_text": null,
+   "power": null,
+   "toughness": null,
+   "normal": "https://cards.scryfall.io/normal/front/5/b/5bcdab3a-fa9f-4a06-8024-7e8bf20ba05a.jpg?1783907575",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/5/b/5bcdab3a-fa9f-4a06-8024-7e8bf20ba05a.jpg?1783907575",
+   "uri": "https://scryfall.com/card/adft/18/the-speed-demon-the-speed-demon"
+  }
+ ],
+ "Erebos, God of the Dead": [
+  {
+   "set": "ths",
+   "set_name": "Theros",
+   "collector_number": "85",
+   "released_at": "2013-09-27",
+   "artist": "Peter Mohrbacher",
+   "illustration_id": "dc8dd3ab-523a-4026-b095-b006b0e9e234",
+   "frame_effects": [
+    "enchantment"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "expansion",
+   "mana_cost": "{3}{B}",
+   "type_line": "Legendary Enchantment Creature \u2014 God",
+   "oracle_text": "Indestructible\nAs long as your devotion to black is less than five, Erebos isn't a creature. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\nYour opponents can't gain life.\n{1}{B}, Pay 2 life: Draw a card.",
+   "power": "5",
+   "toughness": "7",
+   "normal": "https://cards.scryfall.io/normal/front/d/0/d0787e1f-0b75-44ab-a8fd-90358906a787.jpg?1783939779",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/d/0/d0787e1f-0b75-44ab-a8fd-90358906a787.jpg?1783939779",
+   "uri": "https://scryfall.com/card/ths/85/erebos-god-of-the-dead"
+  },
+  {
+   "set": "sld",
+   "set_name": "Secret Lair Drop",
+   "collector_number": "74",
+   "released_at": "2020-02-14",
+   "artist": "Jason A. Engle",
+   "illustration_id": "581d3e93-5863-4d9f-b7c5-422078a4693d",
+   "frame_effects": [
+    "enchantment",
+    "legendary",
+    "showcase",
+    "inverted"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "box",
+   "mana_cost": "{3}{B}",
+   "type_line": "Legendary Enchantment Creature \u2014 God",
+   "oracle_text": "Indestructible\nAs long as your devotion to black is less than five, Erebos isn't a creature. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\nYour opponents can't gain life.\n{1}{B}, Pay 2 life: Draw a card.",
+   "power": "5",
+   "toughness": "7",
+   "normal": "https://cards.scryfall.io/normal/front/a/c/ac8bdb4c-2d68-4cb4-904f-1649427751dc.jpg?1783931362",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/a/c/ac8bdb4c-2d68-4cb4-904f-1649427751dc.jpg?1783931362",
+   "uri": "https://scryfall.com/card/sld/74/erebos-god-of-the-dead"
+  }
+ ],
+ "The Frightful Four": [
+  {
+   "set": "msc",
+   "set_name": "Marvel Super Heroes Commander",
+   "collector_number": "44",
+   "released_at": "2026-06-26",
+   "artist": "Bj\u00f6rn Barends",
+   "illustration_id": "ec013184-f28a-4535-b1c8-51ca047ce239",
+   "frame_effects": [
+    "legendary"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "commander",
+   "mana_cost": "{3}{B}",
+   "type_line": "Legendary Creature \u2014 Villain",
+   "oracle_text": "Menace\nWhenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
+   "power": "4",
+   "toughness": "4",
+   "normal": "https://cards.scryfall.io/normal/front/3/e/3e792132-de96-47aa-bcd5-58f1e9be5932.jpg?1783903286",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/3/e/3e792132-de96-47aa-bcd5-58f1e9be5932.jpg?1783903286",
+   "uri": "https://scryfall.com/card/msc/44/the-frightful-four"
+  },
+  {
+   "set": "msc",
+   "set_name": "Marvel Super Heroes Commander",
+   "collector_number": "349",
+   "released_at": "2026-06-26",
+   "artist": "Bj\u00f6rn Barends",
+   "illustration_id": "ec013184-f28a-4535-b1c8-51ca047ce239",
+   "frame_effects": [
+    "legendary",
+    "extendedart"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "commander",
+   "mana_cost": "{3}{B}",
+   "type_line": "Legendary Creature \u2014 Villain",
+   "oracle_text": "Menace\nWhenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
+   "power": "4",
+   "toughness": "4",
+   "normal": "https://cards.scryfall.io/normal/front/9/4/94130947-f325-46d1-bf71-7ca8e4a5fa91.jpg?1783903163",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/9/4/94130947-f325-46d1-bf71-7ca8e4a5fa91.jpg?1783903163",
+   "uri": "https://scryfall.com/card/msc/349/the-frightful-four"
+  }
+ ],
+ "Nazar, the Velvet Fang": [
+  {
+   "set": "j25",
+   "set_name": "Foundations Jumpstart",
+   "collector_number": "43",
+   "released_at": "2024-11-15",
+   "artist": "KiKi",
+   "illustration_id": "70c2952a-6f05-4248-8f23-36785424fba7",
+   "frame_effects": [
+    "legendary"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "draft_innovation",
+   "mana_cost": "{3}{B}",
+   "type_line": "Legendary Creature \u2014 Vampire Warlock",
+   "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever you gain life, put a feeding counter on Nazar.\nWhenever Nazar attacks, you may remove three feeding counters from it. If you do, you draw three cards and you lose 3 life.",
+   "power": "3",
+   "toughness": "3",
+   "normal": "https://cards.scryfall.io/normal/front/7/4/743f4b46-c04d-4431-9510-bc84726d7fd2.jpg?1783908857",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/7/4/743f4b46-c04d-4431-9510-bc84726d7fd2.jpg?1783908857",
+   "uri": "https://scryfall.com/card/j25/43/nazar-the-velvet-fang"
+  }
+ ],
+ "Tivash, Gloom Summoner": [
+  {
+   "set": "c21",
+   "set_name": "Commander 2021",
+   "collector_number": "45",
+   "released_at": "2021-04-23",
+   "artist": "Kieran Yanner",
+   "illustration_id": "b3f9b2ed-af0d-4c46-a197-eac32bfa1921",
+   "frame_effects": [
+    "legendary"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "commander",
+   "mana_cost": "{4}{B}",
+   "type_line": "Legendary Creature \u2014 Human Warlock",
+   "oracle_text": "Lifelink\nAt the beginning of your end step, if you gained life this turn, you may pay X life, where X is the amount of life you gained this turn. If you do, create an X/X black Demon creature token with flying.",
+   "power": "4",
+   "toughness": "4",
+   "normal": "https://cards.scryfall.io/normal/front/e/3/e3b2a152-7bb9-495d-ac84-516097754137.jpg?1783927596",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/e/3/e3b2a152-7bb9-495d-ac84-516097754137.jpg?1783927596",
+   "uri": "https://scryfall.com/card/c21/45/tivash-gloom-summoner"
+  },
+  {
+   "set": "c21",
+   "set_name": "Commander 2021",
+   "collector_number": "372",
+   "released_at": "2021-04-23",
+   "artist": "Kieran Yanner",
+   "illustration_id": "b3f9b2ed-af0d-4c46-a197-eac32bfa1921",
+   "frame_effects": [
+    "legendary",
+    "extendedart"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "commander",
+   "mana_cost": "{4}{B}",
+   "type_line": "Legendary Creature \u2014 Human Warlock",
+   "oracle_text": "Lifelink\nAt the beginning of your end step, if you gained life this turn, you may pay X life, where X is the amount of life you gained this turn. If you do, create an X/X black Demon creature token with flying.",
+   "power": "4",
+   "toughness": "4",
+   "normal": "https://cards.scryfall.io/normal/front/8/9/8916186d-a613-4ca1-8490-79550a5d25dd.jpg?1783927462",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/8/9/8916186d-a613-4ca1-8490-79550a5d25dd.jpg?1783927462",
+   "uri": "https://scryfall.com/card/c21/372/tivash-gloom-summoner"
+  },
+  {
+   "set": "j22",
+   "set_name": "Jumpstart 2022",
+   "collector_number": "476",
+   "released_at": "2022-12-02",
+   "artist": "Kieran Yanner",
+   "illustration_id": "b3f9b2ed-af0d-4c46-a197-eac32bfa1921",
+   "frame_effects": [
+    "legendary"
+   ],
+   "border_color": "black",
+   "full_art": false,
+   "promo": false,
+   "set_type": "draft_innovation",
+   "mana_cost": "{4}{B}",
+   "type_line": "Legendary Creature \u2014 Human Warlock",
+   "oracle_text": "Lifelink\nAt the beginning of your end step, if you gained life this turn, you may pay X life, where X is the amount of life you gained this turn. If you do, create an X/X black Demon creature token with flying.",
+   "power": "4",
+   "toughness": "4",
+   "normal": "https://cards.scryfall.io/normal/front/f/9/f930f102-ad69-4b70-ae0f-641f5c05f40c.jpg?1783918979",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/f/9/f930f102-ad69-4b70-ae0f-641f5c05f40c.jpg?1783918979",
+   "uri": "https://scryfall.com/card/j22/476/tivash-gloom-summoner"
+  }
+ ]
+}
