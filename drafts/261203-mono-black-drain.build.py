@@ -133,12 +133,33 @@ def load_printings():
                 rows.append({k: c.get(k) for k in ("set", "set_name", "collector_number", "released_at", "artist",
                                                    "illustration_id", "frame_effects", "border_color", "full_art",
                                                    "promo", "set_type", "mana_cost", "type_line", "oracle_text",
-                                                   "power", "toughness")}
+                                                   "power", "toughness", "prices", "finishes")}
                             | {"normal": iu["normal"], "art_crop": iu["art_crop"],
                                "uri": (c.get("scryfall_uri") or "").split("?")[0]})
             keep[n] = rows
         DATA_JSON.write_text(json.dumps(keep, indent=1))
     return json.loads(DATA_JSON.read_text())
+
+
+PRICE_DATE = "2026-12-04"
+
+
+def price_text(p):
+    """Scryfall prices (TCGplayer market, USD) for one printing, by finish."""
+    pr = p.get("prices") or {}
+    fin = p.get("finishes") or []
+    bits = []
+    for key, label, finish in (("usd", "", "nonfoil"), ("usd_foil", "foil ", "foil"), ("usd_etched", "etched ", "etched")):
+        if pr.get(key):
+            bits.append(f"{label}${pr[key]}")
+        elif finish in fin:
+            bits.append(f"{label}no price".strip())
+    return " · ".join(bits) or "no price"
+
+
+def cheapest(prints):
+    vals = [float(v) for p in prints for k, v in (p.get("prices") or {}).items() if k in ("usd", "usd_foil", "usd_etched") and v]
+    return f"${min(vals):.2f}" if vals else "no price"
 
 
 def variant(p):
@@ -179,13 +200,13 @@ def commander_block(rank, name, prints):
             f'<figure class="print"><img loading="lazy" src="{image(p["normal"], b + "-normal.jpg")}" '
             f'alt="{esc(name)}, {esc(p["set_name"])} {esc(p["collector_number"])}">'
             f'<figcaption><b>{esc(p["set_name"])}</b> #{esc(p["collector_number"])}<br>'
-            f'{esc(p["released_at"])} · {esc(variant(p))}<br><span>Art: {esc(p.get("artist") or "")}</span></figcaption></figure>')
+            f'{esc(p["released_at"])} · {esc(variant(p))}<br><span class="price">{esc(price_text(p))}</span><br><span>Art: {esc(p.get("artist") or "")}</span></figcaption></figure>')
     pt = f'{base.get("power")}/{base.get("toughness")}' if base.get("power") else ""
     return f"""
 <article class="cmdr" id="{slug(name)}">
   <div class="cmdr-art" style="background-image:url('{image(feat['art_crop'], fbase + '-artcrop.jpg')}')"><span class="rank">{rank}</span></div>
   <div class="cmdr-main">
-    <figure class="cmdr-card"><img src="{image(feat['normal'], fbase + '-normal.jpg')}" alt="{esc(name)}, featured printing"><figcaption>Featured: {esc(feat['set_name'])} #{esc(feat['collector_number'])}, {esc(variant(feat))}, art by {esc(feat.get('artist') or '')}</figcaption></figure>
+    <figure class="cmdr-card"><img src="{image(feat['normal'], fbase + '-normal.jpg')}" alt="{esc(name)}, featured printing"><figcaption>Featured: {esc(feat['set_name'])} #{esc(feat['collector_number'])}, {esc(variant(feat))}, art by {esc(feat.get('artist') or '')}. {esc(price_text(feat))}. Cheapest printing {esc(cheapest(prints))}.</figcaption></figure>
     <div class="cmdr-info">
       <h3>{esc(name)} <span class="cost">{pips(base.get('mana_cost'))}</span></h3>
       <p class="type">{esc(base.get('type_line') or '')}{(' · ' + pt) if pt else ''}</p>
@@ -324,7 +345,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .prints summary{cursor:pointer;font-family:var(--mono);font-size:13px;color:var(--accent)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-top:14px}
 .print{margin:0;display:grid;gap:6px} .print img{border-radius:8px}
-.print figcaption{font-size:12px;line-height:1.35} .print figcaption span{color:var(--muted)}
+.print figcaption{font-size:12px;line-height:1.35} .print figcaption span{color:var(--muted)} .print figcaption span.price{color:var(--ink);font-family:var(--mono);font-weight:600}
 .cut{display:grid;gap:4px;margin:0;padding-left:1.1em}
 .hubsvg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--rule);border-radius:8px}
 .hubsvg line{stroke:var(--muted);stroke-width:2} .hubsvg line.opt{stroke-dasharray:6 6}
@@ -353,7 +374,7 @@ def build():
   <div class="eyebrow">Commander deck · mono-black · full-table drain · target bracket 4, no tutors · draft 2026-12-03 · sections 1 and 2 of 4</div>
   <h1>Mono-Black Table Drain</h1>
   <p class="lede">A bracket 4 deck that drains every opponent a little each turn, punishes anyone trying to lock the game, and wins in one surprising turn. A god-headed sibling to the Purphoros deck is on the table.</p>
-  <p class="meta">Card data and images: Scryfall, fetched 2026-12-03 · counts: Deckwright card store, Scryfall data to 2026-11-01 · card readings: card-reading tool · estimates: 12-turn model, cast on curve, removed after three turns, recast up to 8 mana</p>
+  <p class="meta">Card data and images: Scryfall, fetched 2026-12-03 · prices: Scryfall (TCGplayer market, USD), {PRICE_DATE} · counts: Deckwright card store, Scryfall data to 2026-11-01 · card readings: card-reading tool · estimates: 12-turn model, cast on curve, removed after three turns, recast up to 8 mana</p>
 </header>
 <section aria-label="Key figures"><div class="figs">
   <div class="fig"><b>5</b><span>commander finalists</span><small>{total} paper printings shown</small></div>
@@ -382,6 +403,10 @@ def self_check():
     ok &= slug("Nazar, the Velvet Fang") == "nazar-the-velvet-fang"
     ok &= variant({"set": "dft", "border_color": "borderless", "frame_effects": ["inverted"]}) == "borderless"
     ok &= variant({"set": "c21", "border_color": "black", "frame_effects": ["extendedart"]}) == "extended art"
+    ok &= price_text({"prices": {"usd": "0.78", "usd_foil": "2.16"}, "finishes": ["nonfoil", "foil"]}) == "$0.78 · foil $2.16"
+    ok &= price_text({"prices": {"usd": "0.29"}, "finishes": ["nonfoil", "foil"]}) == "$0.29 · foil no price"
+    ok &= price_text({"prices": {}, "finishes": ["nonfoil"]}) == "no price"
+    ok &= cheapest([{"prices": {"usd_foil": "8.63"}}, {"prices": {"usd": "0.78"}}]) == "$0.78"
     print("self-check", "ok" if ok else "FAILED")
     return ok
 
