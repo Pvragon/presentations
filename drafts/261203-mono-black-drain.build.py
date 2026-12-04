@@ -31,8 +31,8 @@ PRINTINGS_JSON = CACHE.parent / "printings.json"
 DATA_JSON = HERE / "261203-mono-black-drain.data.json"
 UA = {"User-Agent": "DeckwrightPageBuilder/1.0", "Accept": "*/*"}
 
-ORDER = ["The Speed Demon", "Erebos, God of the Dead", "The Frightful Four",
-         "Nazar, the Velvet Fang", "Tivash, Gloom Summoner"]
+ORDER = ["The Speed Demon", "Erebos, God of the Dead", "Nazar, the Velvet Fang"]
+EXCLUDED_JSON = HERE / "261203-mono-black-drain.excluded.json"
 FEATURED = {"The Speed Demon": ("dft", "339"), "Erebos, God of the Dead": ("sld", "74"),
             "The Frightful Four": ("msc", "349"), "Nazar, the Velvet Fang": ("j25", "43"),
             "Tivash, Gloom Summoner": ("c21", "372")}
@@ -64,6 +64,36 @@ NOTES = {
         "needs": "Life gain on your turn", "looks": "A lifelink 4/4, until the Demons arrive",
     },
 }
+
+# (name, status, reason). Status "99" = kept as a possible card in the 99.
+EXCLUDED = [
+    ("The Frightful Four", "99", "Moved to the 99. Taxes opponents' noncreature spells but gives no cards or life."),
+    ("K'rrik, Son of Yawgmoth", "99", "Too popular. In the 99 for cost compression: 2 life for each {B} lands heavy-black pieces together. Does not pay X or generic costs."),
+    ("Kokusho, the Evening Star", "99", "Better in the 99, even with recursion."),
+    ("Moseo, Vein's New Dean", "99", "Weaker as a commander: one Pest, and recursion needs a stocked graveyard."),
+    ("Tivash, Gloom Summoner", "out", "Makes Demon tokens rather than cards, and black has no Demon typal support for drain."),
+    ("Savanti Romero, Time's Exile", "out", "Weaker than the finalists."),
+    ("Doctor Doom, Unrivaled", "out", "Value pick, not shortlisted."),
+    ("Vilis, Broker of Blood", "out", "Value pick at 8 mana, not shortlisted."),
+    ("Gonti, Night Minister", "out", "Too dependent on luck."),
+    ("Tergrid, God of Fright // Tergrid's Lantern", "out", "Too dependent on luck; a Game Changer."),
+    ("Ayara, First of Locthwain", "out", "Cut after the value-versus-strategy comparison."),
+    ("Seizan, Perverter of Truth", "out", "Hands opponents 36 cards to your 8."),
+    ("Syr Konrad, the Grim", "out", "Damage, not drain; leans on deaths and mill."),
+    ("Vito, Thorn of the Dusk Rose", "out", "Too obvious, a common commander."),
+    ("Sheoldred, the Apocalypse", "out", "Too popular, too obvious."),
+    ("Shredder, Shadow Master", "out", "No Teenage Mutant Ninja Turtles card."),
+    ("Crossbones, Malicious Mercenary", "out", "Villain build-around means Marvel."),
+    ("Madame Null, Power Broker", "out", "Not wanted."),
+    ("Burakos, Party Leader", "out", "Party build-around."),
+    ("Whiplash, Vengeful Engineer", "out", "Not an Equipment deck."),
+    ("Black Widow, Daring Operative", "out", "Needs creature cards in the graveyard."),
+    ("Fandaniel, Telophoroi Ascian", "out", "Leans on spells."),
+    ("Ob Nixilis, Unshackled", "out", "Build-around on opponents searching."),
+    ("The Destined Black Mage", "out", "Casting-spells engine."),
+    ("Radioactive Man", "out", "Halves only one player."),
+    ("Tinybones, Trinket Thief", "out", "Discard plan."),
+]
 
 CUT = [
     ("K'rrik, Son of Yawgmoth", "popular; kept as a possible 99 card for cost compression (2 life for each {B} lets Exquisite Blood, a converter and Bloodletter land in one turn; he does not pay X or generic costs)"),
@@ -255,7 +285,7 @@ def strategy_section():
     trs = "".join(f"<tr><td>{esc(a)}</td><td class='num'>{esc(b)}</td><td class='num'>{esc(c)}</td><td>{esc(d)}</td><td class='ex'>{esc(e)}</td></tr>" for a, b, c, d, e in rows)
     return f"""
 <section aria-labelledby="strat-h">
-  <h2 id="strat-h"><span class="sn">2</span> Strategy: one hub, two or three spokes</h2>
+  <h2 id="strat-h"><span class="sn">3</span> Strategy: one hub, two or three spokes</h2>
   <p class="lede2">Drain each opponent in small amounts every turn so nobody feels singled out, stop anyone locking the game or winning outright, then end it in one surprising turn. Be the threat without looking like the threat.</p>
   {HUB_SVG}
   <div class="two">
@@ -274,7 +304,7 @@ def strategy_section():
         <li><b>Every-turn clocks</b> need no enabler, so a few fit any version as a third spoke.</li>
         <li><b>Recursion</b> can replace a spoke: reanimation re-buys the best entering drainers.</li>
       </ul>
-      <p class="note">A package needs about 7 cards to show up by turn 6 in 61% of games (Deckwright's architecture floor). Section 3 will set the real sizes.</p></div>
+      <p class="note">A package needs about 7 cards to show up by turn 6 in 61% of games (Deckwright's architecture floor). Section 4 will set the real sizes.</p></div>
   </div>
   <div class="scroll"><table>
     <thead><tr><th>Engine</th><th class="num">Drain cards</th><th class="num">Also gain life</th><th>Role</th><th>Examples</th></tr></thead>
@@ -347,6 +377,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .print{margin:0;display:grid;gap:6px} .print img{border-radius:8px}
 .print figcaption{font-size:12px;line-height:1.35} .print figcaption span{color:var(--muted)} .print figcaption span.price{color:var(--ink);font-family:var(--mono);font-weight:600}
 .cut{display:grid;gap:4px;margin:0;padding-left:1.1em}
+.excl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.excl{margin:0;display:grid;gap:6px;align-content:start} .excl img{border-radius:8px}
+.excl figcaption{font-size:12.5px;line-height:1.4;display:grid;gap:3px}
+.excl .why{color:var(--muted)}
+.tag{justify-self:start;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:999px}
+.t99{background:var(--violet-soft);color:var(--violet);border:1px solid var(--violet)} .tout{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
 .hubsvg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--rule);border-radius:8px}
 .hubsvg line{stroke:var(--muted);stroke-width:2} .hubsvg line.opt{stroke-dasharray:6 6}
 .hubsvg .hub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
@@ -357,6 +393,25 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .later{border-style:dashed;color:var(--muted)}
 @media (max-width:640px){.cmdr-main{grid-template-columns:1fr}.cmdr-card{max-width:300px}.cmdr-art{height:130px}}
 """
+
+
+def excluded_section():
+    data = json.loads(EXCLUDED_JSON.read_text())
+    cards = []
+    for name, status, reason in EXCLUDED:
+        d = data[name]
+        img = image(d["normal"], f"excl-{slug(name)}-normal.jpg")
+        tag = '<span class="tag t99">In the 99</span>' if status == "99" else '<span class="tag tout">Out</span>'
+        cards.append(f'<figure class="excl"><img loading="lazy" src="{img}" alt="{esc(d["name"])}">'
+                     f'<figcaption>{tag}<b>{esc(d["name"].split(" // ")[0])}</b> <span class="cost">{pips(d["mana_cost"])}</span>'
+                     f'<span class="why">{text_with_pips(reason)[3:-4]}</span></figcaption></figure>')
+    n99 = sum(1 for _, s, _ in EXCLUDED if s == "99")
+    return f"""
+<section aria-labelledby="excl-h">
+  <h2 id="excl-h"><span class="sn">2</span> Considered and excluded</h2>
+  <p>{len(EXCLUDED)} commanders were looked at and set aside, with the reason each one went. {n99} stay in play as possible cards in the 99.</p>
+  <div class="excl-grid">{''.join(cards)}</div>
+</section>"""
 
 
 def build():
@@ -371,13 +426,14 @@ def build():
 <meta name="prez-comments" content="on">
 <style>{CSS}</style></head><body><div class="wrap">
 <header>
-  <div class="eyebrow">Commander deck · mono-black · full-table drain · target bracket 4, no tutors · draft 2026-12-03 · sections 1 and 2 of 4</div>
+  <div class="eyebrow">Commander deck · mono-black · full-table drain · target bracket 4, no tutors · draft 2026-12-04 · sections 1 to 3 of 5</div>
   <h1>Mono-Black Table Drain</h1>
   <p class="lede">A bracket 4 deck that drains every opponent a little each turn, punishes anyone trying to lock the game, and wins in one surprising turn. A god-headed sibling to the Purphoros deck is on the table.</p>
   <p class="meta">Card data and images: Scryfall, fetched 2026-12-03 · prices: Scryfall (TCGplayer market, USD), {PRICE_DATE} · counts: Deckwright card store, Scryfall data to 2026-11-01 · card readings: card-reading tool · estimates: 12-turn model, cast on curve, removed after three turns, recast up to 8 mana</p>
 </header>
 <section aria-label="Key figures"><div class="figs">
-  <div class="fig"><b>5</b><span>commander finalists</span><small>{total} paper printings shown</small></div>
+  <div class="fig"><b>{len(ORDER)}</b><span>commander finalists</span><small>{total} paper printings shown</small></div>
+  <div class="fig"><b>{len(EXCLUDED)}</b><span>commanders excluded</span><small>{sum(1 for _, s, _ in EXCLUDED if s == "99")} kept for the 99</small></div>
   <div class="fig"><b>7</b><span>life-to-drain converters</span><small>plus 2 loop pieces</small></div>
   <div class="fig"><b>747</b><span>mono-black cards gain life</span><small>477 repeatable</small></div>
   <div class="fig"><b>3</b><span>spokes</span><small>42 · 37 · 32 drain cards</small></div>
@@ -386,13 +442,13 @@ def build():
 </div></section>
 <section aria-labelledby="cmdr-h">
   <h2 id="cmdr-h"><span class="sn">1</span> Choosing the commander</h2>
-  <p>Five finalists, ranked by my read of strength and fit. The two value engines draw the most; The Frightful Four fits the play pattern best; Nazar and Tivash need the life-gain hub to work. Whichever four are not chosen can still go in the 99. Every paper printing of each card is shown under it, with its art and artist.</p>
+  <p>Three finalists, in Jaime's order. The Speed Demon draws the most, Erebos is the most durable and the god-headed option, and Nazar is the life-gain engine that needs the hub. Whichever two are not chosen can still go in the 99. Every paper printing of each card is shown under it, with its art, artist and price.</p>
   {blocks}
-  <details class="box"><summary class="eyebrow">Considered and cut, with the reasons</summary><ul class="cut">{cut}</ul></details>
 </section>
+{excluded_section()}
 {strategy_section()}
-<section aria-labelledby="arch-h"><h2 id="arch-h"><span class="sn">3</span> Architecture</h2><div class="box later"><p>Next session: exactly how the 64 nonland slots are spent, package by package, set with Deckwright's architecture tool once the commander is chosen.</p></div></section>
-<section aria-labelledby="list-h"><h2 id="list-h"><span class="sn">4</span> The 99</h2><div class="box later"><p>Later: the decklist, checked for legality and bracket, with owned cards marked.</p></div></section>
+<section aria-labelledby="arch-h"><h2 id="arch-h"><span class="sn">4</span> Architecture</h2><div class="box later"><p>Next session: exactly how the 64 nonland slots are spent, package by package, set with Deckwright's architecture tool once the commander is chosen.</p></div></section>
+<section aria-labelledby="list-h"><h2 id="list-h"><span class="sn">5</span> The 99</h2><div class="box later"><p>Later: the decklist, checked for legality and bracket, with owned cards marked.</p></div></section>
 </div><script src="/prez-header.js" defer></script></body></html>"""
     OUT.write_text(doc, encoding="utf-8")
     return OUT, total
@@ -407,6 +463,10 @@ def self_check():
     ok &= price_text({"prices": {"usd": "0.29"}, "finishes": ["nonfoil", "foil"]}) == "$0.29 · foil no price"
     ok &= price_text({"prices": {}, "finishes": ["nonfoil"]}) == "no price"
     ok &= cheapest([{"prices": {"usd_foil": "8.63"}}, {"prices": {"usd": "0.78"}}]) == "$0.78"
+    names = {n for n, _, _ in EXCLUDED}
+    ok &= not (names & set(ORDER)) and len(names) == len(EXCLUDED)
+    if EXCLUDED_JSON.exists():
+        ok &= names <= set(json.loads(EXCLUDED_JSON.read_text()))
     print("self-check", "ok" if ok else "FAILED")
     return ok
 

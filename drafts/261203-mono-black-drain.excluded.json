@@ -1,0 +1,210 @@
+{
+ "The Frightful Four": {
+  "name": "The Frightful Four",
+  "mana_cost": "{3}{B}",
+  "type_line": "Legendary Creature \u2014 Villain",
+  "set_name": "Marvel Super Heroes Commander",
+  "collector_number": "44",
+  "normal": "https://cards.scryfall.io/normal/front/3/e/3e792132-de96-47aa-bcd5-58f1e9be5932.jpg?1783903286"
+ },
+ "Tivash, Gloom Summoner": {
+  "name": "Tivash, Gloom Summoner",
+  "mana_cost": "{4}{B}",
+  "type_line": "Legendary Creature \u2014 Human Warlock",
+  "set_name": "Commander 2021",
+  "collector_number": "45",
+  "normal": "https://cards.scryfall.io/normal/front/e/3/e3b2a152-7bb9-495d-ac84-516097754137.jpg?1783927596"
+ },
+ "K'rrik, Son of Yawgmoth": {
+  "name": "K'rrik, Son of Yawgmoth",
+  "mana_cost": "{4}{B/P}{B/P}{B/P}",
+  "type_line": "Legendary Creature \u2014 Phyrexian Horror Minion",
+  "set_name": "Modern Horizons 3",
+  "collector_number": "274",
+  "normal": "https://cards.scryfall.io/normal/front/4/f/4f087b1c-97e0-4379-a94d-beac53685314.jpg?1783911216"
+ },
+ "Kokusho, the Evening Star": {
+  "name": "Kokusho, the Evening Star",
+  "mana_cost": "{4}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Dragon Spirit",
+  "set_name": "Iconic Masters",
+  "collector_number": "95",
+  "normal": "https://cards.scryfall.io/normal/front/a/b/ab56cedb-1bcd-48a5-8503-a8e324e236ad.jpg?1783935537"
+ },
+ "Moseo, Vein's New Dean": {
+  "name": "Moseo, Vein's New Dean",
+  "mana_cost": "{2}{B}",
+  "type_line": "Legendary Creature \u2014 Bird Skeleton Warlock",
+  "set_name": "Secrets of Strixhaven",
+  "collector_number": "91",
+  "normal": "https://cards.scryfall.io/normal/front/6/8/6877180c-22a1-4c4d-9178-316f4c34661b.jpg?1783903677"
+ },
+ "Savanti Romero, Time's Exile": {
+  "name": "Savanti Romero, Time's Exile",
+  "mana_cost": "{3}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Demon Wizard",
+  "set_name": "Teenage Mutant Ninja Turtles",
+  "collector_number": "72",
+  "normal": "https://cards.scryfall.io/normal/front/0/1/01cb8ded-7f77-4b75-b799-23e9f5efb513.jpg?1783904105"
+ },
+ "Doctor Doom, Unrivaled": {
+  "name": "Doctor Doom, Unrivaled",
+  "mana_cost": "{2}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Human Sorcerer Villain",
+  "set_name": "Marvel Super Heroes Commander",
+  "collector_number": "654",
+  "normal": "https://cards.scryfall.io/normal/front/2/9/2973e855-fe93-41a1-a62e-4699ef2c3d1d.jpg?1783903062"
+ },
+ "Vilis, Broker of Blood": {
+  "name": "Vilis, Broker of Blood",
+  "mana_cost": "{5}{B}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Demon",
+  "set_name": "Foundations Jumpstart",
+  "collector_number": "70",
+  "normal": "https://cards.scryfall.io/normal/front/d/6/d68ce39b-0847-4132-b3b5-8bc25f2e7be9.jpg?1783908849"
+ },
+ "Gonti, Night Minister": {
+  "name": "Gonti, Night Minister",
+  "mana_cost": "{2}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Aetherborn Rogue",
+  "set_name": "Aetherdrift",
+  "collector_number": "87",
+  "normal": "https://cards.scryfall.io/normal/front/d/7/d79ca40a-e5c0-4956-8df0-ecbd2a25656f.jpg?1783907895"
+ },
+ "Tergrid, God of Fright // Tergrid's Lantern": {
+  "name": "Tergrid, God of Fright // Tergrid's Lantern",
+  "mana_cost": "{3}{B}{B}",
+  "type_line": "Legendary Creature \u2014 God // Legendary Artifact",
+  "set_name": "Kaldheim",
+  "collector_number": "112",
+  "normal": "https://cards.scryfall.io/normal/front/1/4/14dc88ee-bba9-4625-af0d-89f3762a0ead.jpg?1783928244"
+ },
+ "Ayara, First of Locthwain": {
+  "name": "Ayara, First of Locthwain",
+  "mana_cost": "{B}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Elf Noble",
+  "set_name": "Throne of Eldraine",
+  "collector_number": "75",
+  "normal": "https://cards.scryfall.io/normal/front/e/d/ed0ace28-9a33-4f0d-b8c8-f5517f20ccf1.jpg?1783932644"
+ },
+ "Seizan, Perverter of Truth": {
+  "name": "Seizan, Perverter of Truth",
+  "mana_cost": "{3}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Demon Spirit",
+  "set_name": "Champions of Kamigawa",
+  "collector_number": "143",
+  "normal": "https://cards.scryfall.io/normal/front/e/1/e1e61750-f7d7-4e6d-9d68-e1e357868a8d.jpg?1783944308"
+ },
+ "Syr Konrad, the Grim": {
+  "name": "Syr Konrad, the Grim",
+  "mana_cost": "{3}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Human Knight",
+  "set_name": "Duskmourn: House of Horror Commander",
+  "collector_number": "158",
+  "normal": "https://cards.scryfall.io/normal/front/4/4/443a4eac-f972-4027-aed4-552d4edc2ce1.jpg?1783909613"
+ },
+ "Vito, Thorn of the Dusk Rose": {
+  "name": "Vito, Thorn of the Dusk Rose",
+  "mana_cost": "{2}{B}",
+  "type_line": "Legendary Creature \u2014 Vampire Cleric",
+  "set_name": "Foundations Jumpstart",
+  "collector_number": "71",
+  "normal": "https://cards.scryfall.io/normal/front/5/d/5deb74ff-15df-4894-b074-9a98731bd2c0.jpg?1783908850"
+ },
+ "Sheoldred, the Apocalypse": {
+  "name": "Sheoldred, the Apocalypse",
+  "mana_cost": "{2}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Phyrexian Praetor",
+  "set_name": "Dominaria United",
+  "collector_number": "107",
+  "normal": "https://cards.scryfall.io/normal/front/d/6/d67be074-cdd4-41d9-ac89-0a0456c4e4b2.jpg?1783921327"
+ },
+ "Shredder, Shadow Master": {
+  "name": "Shredder, Shadow Master",
+  "mana_cost": "{3}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Human Ninja",
+  "set_name": "Teenage Mutant Ninja Turtles Eternal",
+  "collector_number": "20",
+  "normal": "https://cards.scryfall.io/normal/front/d/d/ddf4d3c9-bef9-4796-91ef-3d5beebae571.jpg?1783904169"
+ },
+ "Crossbones, Malicious Mercenary": {
+  "name": "Crossbones, Malicious Mercenary",
+  "mana_cost": "{3}{B}",
+  "type_line": "Legendary Creature \u2014 Human Mercenary Villain",
+  "set_name": "Marvel Super Heroes",
+  "collector_number": "91",
+  "normal": "https://cards.scryfall.io/normal/front/1/5/1576148a-2371-49ba-8eef-0bc2ec3dcaf3.jpg?1783902946"
+ },
+ "Madame Null, Power Broker": {
+  "name": "Madame Null, Power Broker",
+  "mana_cost": "{2}{B}",
+  "type_line": "Legendary Creature \u2014 Demon Advisor",
+  "set_name": "Teenage Mutant Ninja Turtles",
+  "collector_number": "66",
+  "normal": "https://cards.scryfall.io/normal/front/4/e/4e712d5c-d6fe-40bb-b8e5-5f50c6ea8d4f.jpg?1783904106"
+ },
+ "Burakos, Party Leader": {
+  "name": "Burakos, Party Leader",
+  "mana_cost": "{3}{B}",
+  "type_line": "Legendary Creature \u2014 Orc",
+  "set_name": "Commander Legends: Battle for Baldur's Gate",
+  "collector_number": "653",
+  "normal": "https://cards.scryfall.io/normal/front/8/9/899e278d-5d4e-461a-9878-2b85de16b38d.jpg?1783922517"
+ },
+ "Whiplash, Vengeful Engineer": {
+  "name": "Whiplash, Vengeful Engineer",
+  "mana_cost": "{B}",
+  "type_line": "Legendary Creature \u2014 Human Artificer Villain",
+  "set_name": "Marvel Super Heroes",
+  "collector_number": "121",
+  "normal": "https://cards.scryfall.io/normal/front/6/f/6f6e6767-4d20-469c-9f4b-7286b8cc1979.jpg?1783902935"
+ },
+ "Black Widow, Daring Operative": {
+  "name": "Black Widow, Daring Operative",
+  "mana_cost": "{4}{B}",
+  "type_line": "Legendary Creature \u2014 Human Spy Hero",
+  "set_name": "Marvel Super Heroes Commander",
+  "collector_number": "831",
+  "normal": "https://cards.scryfall.io/normal/front/b/1/b1dc3b66-51a2-4ed5-ac79-5dcc39fd8ca4.jpg?1783902998"
+ },
+ "Fandaniel, Telophoroi Ascian": {
+  "name": "Fandaniel, Telophoroi Ascian",
+  "mana_cost": "{4}{B}",
+  "type_line": "Legendary Creature \u2014 Elder Wizard",
+  "set_name": "Final Fantasy Commander",
+  "collector_number": "46",
+  "normal": "https://cards.scryfall.io/normal/front/0/8/08c9bf6c-fc52-4565-96d1-951a314e59e5.jpg?1783906359"
+ },
+ "Ob Nixilis, Unshackled": {
+  "name": "Ob Nixilis, Unshackled",
+  "mana_cost": "{4}{B}{B}",
+  "type_line": "Legendary Creature \u2014 Demon",
+  "set_name": "Double Masters 2022",
+  "collector_number": "84",
+  "normal": "https://cards.scryfall.io/normal/front/6/c/6c727f49-833a-4b79-9946-bfbc6b06999c.jpg?1783921902"
+ },
+ "Tinybones, Trinket Thief": {
+  "name": "Tinybones, Trinket Thief",
+  "mana_cost": "{1}{B}",
+  "type_line": "Legendary Creature \u2014 Skeleton Rogue",
+  "set_name": "Jumpstart",
+  "collector_number": "17",
+  "normal": "https://cards.scryfall.io/normal/front/4/0/4063be5b-bfd9-43c5-bc39-09a40bc793bf.jpg?1783930505"
+ },
+ "The Destined Black Mage": {
+  "name": "The Destined Black Mage",
+  "mana_cost": "{2}{B}",
+  "type_line": "Legendary Creature \u2014 Human Wizard",
+  "set_name": "Final Fantasy Commander",
+  "collector_number": "447",
+  "normal": "https://cards.scryfall.io/normal/front/c/b/cbba90d0-c45e-4ef1-ba0e-a2160533e27f.jpg?1783904654"
+ },
+ "Radioactive Man": {
+  "name": "Radioactive Man",
+  "mana_cost": "{4}{B}",
+  "type_line": "Legendary Creature \u2014 Human Scientist Villain",
+  "set_name": "Marvel Super Heroes Commander",
+  "collector_number": "665",
+  "normal": "https://cards.scryfall.io/normal/front/8/a/8a195220-26ce-4254-9dd9-7ecf89569b51.jpg?1783903058"
+ }
+}
