@@ -197,6 +197,11 @@ def cheapest(prints):
     return f"${min(vals):.2f}" if vals else "no price"
 
 
+def large(normal_url):
+    """Scryfall's larger scan of the same printing, loaded only when a reader opens the viewer."""
+    return normal_url.replace("/normal/", "/large/")
+
+
 def variant(p):
     fx = set(p.get("frame_effects") or [])
     bits = []
@@ -232,16 +237,16 @@ def commander_block(rank, name, prints):
     for p in prints:
         b = f"{slug(name)}-{p['set']}-{slug(p['collector_number'])}"
         gallery.append(
-            f'<figure class="print"><img src="{image(p["normal"], b + "-normal.jpg")}" '
+            f'<figure class="print"><img class="zoom" tabindex="0" role="button" data-large="{esc(large(p["normal"]))}" src="{image(p["normal"], b + "-normal.jpg")}" '
             f'alt="{esc(name)}, {esc(p["set_name"])} {esc(p["collector_number"])}">'
             f'<figcaption><b>{esc(p["set_name"])}</b> #{esc(p["collector_number"])}<br>'
             f'{esc(p["released_at"])} · {esc(variant(p))}<br><span class="price">{esc(price_text(p))}</span><br><span>Art: {esc(p.get("artist") or "")}</span></figcaption></figure>')
     pt = f'{base.get("power")}/{base.get("toughness")}' if base.get("power") else ""
     return f"""
 <article class="cmdr" id="{slug(name)}">
-  <div class="cmdr-art" style="background-image:url('{image(feat['art_crop'], fbase + '-artcrop.jpg')}')"><span class="rank">{rank}</span></div>
+  <div class="cmdr-art zoom" tabindex="0" role="button" aria-label="{esc(name)}: view the art" data-large="{esc(feat['art_crop'])}" style="background-image:url('{image(feat['art_crop'], fbase + '-artcrop.jpg')}')"><span class="rank">{rank}</span></div>
   <div class="cmdr-main">
-    <figure class="cmdr-card"><img src="{image(feat['normal'], fbase + '-normal.jpg')}" alt="{esc(name)}, featured printing"><figcaption>Featured: {esc(feat['set_name'])} #{esc(feat['collector_number'])}, {esc(variant(feat))}, art by {esc(feat.get('artist') or '')}. {esc(price_text(feat))}. Cheapest printing {esc(cheapest(prints))}.</figcaption></figure>
+    <figure class="cmdr-card"><img class="zoom" tabindex="0" role="button" data-large="{esc(large(feat['normal']))}" src="{image(feat['normal'], fbase + '-normal.jpg')}" alt="{esc(name)}, featured printing"><figcaption>Featured: {esc(feat['set_name'])} #{esc(feat['collector_number'])}, {esc(variant(feat))}, art by {esc(feat.get('artist') or '')}. {esc(price_text(feat))}. Cheapest printing {esc(cheapest(prints))}.</figcaption></figure>
     <div class="cmdr-info">
       <h3>{esc(name)} <span class="cost">{pips(base.get('mana_cost'))}</span></h3>
       <p class="type">{esc(base.get('type_line') or '')}{(' · ' + pt) if pt else ''}</p>
@@ -396,6 +401,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .hubsvg .ring rect{fill:var(--violet-soft);stroke:var(--rule)}
 .hubsvg .sp-t{font-family:var(--display);font-size:19px;fill:var(--ink)} .hubsvg .sp-s{font-family:var(--mono);font-size:12px;fill:var(--muted)}
 .later{border-style:dashed;color:var(--muted)}
+.zoom{cursor:zoom-in} .zoom:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:2147483000;background:rgba(8,6,10,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:24px}
+.lb[hidden]{display:none}
+.lb img{max-width:min(92vw,900px);max-height:84vh;width:auto;height:auto;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);cursor:zoom-out}
+.lb p{color:#e9e4ee;font-family:var(--mono);font-size:13px;text-align:center;max-width:80ch;margin:0}
+.lb-x{position:fixed;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 @media (max-width:640px){.cmdr-main{grid-template-columns:1fr}.cmdr-card{max-width:300px}.cmdr-art{height:130px}}
 """
 
@@ -407,7 +418,7 @@ def excluded_section():
         d = data[name]
         img = image(d["normal"], f"excl-{slug(name)}-normal.jpg")
         tag = '<span class="tag t99">In the 99</span>' if status == "99" else '<span class="tag tout">Out</span>'
-        cards.append(f'<figure class="excl"><img src="{img}" alt="{esc(d["name"])}">'
+        cards.append(f'<figure class="excl"><img class="zoom" tabindex="0" role="button" data-large="{esc(large(d["normal"]))}" src="{img}" alt="{esc(d["name"])}">'
                      f'<figcaption>{tag}<b>{esc(d["name"].split(" // ")[0])}</b> <span class="cost">{pips(d["mana_cost"])}</span>'
                      f'<span class="why">{text_with_pips(reason)[3:-4]}</span></figcaption></figure>')
     n99 = sum(1 for _, s, _ in EXCLUDED if s == "99")
@@ -417,6 +428,31 @@ def excluded_section():
   <p>{len(EXCLUDED)} commanders were looked at and set aside, with the reason each one went. {n99} stay in play as possible cards in the 99.</p>
   <div class="excl-grid">{''.join(cards)}</div>
 </section>"""
+
+
+LIGHTBOX_JS = """
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),last=null;
+  function srcOf(el){
+    if(el.tagName==='IMG')return el.currentSrc||el.src;
+    var m=getComputedStyle(el).backgroundImage.match(/url\\(["']?(.*?)["']?\\)$/);return m?m[1]:'';
+  }
+  function open(el){
+    last=el;var small=srcOf(el),big=el.getAttribute('data-large');
+    img.onerror=null;img.src=small;img.alt=el.getAttribute('alt')||el.getAttribute('aria-label')||'';
+    cap.textContent=img.alt;lb.hidden=false;document.body.style.overflow='hidden';
+    if(big){var pre=new Image();pre.onload=function(){if(!lb.hidden&&last===el)img.src=big;};pre.src=big;}
+    lb.querySelector('.lb-x').focus();
+  }
+  function close(){lb.hidden=true;img.src='';document.body.style.overflow='';if(last)last.focus();}
+  document.addEventListener('click',function(e){var z=e.target.closest('.zoom');if(z){e.preventDefault();open(z);}});
+  document.addEventListener('keydown',function(e){
+    if(!lb.hidden&&e.key==='Escape'){close();return;}
+    var z=e.target.closest&&e.target.closest('.zoom');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(z);}
+  });
+  lb.addEventListener('click',function(e){if(e.target!==img)close();});
+})();
+"""
 
 
 def build():
@@ -454,7 +490,10 @@ def build():
 {strategy_section()}
 <section aria-labelledby="arch-h"><h2 id="arch-h"><span class="sn">4</span> Architecture</h2><div class="box later"><p>Next session: exactly how the 64 nonland slots are spent, package by package, set with Deckwright's architecture tool once the commander is chosen.</p></div></section>
 <section aria-labelledby="list-h"><h2 id="list-h"><span class="sn">5</span> The 99</h2><div class="box later"><p>Later: the decklist, checked for legality and bracket, with owned cards marked.</p></div></section>
-</div><script src="/prez-header.js" defer></script></body></html>"""
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Card view" hidden><button class="lb-x" type="button" aria-label="Close">&times;</button><img id="lb-img" alt=""><p id="lb-cap"></p></div>
+<script>{LIGHTBOX_JS}</script>
+<script src="/prez-header.js" defer></script></body></html>"""
     OUT.write_text(doc, encoding="utf-8")
     return OUT, total
 
@@ -469,6 +508,7 @@ def self_check():
     ok &= price_text({"prices": {"usd": "0.29"}, "finishes": ["nonfoil", "foil"]}) == "$0.29 · foil no price"
     ok &= price_text({"prices": {}, "finishes": ["nonfoil"]}) == "no price"
     ok &= cheapest([{"prices": {"usd_foil": "8.63"}}, {"prices": {"usd": "0.78"}}]) == "$0.78"
+    ok &= large("https://cards.scryfall.io/normal/front/a/b/x.jpg") == "https://cards.scryfall.io/large/front/a/b/x.jpg"
     names = {n for n, _, _ in EXCLUDED}
     ok &= not (names & set(ORDER)) and len(names) == len(EXCLUDED)
     if EXCLUDED_JSON.exists():
